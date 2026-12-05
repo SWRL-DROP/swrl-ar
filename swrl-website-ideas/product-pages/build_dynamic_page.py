@@ -1055,7 +1055,13 @@ function ensureStoneTexture(){
     arStoneTexturePromise = new Promise(function(resolve){
       makeStoneCanvas().toBlob(function(blob){
         var url = URL.createObjectURL(blob);
-        arViewer.createTexture(url).then(function(tex){ arStoneTexture = tex; resolve(tex); }).catch(function(){ arStoneTexture = null; resolve(null); });
+        arViewer.createTexture(url).then(function(tex){
+          /* 10497 is model-viewer/glTF Repeat - tile the texture on both
+             axes so it wraps across the long faces instead of clamping
+             at the edges (same fix as the 48" Flat End test page, Dec 1). */
+          try { if(tex && tex.sampler){ tex.sampler.setWrapS(10497); tex.sampler.setWrapT(10497); } } catch(e){}
+          arStoneTexture = tex; resolve(tex);
+        }).catch(function(){ arStoneTexture = null; resolve(null); });
       }, 'image/png');
     });
   }
@@ -1086,7 +1092,13 @@ function ensureFineSandTexture(){
     arFineSandTexturePromise = new Promise(function(resolve){
       makeFineSandCanvas().toBlob(function(blob){
         var url = URL.createObjectURL(blob);
-        arViewer.createTexture(url).then(function(tex){ arFineSandTexture = tex; resolve(tex); }).catch(function(){ arFineSandTexture = null; resolve(null); });
+        arViewer.createTexture(url).then(function(tex){
+          /* Repeat wrap, same as the stone texture above - the UVs span
+             beyond [0,1] on the big models, so clamp would smear the
+             grain at the edges. */
+          try { if(tex && tex.sampler){ tex.sampler.setWrapS(10497); tex.sampler.setWrapT(10497); } } catch(e){}
+          arFineSandTexture = tex; resolve(tex);
+        }).catch(function(){ arFineSandTexture = null; resolve(null); });
       }, 'image/png');
     });
   }
@@ -1095,13 +1107,23 @@ function ensureFineSandTexture(){
 function arPaintModel(slug){
   var mats = (arViewer.model && arViewer.model.materials) || [];
   if(!mats.length) return;
-  /* The model's baked colour is its default colour (black on the 20" Square):
-     restore the captured base factor instead of painting black over it. */
+  /* The model's baked colour is its default colour (black on the 20" Square,
+     Millstone on the 54" / Sconce / Bowl / 42" Round): restore the captured
+     base factor instead of painting over it - but apply the texture that
+     matches the default colour's finish: stone speckle for the 5 stone
+     finishes, fine sand for the standards. (Dec 5, 2026: the old code
+     always used fine sand here, so Millstone defaults showed no speckle.) */
   if(slug === arModel.defaultColor){
     mats.forEach(function(m){ if(arOriginalBase) m.pbrMetallicRoughness.setBaseColorFactor(arOriginalBase); });
-    ensureFineSandTexture().then(function(tex){
-      if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
-    });
+    if(AR_STONE[slug]){
+      ensureStoneTexture().then(function(tex){
+        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+      });
+    } else {
+      ensureFineSandTexture().then(function(tex){
+        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+      });
+    }
     return;
   }
   var rgba = hexToLinear(arHexFor(slug));

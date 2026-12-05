@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out)",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 225231
+     "size": 226400
     },
     {
      "file": "product-page-dynamic-velo.js",
@@ -514,7 +514,7 @@
      "file": "build_dynamic_page.py",
      "name": "Build planter dynamic shell",
      "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
-     "size": 72176
+     "size": 73345
     },
     {
      "file": "build_trash_pages.py",
@@ -1483,9 +1483,9 @@
     {
      "file": "trash-can-mill3000-viewer-colours-ar.html",
      "name": "Mill 3000 trash can — Wix viewer with colours + AR (HTML)",
-     "note": "3D viewer + colour pickers + AR for the Mill 3000 trash can. AR file moved to GitHub Pages Dec 5, 2026; the model file stays on Netlify (GitHub Pages sends no CORS header, and the on-page viewer needs it).",
+     "note": "3D viewer + colour pickers + AR for the Mill 3000 trash can. AR file on GitHub Pages and model file on Wix Media Manager since Dec 5, 2026 — nothing left on Netlify.",
      "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000-viewer-colours-ar.html",
-     "size": 24166
+     "size": 24198
     },
     {
      "file": "trash-can-mill3000.usdz",

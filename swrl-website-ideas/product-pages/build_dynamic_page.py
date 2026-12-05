@@ -1053,6 +1053,14 @@ var AR_MODELS = {
     cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'millstone',
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '30" Round': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_c06ea221bce54d1dac9b78c4ad2d7524.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-30in-round-',
+    cameraTarget: '0m 10m 0m',
+    cameraOrbit: '38deg 68deg 90m',
+    defaultColor: 'millstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   }
   /* Next up: 20" Hanging Basket - needs its Wix GLB URL. */
 };

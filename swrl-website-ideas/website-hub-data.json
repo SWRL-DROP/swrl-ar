@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only — its USDZ set is not on GitHub Pages yet); AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 230263
+     "size": 230899
     },
     {
      "file": "product-page-dynamic-velo.js",
@@ -514,7 +514,7 @@
      "file": "build_dynamic_page.py",
      "name": "Build planter dynamic shell",
      "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
-     "size": 77208
+     "size": 77844
     },
     {
      "file": "build_trash_pages.py",
@@ -2154,6 +2154,13 @@
      "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 06b57464ada23c3907b301313658ccbb.",
      "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/planter-34in-square-usdz-colours.zip",
      "size": 25814058
+    },
+    {
+     "file": "planter-30in-round-uv.glb",
+     "name": "30\" Round 3D model with UVs (GLB)",
+     "note": "Same 30\" Round model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup. Full-size file (12.9 MB, 437k tris, not decimated). The 17-colour USDZ set (~520 MB) is NOT on GitHub Pages yet — awaiting the decimate decision.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/30-inch-round/planter-30in-round-uv.glb",
+     "size": 12897760
     },
     {
      "file": "trash-can-mill3000.glb",

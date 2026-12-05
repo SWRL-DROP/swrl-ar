@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 227037
+     "size": 230263
     },
     {
      "file": "product-page-dynamic-velo.js",
@@ -514,7 +514,7 @@
      "file": "build_dynamic_page.py",
      "name": "Build planter dynamic shell",
      "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
-     "size": 73982
+     "size": 77208
     },
     {
      "file": "build_trash_pages.py",
@@ -1574,6 +1574,586 @@
      "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 d5f41c7fba1796dfff468f77ca29802b.",
      "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/planter-42in-round-usdz-colours.zip",
      "size": 18671513
+    },
+    {
+     "file": "planter-48in-round-end-uv.glb",
+     "name": "48\" Round End 3D model with UVs (GLB)",
+     "note": "Same 48\" Round End model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/planter-48in-round-end-uv.glb",
+     "size": 885984
+    },
+    {
+     "file": "planter-48in-round-end-black.usdz",
+     "name": "48\" Round End AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-black.usdz",
+     "size": 2783558
+    },
+    {
+     "file": "planter-48in-round-end-grey.usdz",
+     "name": "48\" Round End AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-grey.usdz",
+     "size": 2903774
+    },
+    {
+     "file": "planter-48in-round-end-dark-green.usdz",
+     "name": "48\" Round End AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-dark-green.usdz",
+     "size": 2778038
+    },
+    {
+     "file": "planter-48in-round-end-lime-green.usdz",
+     "name": "48\" Round End AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-lime-green.usdz",
+     "size": 2821371
+    },
+    {
+     "file": "planter-48in-round-end-dark-blue.usdz",
+     "name": "48\" Round End AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-dark-blue.usdz",
+     "size": 2809318
+    },
+    {
+     "file": "planter-48in-round-end-recycle-blue.usdz",
+     "name": "48\" Round End AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-recycle-blue.usdz",
+     "size": 2884965
+    },
+    {
+     "file": "planter-48in-round-end-teal.usdz",
+     "name": "48\" Round End AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-teal.usdz",
+     "size": 2854967
+    },
+    {
+     "file": "planter-48in-round-end-red.usdz",
+     "name": "48\" Round End AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-red.usdz",
+     "size": 2835102
+    },
+    {
+     "file": "planter-48in-round-end-orange.usdz",
+     "name": "48\" Round End AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-orange.usdz",
+     "size": 2853134
+    },
+    {
+     "file": "planter-48in-round-end-dark-brown.usdz",
+     "name": "48\" Round End AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-dark-brown.usdz",
+     "size": 2827926
+    },
+    {
+     "file": "planter-48in-round-end-tan.usdz",
+     "name": "48\" Round End AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-tan.usdz",
+     "size": 2884700
+    },
+    {
+     "file": "planter-48in-round-end-magenta.usdz",
+     "name": "48\" Round End AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-magenta.usdz",
+     "size": 2882916
+    },
+    {
+     "file": "planter-48in-round-end-greystone.usdz",
+     "name": "48\" Round End AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-greystone.usdz",
+     "size": 2964375
+    },
+    {
+     "file": "planter-48in-round-end-sandstone.usdz",
+     "name": "48\" Round End AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-sandstone.usdz",
+     "size": 3002193
+    },
+    {
+     "file": "planter-48in-round-end-millstone.usdz",
+     "name": "48\" Round End AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-millstone.usdz",
+     "size": 2945187
+    },
+    {
+     "file": "planter-48in-round-end-greenstone.usdz",
+     "name": "48\" Round End AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-greenstone.usdz",
+     "size": 2949958
+    },
+    {
+     "file": "planter-48in-round-end-bluestone.usdz",
+     "name": "48\" Round End AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/usdz/planter-48in-round-end-bluestone.usdz",
+     "size": 2954174
+    },
+    {
+     "file": "planter-48in-round-end-usdz-colours.zip",
+     "name": "48\" Round End AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 5d80e14bfac6887c32edbde9adbbfd80.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/planter-48in-round-end-usdz-colours.zip",
+     "size": 20650545
+    },
+    {
+     "file": "planter-48in-divider-uv.glb",
+     "name": "48\" Divider 3D model with UVs (GLB)",
+     "note": "Same 48\" Divider model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/planter-48in-divider-uv.glb",
+     "size": 398432
+    },
+    {
+     "file": "planter-48in-divider-black.usdz",
+     "name": "48\" Divider AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-black.usdz",
+     "size": 1318768
+    },
+    {
+     "file": "planter-48in-divider-grey.usdz",
+     "name": "48\" Divider AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-grey.usdz",
+     "size": 1438984
+    },
+    {
+     "file": "planter-48in-divider-dark-green.usdz",
+     "name": "48\" Divider AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-dark-green.usdz",
+     "size": 1313248
+    },
+    {
+     "file": "planter-48in-divider-lime-green.usdz",
+     "name": "48\" Divider AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-lime-green.usdz",
+     "size": 1356581
+    },
+    {
+     "file": "planter-48in-divider-dark-blue.usdz",
+     "name": "48\" Divider AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-dark-blue.usdz",
+     "size": 1344528
+    },
+    {
+     "file": "planter-48in-divider-recycle-blue.usdz",
+     "name": "48\" Divider AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-recycle-blue.usdz",
+     "size": 1420175
+    },
+    {
+     "file": "planter-48in-divider-teal.usdz",
+     "name": "48\" Divider AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-teal.usdz",
+     "size": 1390177
+    },
+    {
+     "file": "planter-48in-divider-red.usdz",
+     "name": "48\" Divider AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-red.usdz",
+     "size": 1370312
+    },
+    {
+     "file": "planter-48in-divider-orange.usdz",
+     "name": "48\" Divider AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-orange.usdz",
+     "size": 1388344
+    },
+    {
+     "file": "planter-48in-divider-dark-brown.usdz",
+     "name": "48\" Divider AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-dark-brown.usdz",
+     "size": 1363136
+    },
+    {
+     "file": "planter-48in-divider-tan.usdz",
+     "name": "48\" Divider AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-tan.usdz",
+     "size": 1419910
+    },
+    {
+     "file": "planter-48in-divider-magenta.usdz",
+     "name": "48\" Divider AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-magenta.usdz",
+     "size": 1418126
+    },
+    {
+     "file": "planter-48in-divider-greystone.usdz",
+     "name": "48\" Divider AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-greystone.usdz",
+     "size": 1499585
+    },
+    {
+     "file": "planter-48in-divider-sandstone.usdz",
+     "name": "48\" Divider AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-sandstone.usdz",
+     "size": 1537403
+    },
+    {
+     "file": "planter-48in-divider-millstone.usdz",
+     "name": "48\" Divider AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-millstone.usdz",
+     "size": 1480397
+    },
+    {
+     "file": "planter-48in-divider-greenstone.usdz",
+     "name": "48\" Divider AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-greenstone.usdz",
+     "size": 1485168
+    },
+    {
+     "file": "planter-48in-divider-bluestone.usdz",
+     "name": "48\" Divider AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/usdz/planter-48in-divider-bluestone.usdz",
+     "size": 1489384
+    },
+    {
+     "file": "planter-48in-divider-usdz-colours.zip",
+     "name": "48\" Divider AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 ccfe967ed94da95d1d12431ec5274282.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/planter-48in-divider-usdz-colours.zip",
+     "size": 12208470
+    },
+    {
+     "file": "planter-hanging-basket-24in-uv.glb",
+     "name": "24\" Hanging Basket 3D model with UVs (GLB)",
+     "note": "Same 24\" Hanging Basket model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/planter-hanging-basket-24in-uv.glb",
+     "size": 465588
+    },
+    {
+     "file": "planter-hanging-basket-24in-black.usdz",
+     "name": "24\" Hanging Basket AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-black.usdz",
+     "size": 1544334
+    },
+    {
+     "file": "planter-hanging-basket-24in-grey.usdz",
+     "name": "24\" Hanging Basket AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-grey.usdz",
+     "size": 1664550
+    },
+    {
+     "file": "planter-hanging-basket-24in-dark-green.usdz",
+     "name": "24\" Hanging Basket AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-green.usdz",
+     "size": 1538814
+    },
+    {
+     "file": "planter-hanging-basket-24in-lime-green.usdz",
+     "name": "24\" Hanging Basket AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-lime-green.usdz",
+     "size": 1582147
+    },
+    {
+     "file": "planter-hanging-basket-24in-dark-blue.usdz",
+     "name": "24\" Hanging Basket AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-blue.usdz",
+     "size": 1570094
+    },
+    {
+     "file": "planter-hanging-basket-24in-recycle-blue.usdz",
+     "name": "24\" Hanging Basket AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-recycle-blue.usdz",
+     "size": 1645741
+    },
+    {
+     "file": "planter-hanging-basket-24in-teal.usdz",
+     "name": "24\" Hanging Basket AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-teal.usdz",
+     "size": 1615743
+    },
+    {
+     "file": "planter-hanging-basket-24in-red.usdz",
+     "name": "24\" Hanging Basket AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-red.usdz",
+     "size": 1595878
+    },
+    {
+     "file": "planter-hanging-basket-24in-orange.usdz",
+     "name": "24\" Hanging Basket AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-orange.usdz",
+     "size": 1613910
+    },
+    {
+     "file": "planter-hanging-basket-24in-dark-brown.usdz",
+     "name": "24\" Hanging Basket AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-brown.usdz",
+     "size": 1588702
+    },
+    {
+     "file": "planter-hanging-basket-24in-tan.usdz",
+     "name": "24\" Hanging Basket AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-tan.usdz",
+     "size": 1645476
+    },
+    {
+     "file": "planter-hanging-basket-24in-magenta.usdz",
+     "name": "24\" Hanging Basket AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-magenta.usdz",
+     "size": 1643692
+    },
+    {
+     "file": "planter-hanging-basket-24in-greystone.usdz",
+     "name": "24\" Hanging Basket AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-greystone.usdz",
+     "size": 1725151
+    },
+    {
+     "file": "planter-hanging-basket-24in-sandstone.usdz",
+     "name": "24\" Hanging Basket AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-sandstone.usdz",
+     "size": 1762969
+    },
+    {
+     "file": "planter-hanging-basket-24in-millstone.usdz",
+     "name": "24\" Hanging Basket AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-millstone.usdz",
+     "size": 1705963
+    },
+    {
+     "file": "planter-hanging-basket-24in-greenstone.usdz",
+     "name": "24\" Hanging Basket AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-greenstone.usdz",
+     "size": 1710734
+    },
+    {
+     "file": "planter-hanging-basket-24in-bluestone.usdz",
+     "name": "24\" Hanging Basket AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-bluestone.usdz",
+     "size": 1714950
+    },
+    {
+     "file": "planter-hanging-basket-24in-usdz-colours.zip",
+     "name": "24\" Hanging Basket AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 48d6eb2e921d5f35b8a994b0599ff0fb.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/planter-hanging-basket-24in-usdz-colours.zip",
+     "size": 12861366
+    },
+    {
+     "file": "planter-33in-conical-uv.glb",
+     "name": "33\" Conical 3D model with UVs (GLB)",
+     "note": "Same 33\" Conical model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/planter-33in-conical-uv.glb",
+     "size": 3845432
+    },
+    {
+     "file": "planter-33in-conical-black.usdz",
+     "name": "33\" Conical AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-black.usdz",
+     "size": 7831348
+    },
+    {
+     "file": "planter-33in-conical-grey.usdz",
+     "name": "33\" Conical AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-grey.usdz",
+     "size": 7951564
+    },
+    {
+     "file": "planter-33in-conical-dark-green.usdz",
+     "name": "33\" Conical AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-dark-green.usdz",
+     "size": 7825828
+    },
+    {
+     "file": "planter-33in-conical-lime-green.usdz",
+     "name": "33\" Conical AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-lime-green.usdz",
+     "size": 7869161
+    },
+    {
+     "file": "planter-33in-conical-dark-blue.usdz",
+     "name": "33\" Conical AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-dark-blue.usdz",
+     "size": 7857108
+    },
+    {
+     "file": "planter-33in-conical-recycle-blue.usdz",
+     "name": "33\" Conical AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-recycle-blue.usdz",
+     "size": 7932755
+    },
+    {
+     "file": "planter-33in-conical-teal.usdz",
+     "name": "33\" Conical AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-teal.usdz",
+     "size": 7902757
+    },
+    {
+     "file": "planter-33in-conical-red.usdz",
+     "name": "33\" Conical AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-red.usdz",
+     "size": 7882892
+    },
+    {
+     "file": "planter-33in-conical-orange.usdz",
+     "name": "33\" Conical AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-orange.usdz",
+     "size": 7900924
+    },
+    {
+     "file": "planter-33in-conical-dark-brown.usdz",
+     "name": "33\" Conical AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-dark-brown.usdz",
+     "size": 7875716
+    },
+    {
+     "file": "planter-33in-conical-tan.usdz",
+     "name": "33\" Conical AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-tan.usdz",
+     "size": 7932490
+    },
+    {
+     "file": "planter-33in-conical-magenta.usdz",
+     "name": "33\" Conical AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-magenta.usdz",
+     "size": 7930706
+    },
+    {
+     "file": "planter-33in-conical-greystone.usdz",
+     "name": "33\" Conical AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-greystone.usdz",
+     "size": 8012165
+    },
+    {
+     "file": "planter-33in-conical-sandstone.usdz",
+     "name": "33\" Conical AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-sandstone.usdz",
+     "size": 8049983
+    },
+    {
+     "file": "planter-33in-conical-millstone.usdz",
+     "name": "33\" Conical AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-millstone.usdz",
+     "size": 7992977
+    },
+    {
+     "file": "planter-33in-conical-greenstone.usdz",
+     "name": "33\" Conical AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-greenstone.usdz",
+     "size": 7997748
+    },
+    {
+     "file": "planter-33in-conical-bluestone.usdz",
+     "name": "33\" Conical AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/usdz/planter-33in-conical-bluestone.usdz",
+     "size": 8001964
+    },
+    {
+     "file": "planter-33in-conical-usdz-colours.zip",
+     "name": "33\" Conical AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 b31193bd3e23de81d49fca8d1d87ce83.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/planter-33in-conical-usdz-colours.zip",
+     "size": 49752050
+    },
+    {
+     "file": "planter-34in-square-uv.glb",
+     "name": "34\" Square 3D model with UVs (GLB)",
+     "note": "Same 34\" Square model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/planter-34in-square-uv.glb",
+     "size": 1479964
+    },
+    {
+     "file": "planter-34in-square-black.usdz",
+     "name": "34\" Square AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-black.usdz",
+     "size": 3888593
+    },
+    {
+     "file": "planter-34in-square-grey.usdz",
+     "name": "34\" Square AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-grey.usdz",
+     "size": 4008809
+    },
+    {
+     "file": "planter-34in-square-dark-green.usdz",
+     "name": "34\" Square AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-dark-green.usdz",
+     "size": 3883073
+    },
+    {
+     "file": "planter-34in-square-lime-green.usdz",
+     "name": "34\" Square AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-lime-green.usdz",
+     "size": 3926406
+    },
+    {
+     "file": "planter-34in-square-dark-blue.usdz",
+     "name": "34\" Square AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-dark-blue.usdz",
+     "size": 3914353
+    },
+    {
+     "file": "planter-34in-square-recycle-blue.usdz",
+     "name": "34\" Square AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-recycle-blue.usdz",
+     "size": 3990000
+    },
+    {
+     "file": "planter-34in-square-teal.usdz",
+     "name": "34\" Square AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-teal.usdz",
+     "size": 3960002
+    },
+    {
+     "file": "planter-34in-square-red.usdz",
+     "name": "34\" Square AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-red.usdz",
+     "size": 3940137
+    },
+    {
+     "file": "planter-34in-square-orange.usdz",
+     "name": "34\" Square AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-orange.usdz",
+     "size": 3958169
+    },
+    {
+     "file": "planter-34in-square-dark-brown.usdz",
+     "name": "34\" Square AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-dark-brown.usdz",
+     "size": 3932961
+    },
+    {
+     "file": "planter-34in-square-tan.usdz",
+     "name": "34\" Square AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-tan.usdz",
+     "size": 3989735
+    },
+    {
+     "file": "planter-34in-square-magenta.usdz",
+     "name": "34\" Square AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-magenta.usdz",
+     "size": 3987951
+    },
+    {
+     "file": "planter-34in-square-greystone.usdz",
+     "name": "34\" Square AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-greystone.usdz",
+     "size": 4069410
+    },
+    {
+     "file": "planter-34in-square-sandstone.usdz",
+     "name": "34\" Square AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-sandstone.usdz",
+     "size": 4107228
+    },
+    {
+     "file": "planter-34in-square-millstone.usdz",
+     "name": "34\" Square AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-millstone.usdz",
+     "size": 4050222
+    },
+    {
+     "file": "planter-34in-square-greenstone.usdz",
+     "name": "34\" Square AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-greenstone.usdz",
+     "size": 4054993
+    },
+    {
+     "file": "planter-34in-square-bluestone.usdz",
+     "name": "34\" Square AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/usdz/planter-34in-square-bluestone.usdz",
+     "size": 4059209
+    },
+    {
+     "file": "planter-34in-square-usdz-colours.zip",
+     "name": "34\" Square AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 06b57464ada23c3907b301313658ccbb.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/planter-34in-square-usdz-colours.zip",
+     "size": 25814058
     },
     {
      "file": "trash-can-mill3000.glb",

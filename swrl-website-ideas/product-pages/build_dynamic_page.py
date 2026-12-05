@@ -1013,6 +1013,46 @@ var AR_MODELS = {
     cameraOrbit: '38deg 68deg 130m',
     defaultColor: 'millstone',
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '48" Round End': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_f6db3ba39102453eb5d1fc8cc44e7d0b.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-round-end-',
+    cameraTarget: '0m 11.5m 0m',
+    cameraOrbit: '38deg 68deg 150m',
+    defaultColor: 'sandstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '34" Square': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_60fee9b5125846b6ab8ea35b07ed2a09.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-34in-square-',
+    cameraTarget: '0m 13m 0m',
+    cameraOrbit: '38deg 68deg 105m',
+    defaultColor: 'sandstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '33" Conical': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_b6b15a693d334dbab917761131763671.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-33in-conical-',
+    cameraTarget: '0m 11.7m 0m',
+    cameraOrbit: '38deg 68deg 105m',
+    defaultColor: 'greenstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '24" Hanging Basket': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_807f7b6316754752939d9775e93a32ba.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-24in-',
+    cameraTarget: '0m 6.6m 0m',
+    cameraOrbit: '38deg 68deg 70m',
+    defaultColor: 'sandstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '48" Divider': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_3173c8dca8ef4f198d43bcd7eb5a1709.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-divider-',
+    cameraTarget: '0m 11m 0m',
+    cameraOrbit: '38deg 68deg 150m',
+    defaultColor: 'millstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   }
   /* Next up: 20" Hanging Basket - needs its Wix GLB URL. */
 };

@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- ABOUT US PAGE — Sybertech Waste Reduction Ltd.
+Paste this WHOLE file into the new About Us page's HtmlComponent (#html1) via
+Edit Code. No dataset, no Velo, no downloads section. All copy is from the
+live home page (swrl.com, checked Nov 21, 2026) and the Product & Services
+Catalogue Introduction (p.2) and Hazardous Waste section (pp.45-46) — verbatim
+unless noted. Light-only, transparent background; apply the v1 Custom Code
+(Body-end, All pages) and Publish, then judge on the live page, not Preview.
+NOTE: swrl.com has no About Us page today — /about-us returns 404 — so this
+is a new page, not a rebuild. Links below are all live page URLs already used
+in Dean's built home/category pages.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>About Us | Sybertech Waste Reduction Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--surface:#ffffff;--surface-2:#eef3ec;--ink:#132017;--ink-2:#2c3a30;--muted:#627065;--line:#d9e1d7;--line-strong:#becabe;--green:#166534;--green-bright:#1f8a46;--green-soft:#dcf0de;--dark-band:#1d2a20;--navy:#0f2a44;--gold:#d9a441;--radius:18px;--radius-sm:12px;--shadow:0 12px 32px rgba(19,32,23,.08),0 2px 8px rgba(19,32,23,.06)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--green)} button{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:720px){.wrap{padding:28px 24px 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+h1{font-size:clamp(30px,5.5vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;max-width:20ch}
+h1 span{color:var(--green-bright)}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.pitch{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.pitch strong{color:var(--ink-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+section.card{margin-top:18px;padding:20px}
+@media(min-width:720px){section.card{padding:24px}}
+section.card p{margin:0 0 12px;line-height:1.6;color:var(--ink-2)}
+section.card p:last-child{margin-bottom:0}
+.tagline{font-size:19px;font-weight:800;color:var(--green);margin:0}
+.fam-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.fam-grid{grid-template-columns:repeat(2,1fr)}}
+.fam-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;text-decoration:none;color:var(--ink);display:block}
+.fam-card:hover{border-color:var(--green-bright)}
+.fam-card h3{margin:0 0 6px;font-size:16px}
+.fam-card p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.fam-card .more{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:800;color:var(--green)}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:7px 0;line-height:1.55;color:var(--ink-2)}
+ul.tight li::marker{color:var(--green-bright)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.btn{appearance:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.contact{background:var(--dark-band);color:#fff}
+.contact h2{color:#fff}
+.contact p{color:#d7e2d8}
+.contact a{color:#fff}
+.contact-grid{display:grid;gap:16px}
+@media(min-width:640px){.contact-grid{grid-template-columns:1fr auto;align-items:center}}
+/* brand header — logo + tagline, same as the home page */
+.brand{text-align:center;margin:2px 0 18px}
+.brand img{max-width:420px;width:100%;height:auto;object-fit:contain}
+.brand .tagline{font-size:19px;font-weight:800;color:var(--ink);margin:10px 0 0}
+/* stats row */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:16px 14px;text-align:left}
+.stat b{display:block;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--green);line-height:1.05}.stat b .upto{display:inline;font-size:15px;font-weight:400;color:var(--green)}.stat b .num{display:inline;font-size:inherit;font-weight:inherit;color:inherit;line-height:inherit}
+.stat span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.4}
+.ic{flex:0 0 56px;width:56px;height:56px}.ic svg{display:block;width:100%;height:100%}
+.stat span.nowrap{display:inline;white-space:nowrap}
+.txt{flex:1;min-width:0}
+@keyframes ic-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes ic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ic-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.anim-cal{animation:ic-rock 2.4s ease-in-out infinite}
+.anim-coin{animation:ic-pulse 2.4s ease-in-out infinite}
+.anim-drop{animation:ic-bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.anim-cal,.anim-coin,.anim-drop{animation:none}}
+/* family card photos */
+.fam-card{padding:0;overflow:hidden}
+.fam-photo{aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fam-photo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fam-body{padding:16px}
+.fam-body h3{margin:0 0 6px;font-size:16px}
+.fam-body p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.fam-body .more{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:800;color:var(--green)}
+/* section header with a small icon beside the title */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sec-head img{width:64px;height:64px;object-fit:contain;flex:none}
+.sec-head h2{margin:0}
+.sec-more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--green);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <img src="https://static.wixstatic.com/media/d478b2_4f2a4634e37242e8b1198ea801372599~mv2.png/v1/fit/w_548,h_126,al_c,q_80,enc_avif,quality_auto/d478b2_4f2a4634e37242e8b1198ea801372599~mv2.png" alt="Sybertech Waste Reduction Ltd.">
+    <p class="tagline">Working Together for a Cleaner &amp; Safer Environment</p>
+  </div>
+
+  <span class="eyebrow">About Sybertech</span>
+  <h1>Working Together for a <span>Cleaner &amp; Safer Environment</span></h1>
+  <p class="pitch">Sybertech was incorporated in Vancouver, BC and has been in business for <strong>over 30 years</strong>.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="ic anim-cal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><path d="M10 22a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v4H10z" fill="#f59e0b"/><rect x="20" y="8" width="4" height="10" rx="2" fill="#374151"/><rect x="40" y="8" width="4" height="10" rx="2" fill="#374151"/><text x="32" y="45" text-anchor="middle" font-size="17" font-weight="800" fill="#166534" font-family="Archivo,Arial,sans-serif">30</text></svg></div><div class="txt"><b data-target="30" data-suffix="+">0+</b><span>Years in business</span></div></div>
+    <div class="stat"><div class="ic anim-coin"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#16a34a"/><circle cx="32" cy="32" r="22" fill="none" stroke="#15803d" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Archivo,Arial,sans-serif">$</text></svg></div><div class="txt"><b data-target="72" data-suffix="%"><span class="upto">Up to </span><span class="num">0%</span></b><span>Lower collection costs with <span class="nowrap">in-ground trash</span></span></div></div>
+    <div class="stat"><div class="ic anim-drop"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M32 8C32 8 14 28 14 40a18 18 0 0 0 36 0C50 28 32 8 32 8Z" fill="url(#dropGrad)"/><ellipse cx="25" cy="40" rx="5" ry="8" fill="#fff" opacity=".65"/></svg></div><div class="txt"><b data-target="80" data-suffix="%"><span class="upto">Up to </span><span class="num">0%</span></b><span>Less water with self-watering planters</span></div></div>
+  </div>
+
+  <section class="card">
+    <h2>Our story</h2>
+    <p>We started out in the hazardous waste industry; removing and recycling hazardous waste from a large number of hospitals, school districts, cities/towns and industrial clients. Over the years, we have grown and expanded our product lines while always keeping in mind our goals &mdash; to promote products designed to reduce operational costs while reducing worker injuries and to contribute to a cleaner and safer environment.</p>
+    <p>Every year, our sales team travels throughout North America, attending trade shows &amp; conventions and meeting with potential clients to discuss how we can add our Sybertech products to their plans &mdash; whether that be a new park &amp; trail system, a street rejuvenation project or a community garden initiative.</p>
+    <p>Sybertech is committed to bringing new and innovative technologies to the public and government to reduce expensive operational cost and provide a cleaner, safer environment.</p>
+  </section>
+
+  <section class="card">
+    <h2>What we do</h2>
+    <div class="fam-grid">
+      <a class="fam-card" href="https://www.swrl.com/self-watering-planters-and-baskets" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png" alt="Millennium Series self-watering rectangular planter" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>Self-Watering Reservoir Planters</h3>
+        <p>Our Millennium Series Self-Watering Reservoir Planters are commercial grade planters that will add lush plant growth to any space while significantly reducing the amount of watering frequencies required.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+      <a class="fam-card" href="https://www.swrl.com/in-ground-trash-and-recycling-containers" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/24bf3b_e7f95c8ae45b4bf0b74e1639112e9859~mv2.jpg/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/24bf3b_e7f95c8ae45b4bf0b74e1639112e9859~mv2.jpg" alt="Millennium Series in-ground trash cans in a park" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>In-Ground Trash Cans &amp; Recycling Containers</h3>
+        <p>The Millennium Series In-Ground Trash Cans &amp; Recycling Containers have a large, underground capacity that reduces operational costs by up to 72%. We also sell cranes to service our in-ground trash cans, which help to reduce possible staff injuries.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+      <a class="fam-card" href="https://www.swrl.com/dog-house-station-and-waste-bags" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_2f0e2f7d6c92480ab23ad356a531f290~mv2.png/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/d478b2_2f0e2f7d6c92480ab23ad356a531f290~mv2.png" alt="Dog House station with waste bags" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>Dog House Stations &amp; Waste Bags</h3>
+        <p>When used in combination with our Millennium Series Trash Systems, this innovative product line will help to keep parks and community spaces healthy and clean while remaining environmentally friendly.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+      <a class="fam-card" href="https://www.swrl.com/bulb-eater" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_8febf45afda34b9f8962f961fcab191d~mv2.png/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/d478b2_8febf45afda34b9f8962f961fcab191d~mv2.png" alt="Bulb Eater 3 with chute" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>Bulb Eater&reg; 3 &amp; 3L</h3>
+        <p>As the Canadian representative for Aircycle / Terracycle, we proudly offer cutting-edge technologies like the Bulb Eater&reg; 3 and Bulb Eater&reg; 3L with Intelli Technology, promoting responsible waste management.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+      <a class="fam-card" href="https://www.swrl.com/geta-grip-stair-treads" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_cb6662262e4244e6b86d1648f0eb20cf~mv2.png/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/d478b2_cb6662262e4244e6b86d1648f0eb20cf~mv2.png" alt="Get-a-Grip stainless steel stair treads" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>Get-a-Grip Stainless Steel Stair Treads</h3>
+        <p>Stainless steel stair treads for safer public and commercial steps &mdash; they help to prevent slips and falls, install in minutes, and will not corrode or discolor.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+      <a class="fam-card" href="https://www.swrl.com/e-z-reacher" target="_top">
+        <div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_21adb78666d846b0a984093ce9fffec0~mv2.png/v1/fit/w_548,h_366,al_c,q_80,enc_avif,quality_auto/d478b2_21adb78666d846b0a984093ce9fffec0~mv2.png" alt="E-Z Reacher pick-up tool" loading="lazy"></div>
+        <div class="fam-body">
+        <h3>E-Z Reacher Pick-Up Tools</h3>
+        <p>The heavy-duty helper at home, in the garden or on the job &mdash; pick up trash and debris without stretching, straining or bending, and keep your hands away from unsanitary items.</p>
+        <span class="more">Learn More &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <img src="https://static.wixstatic.com/media/d478b2_2692a3b1b0d54e26977cc991519f13b4~mv2.png/v1/fit/w_96,h_96,al_c,q_80,enc_avif,quality_auto/d478b2_2692a3b1b0d54e26977cc991519f13b4~mv2.png" alt="Hazardous waste services" loading="lazy">
+      <h2>Hazardous waste removal services</h2>
+    </div>
+    <p>For over 30 years, Sybertech has established itself as a trusted industry leader with roots in Vancouver, BC, initially specializing in hazardous waste removal.</p>
+    <p>Sybertech Waste Reduction Inc. has been assisting Western Canadian businesses with managing their industrial waste streams and hazardous waste for many years. Fortune 500 corporations, municipal, provincial, and federal government agencies, and small companies continue to rely on our turnkey waste management and disposal services.</p>
+    <ul class="tight">
+      <li>Corporate and facility wide onsite waste management system implementation and supervision</li>
+      <li>In-house chemical analysis for waste identification and characterization</li>
+      <li>Preparation of required documentation including waste profiles, manifests, and container labels</li>
+      <li>Labpacking, container cleanup and waste consolidation</li>
+      <li>Waste removal and transportation</li>
+      <li>Confined space entry and cleanup</li>
+      <li>Waste disposal including recycling, fuel recovery, and incineration</li>
+      <li>Supply of drums, overpacks, vermiculite, absorbents, etc. for waste packing and removal</li>
+    </ul>
+    <p style="margin-top:12px">Waste categories we handle: biohazardous waste, waste treatment and disposal (inorganic and organic), alternative fuel recycling, household hazardous waste, solvent recycling, and compressed gas cylinders and aerosols.</p>
+    <a class="sec-more" href="https://www.swrl.com/hazardous-waste" target="_top">Learn More &rarr;</a>
+  </section>
+
+  <section class="card">
+    <h2>Who we work with</h2>
+    <div class="chips">
+      <span class="chip">Municipalities &amp; cities</span>
+      <span class="chip">Parks &amp; trails</span>
+      <span class="chip">Hospitals</span>
+      <span class="chip">School districts</span>
+      <span class="chip">Universities</span>
+      <span class="chip">Hotels</span>
+      <span class="chip">Industrial clients</span>
+      <span class="chip">Government agencies</span>
+      <span class="chip">Community gardens</span>
+      <span class="chip">Streetscapes &amp; bike lanes</span>
+    </div>
+  </section>
+
+</div>
+<script>
+/* Stats count-up: each stat number animates 0 -> target over ~1.6s on load. */
+(function(){
+"use strict";
+var stats = document.querySelectorAll(".stat b");
+stats.forEach(function(el){
+  var target = parseInt(el.getAttribute("data-target"), 10);
+  var suffix = el.getAttribute("data-suffix") || "";
+  var num = el.querySelector(".num") || el;
+  if (isNaN(target)) return;
+  var start = null;
+  var dur = 1600;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    num.textContent = Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  num.textContent = "0" + suffix;
+  requestAnimationFrame(step);
+});
+})();
+</script>
+</body>
+</html>

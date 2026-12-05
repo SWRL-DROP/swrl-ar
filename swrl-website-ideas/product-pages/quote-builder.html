@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quote Builder — Sybertech</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:transparent;color:#1f2937;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:24px;line-height:1.2;margin:0 0 4px;color:#166534}
+  .intro{margin:0 0 12px;color:#4b5563;max-width:760px}
+  .intro b{color:#1f2937}
+  /* toolbar: search + category filters */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+  .search{flex:1 1 220px;min-width:200px;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .fbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #166534;background:#fff;color:#166534;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2}
+  .fbtn svg{width:16px;height:16px;flex:0 0 16px}
+  .fbtn:hover{background:#f0fdf4}
+  .fbtn.on{background:#166534;color:#fff}
+  .fbtn.on:hover{background:#14532d}
+  /* product list — compact rows, not big cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px 10px}
+  .card img{width:64px;height:48px;object-fit:contain;background:#fff;display:block;flex:0 0 64px}
+  .card .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .card .name{font-weight:700;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .no{font-size:11.5px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .spec{font-size:11.5px;color:#4b5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .add{flex:0 0 auto}
+  .addbtn{border:0;border-radius:999px;background:#166534;color:#fff;font-weight:700;font-size:12.5px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+  .addbtn:hover{background:#14532d}
+  .addbtn.inquote{background:#e7f0e7;color:#166534;border:1px solid #166534}
+  .empty{padding:28px;text-align:center;color:#6b7280;background:#fff;border:1px dashed #d1d5db;border-radius:12px}
+  /* quote */
+  .quote{margin-top:20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px}
+  .quote h2{margin:0 0 4px;font-size:19px;color:#166534}
+  .quote .sub{margin:0 0 10px;color:#6b7280;font-size:13.5px}
+  .line{display:flex;gap:12px;padding:10px 0;border-top:1px solid #e5e7eb;align-items:flex-start}
+  .line:first-of-type{border-top:0}
+  .line img.thumb{width:72px;height:54px;object-fit:contain;flex:0 0 72px;background:#fff;border:1px solid #f3f4f6;border-radius:8px}
+  .line .info{flex:1;min-width:0}
+  .line .lname{font-weight:700;font-size:15px}
+  .line .lno{font-size:12.5px;color:#6b7280}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d1d5db;cursor:pointer;padding:0}
+  .sw.on{box-shadow:0 0 0 2px #166534}
+  .swlbl{font-size:13px;color:#374151;margin-top:6px}
+  .swlbl b{color:#111827}
+  .variant{margin-top:8px;width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px;background:#fff;color:#1f2937}
+  .qtyrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .qty{display:inline-flex;align-items:center;border:1px solid #d1d5db;border-radius:8px;overflow:hidden}
+  .qty button{width:34px;height:34px;border:0;background:#f9fafb;font-size:18px;font-weight:700;cursor:pointer;color:#166534}
+  .qty input{width:52px;height:34px;border:0;text-align:center;font-size:15px;font-weight:700}
+  .rm{border:0;background:none;color:#b91c1c;font-size:13px;cursor:pointer;padding:6px 2px;text-decoration:underline}
+  .quote-empty{color:#6b7280;padding:10px 0 4px}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #e5e7eb;margin-top:14px;padding-top:16px}
+  .totals{font-size:15px}
+  .totals b{font-size:17px}
+  .quoteBtn{display:inline-block;background:#166534;color:#fff;font-weight:700;font-size:16px;padding:13px 22px;border-radius:10px;text-decoration:none;text-align:center}
+  .quoteBtn:hover{background:#14532d}
+  .quoteBtn.off{background:#9ca3af;pointer-events:none;cursor:not-allowed}
+  .fine{font-size:12.5px;color:#6b7280;margin-top:10px}
+  @media(max-width:640px){
+    .line{flex-wrap:wrap}
+    .line img.thumb{width:84px;height:64px;flex-basis:84px}
+    .summary{flex-direction:column;align-items:stretch}
+    .quoteBtn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <h1>Quote Builder</h1>
+  <p class="intro">Pick your products, choose a colour, bag size and quantity for each, then send it straight to our quote form. The request fills in automatically — just add your details and send.</p>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-cat="all" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</button>
+      <button class="fbtn" data-cat="planter" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 13c0-4-3-7-8-7 0 4 3 7 8 7z"/></svg>Self-Watering Planters</button>
+      <button class="fbtn" data-cat="trash" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>Trash Cans &amp; Skirting</button>
+      <button class="fbtn" data-cat="other" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Other Products</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="noMatch" hidden>No products match that search.</div>
+
+  <section class="quote" id="quoteBox" aria-label="Your quote">
+    <h2>Your Quote</h2>
+    <p class="sub">Colour and quantity are set per line — add the same product again to quote it in another colour or bag size. Planters come in 17 colours; the replacement bags come in 4 mill sizes; everything else is quoted by quantity only.</p>
+    <div id="lines"></div>
+    <div class="summary">
+      <div class="totals" id="totals">No products added yet.</div>
+      <a class="quoteBtn off" id="quoteBtn" href="https://www.swrl.com/request-quote" target="_top">&#9993; Request a Quote</a>
+    </div>
+    <p class="fine">The button opens the Request a Quote form with your whole quote filled in as plain text in the message box. Prices are quoted by our team — this builder collects what you need, it does not price it.</p>
+  </section>
+</div>
+
+<script>
+var PRODUCTS = [{"title": "54 Inch Rectangular", "no": "6054RE-SC / 6054RE-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/rectangular_lg_edited.png", "color": true, "base": "millstone", "spec": "Length: 54\" \u00b7 Width: 26\" \u00b7 Height: 21\"", "sort": 1, "variants": null, "variant_hint": null}, {"title": "48 Inch Flat End", "no": "6050RF-SC / 6050RF-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_ed10c09293b74fe6a61b4db6391dcb86~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1902_np_25%20(2)_edited.png", "color": true, "base": "millstone", "spec": "Length: 48\" \u00b7 Width: 20\" \u00b7 Height: 23\"", "sort": 2, "variants": null, "variant_hint": null}, {"title": "48 Inch Round End", "no": "6049RR-SC / 6049RR-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_612b414a8c834ed0942dcff9e28edff7~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/round_end_lg_edited.png", "color": true, "base": "millstone", "spec": "Length: 48\" \u00b7 Width: 20\" \u00b7 Height: 23\"", "sort": 3, "variants": null, "variant_hint": null}, {"title": "30 Inch Round", "no": "6030RO-SC / 6030RO-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 30\" \u00b7 Height: 20\"", "sort": 4, "variants": null, "variant_hint": null}, {"title": "36 Inch Round", "no": "6036RO-SC / 6036RO-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 36\" \u00b7 Height: 24\"", "sort": 5, "variants": null, "variant_hint": null}, {"title": "42 Inch Round", "no": "6042RO-SC / 6042RO-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 42\" \u00b7 Height: 30\"", "sort": 6, "variants": null, "variant_hint": null}, {"title": "34\" Square", "no": "6034SQ-SC / 6034SQ-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/square_lg_edited.png", "color": true, "base": "sandstone", "spec": "Length: 34\" \u00b7 Width: 34\" \u00b7 Height: 26\"", "sort": 7, "variants": null, "variant_hint": null}, {"title": "33 Inch Conical", "no": "6033CO-SC / 6033CO-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/conical_lg_edited.png", "color": true, "base": "greenstone", "spec": "Diameter: 33\" \u00b7 Height: 24\"", "sort": 8, "variants": null, "variant_hint": null}, {"title": "36 Inch Bowl Planter", "no": "6037BO-SC / 6037BO-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_aa48095eafa94b87a3f62a4269f74d52~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1902_np_16%20(2)_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 36\" \u00b7 Height: 23.6\"", "sort": 9, "variants": null, "variant_hint": null}, {"title": "48 Inch Divider", "no": "6048DV-SC / 6048DV-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/divider_lg_edited.png", "color": true, "base": "millstone", "spec": "Length: 48.7\" \u00b7 Width: 17.8\" \u00b7 Height: 22\"", "sort": 10, "variants": null, "variant_hint": null}, {"title": "20 Inch Square", "no": "6020SQ-SC / 6020SQ-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_314bf8745ae04d8ea6a50c752152c4f7~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/20_square_02_lg_edited.png", "color": true, "base": "millstone", "spec": "Length: 20\" \u00b7 Width: 20\" \u00b7 Height: 23\"", "sort": 11, "variants": null, "variant_hint": null}, {"title": "Sconce", "no": "6025WS-SC / 6026WS-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_272b1acd19aa4ae49ac35ece2c6f07d2~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1902_np_72%20(2)_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 24\" \u00b7 Width: 13\" \u00b7 Height: 16.25\"", "sort": 12, "variants": null, "variant_hint": null}, {"title": "20 Inch Hanging Basket", "no": "6020HP-SC / 6020HP-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_78142f358d084f5387e85ea8c4836008~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited_edited.png", "color": true, "base": "sandstone", "spec": "Diameter: 20\" \u00b7 Height: 9\"", "sort": 13, "variants": null, "variant_hint": null}, {"title": "24 Inch Hanging Basket", "no": "6024HP-SC / 6024HP-SF", "cat": "planter", "img": "https://static.wixstatic.com/media/d478b2_ed4590467751489bb073e669feb63dca~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited.png", "color": true, "base": "millstone", "spec": "Diameter: 24\" \u00b7 Height: 12\"", "sort": 14, "variants": null, "variant_hint": null}, {"title": "4000 Model - Bear Resistant", "no": "4000-SC / 4000-SF", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_7abff76cf2ee4d808ca31b3d8d8c4317~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Bear%20Cans.png", "color": false, "base": null, "spec": "", "sort": 1, "variants": null, "variant_hint": null}, {"title": "3000 Model - In-Ground Trash Can", "no": "3001-SCNEW / 3001-SFNEW", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/allentown%20pic%20edit%202017.png.jpg", "color": false, "base": null, "spec": "", "sort": 2, "variants": null, "variant_hint": null}, {"title": "2000 Model - In-Ground Trash Can", "no": "2000-SC / 2000-SF", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/11%20_new%20trash%20and%20recycling%20can%202017.png", "color": false, "base": null, "spec": "", "sort": 3, "variants": null, "variant_hint": null}, {"title": "1000 Model - In-Ground Trash Can", "no": "1000-SC / 1000-SF", "cat": "trash", "img": "https://static.wixstatic.com/media/24bf3b_590b4fb3aef84174bf17ad401c0a60b7~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Mill%201000%20-%20with%20steel%20skirt%20and%20recycle%20basket%202024.png", "color": false, "base": null, "spec": "", "sort": 4, "variants": null, "variant_hint": null}, {"title": "500 Model - Above-Ground Trash Can", "no": "Mill 500 - SC / Mill 500 - SF", "cat": "trash", "img": "https://static.wixstatic.com/media/24bf3b_3ef7509b2e624636a6af13f71954b436~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Mill%20500%20-%20Above%20Ground%20unit%202024%20-%204.jpg", "color": false, "base": null, "spec": "", "sort": 5, "variants": null, "variant_hint": null}, {"title": "Plastic Molded Skirting", "no": "5025 SC / 5025 SF", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "color": false, "base": null, "spec": "", "sort": 6, "variants": null, "variant_hint": null}, {"title": "Steel Skirting", "no": "5023", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/North%20Las%20Vegas.jpg", "color": false, "base": null, "spec": "", "sort": 7, "variants": null, "variant_hint": null}, {"title": "Replacement Bags", "no": "5503 B or 5502 C\u2014Mill 3000 & Mill 4000\n5501 B or 5501 C\u2014Mill 2000\n5500 B\u2014Mill 1000\n5602\u2014Mill 500", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png", "color": false, "base": null, "spec": "Mill 3000 & 4000 Bags - 30 bags per roll \u00b7 Bag Size: 47.5\u201d X 118\u201d \u00b7 Mill 2000 Bags - 50 bags per roll \u00b7 Bag Size: 47.5\u201d x 87\u201d \u00b7 Mill 1000 Bags - 75 bags per roll \u00b7 Bag Size: 27.5\u201d x 75\u201d \u00b7 Mill 500 Bags - 50 bags per roll \u00b7 Bag Size: 47.5\u201d X 48\u201d", "sort": 8, "variants": [{"slug": "mill-3000-4000", "label": "Mill 3000 & 4000", "no": "5503 B / 5502 C", "detail": "30 per roll, 47.5\" x 118\""}, {"slug": "mill-2000", "label": "Mill 2000", "no": "5501 B / 5501 C", "detail": "50 per roll, 47.5\" x 87\""}, {"slug": "mill-1000", "label": "Mill 1000", "no": "5500 B", "detail": "75 per roll, 27.5\" x 75\""}, {"slug": "mill-500", "label": "Mill 500", "no": "5602", "detail": "50 per roll, 47.5\" x 48\""}], "variant_hint": "4 options \u2014 Mill 500 to Mill 3000 & 4000"}, {"title": "Lifting Platform Assembly", "no": "2700\u2014Mill 2000 or 3700\u2014Mill 3000 & Mill 4000", "cat": "trash", "img": "https://static.wixstatic.com/media/d478b2_3c91f444b6494f8bae76fc0b98d6d8a8~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Platform%20Strap.png", "color": false, "base": null, "spec": "", "sort": 9, "variants": null, "variant_hint": null}, {"title": "Bulb Eater\u00ae 3", "no": "BE3", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_aeac248e84b4487d9109090b27909f56~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1%20-%20BE3%20with%20Chute%20high%20res.png", "color": false, "base": null, "spec": "", "sort": 1, "variants": null, "variant_hint": null}, {"title": "Standard Bottom-Pull Dog House Dispenser", "no": "90ST-6", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_2f0e2f7d6c92480ab23ad356a531f290~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1902_np_61%20(2).png", "color": false, "base": null, "spec": "", "sort": 1, "variants": null, "variant_hint": null}, {"title": "Bulb Eater\u00ae 3L", "no": "BE3L", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_2a8c71c6e95d43d98144deb24e909956~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/3%20-%20be%203l%20hi%20res%20copy%20with%20chute.png", "color": false, "base": null, "spec": "", "sort": 2, "variants": null, "variant_hint": null}, {"title": "Large Front-Pull Dog House Dispenser", "no": "90ST-13", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_42ffe6eefcf54317906f4f629348bc98~mv2.jpg/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/1902_np_62%20(2).jpg", "color": false, "base": null, "spec": "", "sort": 2, "variants": null, "variant_hint": null}, {"title": "Standard Dog Waste Bags", "no": "90ST-8", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_2ae4b4a7543945809e81bf6345dec5f1~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Dog%20Waste%20Bag%20dimensions%20photo%20edit.png", "color": false, "base": null, "spec": "", "sort": 3, "variants": null, "variant_hint": null}, {"title": "Large Dog Waste Bag", "no": "90ST-12", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_2ae4b4a7543945809e81bf6345dec5f1~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Dog%20Waste%20Bag%20dimensions%20photo%20edit.png", "color": false, "base": null, "spec": "", "sort": 4, "variants": null, "variant_hint": null}, {"title": "E-Z Reacher", "no": "8032S-32 / Product # 8040S-40 / Product # 8048S-48", "cat": "other", "img": "https://static.wixstatic.com/media/d478b2_21adb78666d846b0a984093ce9fffec0~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/EZ%20Reacher.jpg", "color": false, "base": null, "spec": "", "sort": 999, "variants": null, "variant_hint": null}, {"title": "Get a Grip - Stainless Steel Stair Tread", "no": "Get-a-Grip - Box", "cat": "other", "img": "https://static.wixstatic.com/media/24bf3b_d87b2d0b124c4e7b8f643362a8ad8c81~mv2.png/v1/fit/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Get-a-Grip%20Stainless%20Steel%20Stair%20Treads.png", "color": false, "base": null, "spec": "", "sort": 999, "variants": null, "variant_hint": null}];
+var COLOURS = [{"slug": "black", "name": "Black", "hex": "#21252e"}, {"slug": "grey", "name": "Grey", "hex": "#929dbd"}, {"slug": "dark-green", "name": "Dark Green", "hex": "#1c3532"}, {"slug": "lime-green", "name": "Lime Green", "hex": "#01a14b"}, {"slug": "dark-blue", "name": "Dark Blue", "hex": "#0a2c5c"}, {"slug": "recycle-blue", "name": "Recycle Blue", "hex": "#1487d8"}, {"slug": "teal", "name": "Teal", "hex": "#25bfbd"}, {"slug": "red", "name": "Red", "hex": "#910a1e"}, {"slug": "orange", "name": "Orange", "hex": "#e42c0f"}, {"slug": "dark-brown", "name": "Dark Brown", "hex": "#2a2420"}, {"slug": "tan", "name": "Tan", "hex": "#ac6645"}, {"slug": "magenta", "name": "Magenta", "hex": "#b136a0"}, {"slug": "greystone", "name": "Greystone", "hex": "#b7b6b1"}, {"slug": "sandstone", "name": "Sandstone", "hex": "#c4b68b"}, {"slug": "millstone", "name": "Millstone", "hex": "#94938b"}, {"slug": "greenstone", "name": "Greenstone", "hex": "#3d8274"}, {"slug": "bluestone", "name": "Bluestone", "hex": "#3067a7"}];
+var colourBySlug = {};
+COLOURS.forEach(function(c){ colourBySlug[c.slug] = c; });
+var quote = []; /* {id, title, no, img, color(bool), colorSlug, qty, variants, variantSlug} — one line per Add, so the same product can appear twice in different colours / bag sizes */
+var nextId = 1;
+var cat = "all", q = "";
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function $(id){ return document.getElementById(id); }
+
+function renderGrid(){
+  var grid = $("grid");
+  var list = PRODUCTS.filter(function(p){
+    if(cat !== "all" && p.cat !== cat) return false;
+    if(q && (p.title + " " + p.no).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  $("noMatch").hidden = list.length > 0;
+  grid.innerHTML = list.map(function(p){
+    var count = quote.filter(function(l){ return l.title === p.title; }).length;
+    return '<article class="card" data-title="' + esc(p.title) + '">' +
+      (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
+      '<div class="body">' +
+        '<div class="name">' + esc(p.title) + '</div>' +
+        (p.variants ? '<div class="no">' + esc(p.variant_hint) + '</div>'
+                     : (p.no ? '<div class="no">' + esc(p.no) + '</div>' : '')) +
+        (p.spec ? '<div class="spec">' + esc(p.spec) + '</div>' : '') +
+      '</div>' +
+      '<div class="add"><button class="addbtn' + (count ? ' inquote' : '') + '" type="button" data-add="' + esc(p.title) + '">' +
+        (count ? '+ Add (' + count + ' in quote)' : '+ Add') + '</button></div>' +
+      '</article>';
+  }).join("");
+  resize();
+}
+
+function swatchRow(line){
+  var p = line;
+  var html = '<div class="swatches" role="group" aria-label="Choose a colour">';
+  COLOURS.forEach(function(c){
+    var on = p.colorSlug === c.slug ? ' on' : '';
+    html += '<button class="sw' + on + '" type="button" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" data-color="' + esc(c.slug) + '" data-line="' + p.id + '" style="background:' + esc(c.hex) + '"></button>';
+  });
+  html += '</div><div class="swlbl">Colour: <b>' + esc(colourBySlug[p.colorSlug].name) + '</b></div>';
+  return html;
+}
+
+function variantOf(l){
+  if(!l.variants) return null;
+  for(var i=0;i<l.variants.length;i++){ if(l.variants[i].slug === l.variantSlug) return l.variants[i]; }
+  return l.variants[0];
+}
+
+function variantRow(l){
+  var html = '<select class="variant" data-variant="' + l.id + '" aria-label="Choose a bag option">';
+  l.variants.forEach(function(v){
+    html += '<option value="' + esc(v.slug) + '"' + (l.variantSlug === v.slug ? ' selected' : '') + '>' + esc(v.label) + ' — ' + esc(v.no) + ' — ' + esc(v.detail) + '</option>';
+  });
+  return html + '</select>';
+}
+
+function renderQuote(){
+  var box = $("lines");
+  if(!quote.length){
+    box.innerHTML = '<div class="quote-empty">Nothing added yet — pick a product above.</div>';
+  } else {
+    box.innerHTML = quote.map(function(l){
+      var v = variantOf(l);
+      return '<div class="line">' +
+        (l.img ? '<img class="thumb" src="' + esc(l.img) + '" alt="' + esc(l.title) + '">' : '') +
+        '<div class="info">' +
+          '<div class="lname">' + esc(l.title) + '</div>' +
+          (v ? '<div class="lno">' + esc(v.label + ' — ' + v.no + ' · ' + v.detail) + '</div>'
+             : (l.no ? '<div class="lno">' + esc(l.no) + '</div>' : '')) +
+          (v ? variantRow(l) : '') +
+          (l.color ? swatchRow(l) : '') +
+          '<div class="qtyrow"><span class="qty"><button type="button" data-dec="' + l.id + '" aria-label="Decrease quantity">−</button>' +
+          '<input type="number" min="1" value="' + l.qty + '" data-qty="' + l.id + '" aria-label="Quantity">' +
+          '<button type="button" data-inc="' + l.id + '" aria-label="Increase quantity">+</button></span>' +
+          '<button class="rm" type="button" data-rm="' + l.id + '">Remove</button></div>' +
+        '</div></div>';
+    }).join("");
+  }
+  var n = quote.length, units = quote.reduce(function(s,l){ return s + l.qty; }, 0);
+  $("totals").innerHTML = n
+    ? 'Total: <b>' + n + ' product' + (n>1?'s':'') + '</b> · <b>' + units + ' unit' + (units>1?'s':'') + '</b>'
+    : 'No products added yet.';
+  var btn = $("quoteBtn");
+  if(n){
+    btn.classList.remove("off");
+    btn.href = "https://www.swrl.com/request-quote?message=" + encodeURIComponent("\n\n\n----------------------------------------\n" + buildMessage());
+    btn.textContent = "✉ Request a Quote — " + n + " product" + (n>1?"s":"") + ", " + units + " units";
+  } else {
+    btn.classList.add("off");
+    btn.href = "https://www.swrl.com/request-quote";
+    btn.textContent = "✉ Request a Quote";
+  }
+  resize();
+}
+
+function buildMessage(){
+  var lines = ["Quote Builder — Request for quote", ""];
+  quote.forEach(function(l, i){
+    var s = (i+1) + ". " + l.title;
+    var v = variantOf(l);
+    if(v) s += " — " + v.label + " (" + v.no + ", " + v.detail + ")";
+    else if(l.no) s += " (" + l.no + ")";
+    if(l.color) s += " — Colour: " + colourBySlug[l.colorSlug].name;
+    s += " — Qty: " + l.qty;
+    lines.push(s);
+  });
+  var units = quote.reduce(function(s,l){ return s + l.qty; }, 0);
+  lines.push("");
+  lines.push("Total: " + quote.length + " product" + (quote.length>1?"s":"") + ", " + units + " unit" + (units>1?"s":""));
+  return lines.join("\n");
+}
+
+function addProduct(title){
+  var p = null;
+  PRODUCTS.forEach(function(x){ if(x.title === title) p = x; });
+  if(!p) return;
+  /* Always a fresh line — the same product can be quoted twice in
+     two different colours. */
+  quote.push({ id: nextId++, title: p.title, no: p.no, img: p.img,
+    color: !!p.color, colorSlug: p.base || "millstone", qty: 1,
+    variants: p.variants || null,
+    variantSlug: p.variants ? p.variants[0].slug : null });
+  renderGrid(); renderQuote();
+  var box = $("quoteBox");
+  if(box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var add = t.closest ? t.closest("[data-add]") : null;
+  if(add){ addProduct(add.getAttribute("data-add")); return; }
+  var sw = t.closest ? t.closest("[data-color]") : null;
+  if(sw){
+    var lineId = parseInt(sw.getAttribute("data-line"), 10);
+    quote.forEach(function(l){ if(l.id === lineId) l.colorSlug = sw.getAttribute("data-color"); });
+    renderQuote(); return;
+  }
+  var inc = t.closest ? t.closest("[data-inc]") : null;
+  if(inc){ var iId = parseInt(inc.getAttribute("data-inc"), 10); quote.forEach(function(l){ if(l.id === iId) l.qty += 1; }); renderQuote(); return; }
+  var dec = t.closest ? t.closest("[data-dec]") : null;
+  if(dec){ var dId = parseInt(dec.getAttribute("data-dec"), 10); quote.forEach(function(l){ if(l.id === dId) l.qty = Math.max(1, l.qty - 1); }); renderQuote(); return; }
+  var rm = t.closest ? t.closest("[data-rm]") : null;
+  if(rm){
+    var rId = parseInt(rm.getAttribute("data-rm"), 10);
+    quote = quote.filter(function(l){ return l.id !== rId; });
+    renderGrid(); renderQuote(); return;
+  }
+  var fb = t.closest ? t.closest(".fbtn") : null;
+  if(fb){
+    cat = fb.getAttribute("data-cat");
+    document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.toggle("on", b === fb); });
+    renderGrid(); return;
+  }
+});
+document.addEventListener("change", function(e){
+  var vsel = e.target.closest ? e.target.closest("[data-variant]") : null;
+  if(vsel){
+    var vId = parseInt(vsel.getAttribute("data-variant"), 10);
+    quote.forEach(function(l){ if(l.id === vId) l.variantSlug = vsel.value; });
+    renderQuote(); return;
+  }
+  var inp = e.target.closest ? e.target.closest("[data-qty]") : null;
+  if(inp){
+    var v = parseInt(inp.value, 10);
+    if(isNaN(v) || v < 1) v = 1;
+    var qId = parseInt(inp.getAttribute("data-qty"), 10);
+    quote.forEach(function(l){ if(l.id === qId) l.qty = v; });
+    renderQuote();
+  }
+});
+document.addEventListener("input", function(e){
+  if(e.target && e.target.id === "search"){ q = e.target.value.trim().toLowerCase(); renderGrid(); }
+});
+
+function resize(){
+  if(window.parent && window.parent.postMessage){
+    var h = document.getElementById("wrap").offsetHeight;
+    window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+  }
+}
+window.addEventListener("load", function(){ renderGrid(); renderQuote(); });
+renderGrid(); renderQuote();
+</script>
+</body>
+</html>

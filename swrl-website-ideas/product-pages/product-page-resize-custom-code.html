@@ -1,0 +1,244 @@
+<!-- AUTO-RESIZE + HERO VIDEO FIT + SCROLL REVEAL — Wix Custom Code (Body-end)
+SETUP (do this once, in the Wix dashboard):
+  1. Dashboard > Settings > Custom Code > Add Custom Code.
+  2. Paste this whole file.
+  3. Placement: Body - end.
+  4. Apply to: All pages. (The script only acts where it finds something
+     to size — an embed posting a resize message, the home hero video, or
+     an embed listening for an in-view message — so it is harmless on
+     pages with none of those.)
+  5. Publish.
+  NOTE: Custom Code only runs on the PUBLISHED site, not in Preview.
+  Judge it on the live site, not in Preview or the editor.
+
+WHAT IT DOES (four jobs, one file):
+  A. EMBED RESIZE — Velo can resize an HtmlComponent (#html1) but it
+     cannot resize its section — that line was tried and does not take.
+     Resizing the embed alone leaves the section short, so the page below
+     never moves down and the extra content overlaps it. This script
+     listens for {type:"resize", height} messages from an embed, finds
+     that embed's iframe, and grows the iframe, every wrapper between it
+     and the section, and the section itself, in the real DOM. The page
+     grows on its own once the section grows.
+  B. HERO VIDEO FIT — the home page hero (section5) has a background
+     video, 1920x700 (aspect 2.743). A background video always covers its
+     section, so on a narrow phone screen the section is far taller than
+     the video is wide, and the video is cropped hard left and right
+     (a skinny vertical slice). This script finds that video by its file
+     id, reads its real aspect ratio, and — only when the section would
+     otherwise crop the video left/right — sets the section height to
+     section-width / aspect-ratio, so the whole video fits. It re-runs on
+     load and on window resize / orientation change. On desktop the video
+     already fits, so nothing changes there.
+  C. HERO AUTOPLAY ATTEMPT — after fitting, the script also tries to play
+     the hero video (muted) and retries on the first tap. This is a
+     best-effort: it makes autoplay as reliable as the browser allows.
+     It CANNOT beat iOS Low Power Mode or Chrome Data Saver — those block
+     autoplay at the OS/browser level and no website code can override
+     them. In Low Power Mode the video will still need one tap.
+  D. SCROLL REVEAL (added Nov 21, 2026) — an HtmlComponent iframe is
+     sized to its full content, so code inside the iframe cannot tell
+     when the user scrolls to it (its own viewport is the whole section).
+     This parent-side observer watches every iframe and posts
+     {type:"in-view"} to it the first time it scrolls into view.
+     Embeds that listen (e.g. the About us section) animate their
+     content in; embeds that do not listen ignore the message, so it is
+     harmless on pages with no listening embed.
+-->
+<script>
+(function () {
+  // ---------- A. EMBED RESIZE ----------
+  // Find the iframe that sent the message, by matching its window.
+  // (Robust - does not rely on Wix-generated DOM IDs.)
+  function findIframe(source) {
+    var frames = document.querySelectorAll("iframe");
+    for (var i = 0; i < frames.length; i++) {
+      try {
+        if (frames[i].contentWindow === source) return frames[i];
+      } catch (e) { /* a frame we cannot inspect - skip it */ }
+    }
+    return null;
+  }
+
+  function grow(iframe, h) {
+    iframe.style.height = h + "px";
+    iframe.style.minHeight = h + "px";
+    // The iframe's bottom edge, measured once (its top does not move
+    // when the wrappers below it grow).
+    var fr = iframe.getBoundingClientRect();
+    // Walk up from the iframe, growing every wrapper, until the section.
+    // Each ancestor is made tall enough to contain the iframe bottom,
+    // plus 24px of breathing room. Stop at the <section> - the page
+    // container above it grows on its own.
+    var el = iframe.parentElement;
+    var guard = 0;
+    while (el && guard < 10) {
+      guard++;
+      var er = el.getBoundingClientRect();
+      var need = Math.ceil(fr.bottom - er.top) + 24;
+      el.style.height = need + "px";
+      el.style.minHeight = need + "px";
+      if (el.tagName === "SECTION" || (el.id && el.id.toLowerCase().indexOf("section") === 0)) break;
+      el = el.parentElement;
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.type !== "resize") return;
+    var h = Number(data.height);
+    if (!(h > 100) || h > 20000) return;
+    var iframe = findIframe(event.source);
+    if (iframe) {
+      grow(iframe, h);
+      // Job D: an embed that just reported its size is present — watch it
+      // for scroll reveal too (covers embeds added after page load).
+      if (revealObserver) { try { revealObserver.observe(iframe); } catch (e) { /* skip */ } }
+    }
+  });
+
+  // ---------- B. HERO VIDEO FIT (home page, section5) ----------
+  // The home hero background video file id. Found by matching the video
+  // element's src, so no Wix-generated DOM id is needed.
+  var HERO_VIDEO_ID = "d478b2_00d4d96960bc484d90b5cdfcee0c9d51";
+  // Fallback aspect ratio (width / height) from ffprobe: 1920x700.
+  // The video's real videoWidth/videoHeight is preferred once loaded.
+  var HERO_ASPECT_FALLBACK = 1920 / 700;
+
+  function videoSrc(v) {
+    var s = v.currentSrc || v.src || "";
+    if (s) return s;
+    var sources = v.getElementsByTagName("source");
+    for (var i = 0; i < sources.length; i++) {
+      if (sources[i].src) return sources[i].src;
+    }
+    return "";
+  }
+
+  function fitHeroVideo() {
+    var videos = document.querySelectorAll("video");
+    for (var i = 0; i < videos.length; i++) {
+      var v = videos[i];
+      if (videoSrc(v).indexOf(HERO_VIDEO_ID) === -1) continue;
+      var ar = HERO_ASPECT_FALLBACK;
+      if (v.videoWidth && v.videoHeight) ar = v.videoWidth / v.videoHeight;
+      // Walk up to the containing <section>.
+      var el = v.parentElement, guard = 0, section = null;
+      while (el && guard < 12) {
+        guard++;
+        if (el.tagName === "SECTION" || (el.id && el.id.toLowerCase().indexOf("section") === 0)) { section = el; break; }
+        el = el.parentElement;
+      }
+      if (!section) continue;
+      var r = section.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      // Only when the section is wider than the video is tall relative
+      // to it — i.e. the video would be cropped left/right. Then size
+      // the section to the video: height = width / aspect-ratio.
+      // On desktop the video already fits, so this leaves it alone.
+      if (r.width / r.height < ar) {
+        var fitH = Math.ceil(r.width / ar);
+        section.style.height = fitH + "px";
+        section.style.minHeight = fitH + "px";
+      }
+    }
+  }
+
+  function armHeroVideo() {
+    var videos = document.querySelectorAll("video");
+    for (var i = 0; i < videos.length; i++) {
+      (function (v) {
+        if (videoSrc(v).indexOf(HERO_VIDEO_ID) === -1) return;
+        // Re-fit once the real dimensions are known, and if the source
+        // swaps (Wix serves several renditions).
+        v.addEventListener("loadedmetadata", fitHeroVideo);
+        v.addEventListener("loadeddata", fitHeroVideo);
+      })(videos[i]);
+    }
+    fitHeroVideo();
+    tryPlayHero();
+  }
+
+  // ---------- C. HERO AUTOPLAY ATTEMPT ----------
+  // Best-effort: make sure the hero video is muted and ask it to play.
+  // A muted play() is the only form browsers allow without a tap, and
+  // setting muted as a property (not just the attribute) is what Safari
+  // actually checks. In iOS Low Power Mode or Chrome Data Saver the
+  // play() promise rejects and the video stays paused — no website code
+  // can override that. So also retry on the first tap anywhere, which
+  // is a user gesture and unlocks playback.
+  function tryPlayHero() {
+    var videos = document.querySelectorAll("video");
+    for (var i = 0; i < videos.length; i++) {
+      var v = videos[i];
+      if (videoSrc(v).indexOf(HERO_VIDEO_ID) === -1) continue;
+      try {
+        v.muted = true;
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("autoplay", "");
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { /* blocked - waits for a tap */ });
+      } catch (e) { /* no video API - ignore */ }
+    }
+  }
+  var heroPlayedOnTap = false;
+  function playOnFirstTap() {
+    if (heroPlayedOnTap) return;
+    heroPlayedOnTap = true;
+    tryPlayHero();
+  }
+  document.addEventListener("pointerdown", playOnFirstTap);
+  document.addEventListener("touchstart", playOnFirstTap);
+
+  // ---------- D. SCROLL REVEAL — tell embeds when they enter view ----------
+  // An HtmlComponent iframe is sized to its full content, so code inside
+  // the iframe cannot tell when the user scrolls to it. This parent-side
+  // observer watches every iframe and posts {type:"in-view"} to it the
+  // first time it scrolls into view. Embeds that listen (e.g. the About
+  // us section) animate their content in; embeds that do not listen
+  // ignore the message. Fires once per iframe, then stops watching it.
+  var revealObserver = null;
+  function armRevealObserver() {
+    if (typeof IntersectionObserver === "undefined") return;
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var fr = entry.target;
+          revealObserver.unobserve(fr);
+          try {
+            if (fr.contentWindow && fr.contentWindow.postMessage) {
+              fr.contentWindow.postMessage({ type: "in-view" }, "*");
+            }
+          } catch (e) { /* a frame we cannot message - skip it */ }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }
+    var frames = document.querySelectorAll("iframe");
+    for (var i = 0; i < frames.length; i++) {
+      try { revealObserver.observe(frames[i]); } catch (e) { /* skip */ }
+    }
+  }
+  // Observe on load and re-scan shortly after (Wix can add iframes late).
+  if (document.readyState === "complete") { armRevealObserver(); }
+  else { window.addEventListener("load", armRevealObserver); }
+  setTimeout(armRevealObserver, 800);
+  setTimeout(armRevealObserver, 2000);
+
+  // Run on load and on resize/orientation change (debounced so one final
+  // size wins after a rotation). Also re-scan shortly after load in case
+  // the background video element is added late.
+  var heroTimer = null;
+  function scheduleFit() {
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = setTimeout(function () { armHeroVideo(); }, 120);
+  }
+  if (document.readyState === "complete") { armHeroVideo(); }
+  else { window.addEventListener("load", armHeroVideo); }
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("orientationchange", scheduleFit);
+  setTimeout(armHeroVideo, 800);
+  setTimeout(armHeroVideo, 2000);
+})();
+</script>

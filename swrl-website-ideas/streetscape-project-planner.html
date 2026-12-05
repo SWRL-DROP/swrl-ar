@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- STREETSCAPE PROJECT PLANNER — Wix paste-in (Add Elements > Embed Code > Embed HTML).
+Product data is the same 11-model Millennium Series catalogue as the Planter Spacing Calculator,
+copied verbatim from its published specs on swrl.com. QUOTE: the button links to
+https://www.swrl.com/request-quote?message= (target _top); the message starts with blank lines,
+then a separator line, then the project summary — same pattern as the spacing calculator.
+END CAPS: flat-end and round-end caps use the 48″ Flat End / 48″ Round End models from the
+same catalogue, so their specs are the published ones. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Streetscape Project Planner — Sybertech Millennium Planters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#f4f6f1;
+        --surface:#ffffff;
+        --surface-2:#eef3ec;
+        --surface-3:#e6ede3;
+        --ink:#132017;
+        --ink-2:#2c3a30;
+        --muted:#627065;
+        --line:#d9e1d7;
+        --line-strong:#becabe;
+        --green:#166534;
+        --green-bright:#1f8a46;
+        --green-soft:#dcf0de;
+        --green-paint:#2a9d5c;
+        --dark-band:#1d2a20;
+        --ground:#ddd5c2;
+        --ground-2:#cfc4ab;
+        --amber:#92400e;
+        --amber-bg:#fef3c7;
+        --radius:18px;
+        --radius-sm:12px;
+        --shadow:0 12px 32px rgba(19,32,23,.08), 0 2px 8px rgba(19,32,23,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1410;
+          --surface:#171e18;
+          --surface-2:#1e2820;
+          --surface-3:#243026;
+          --ink:#eef5ee;
+          --ink-2:#d3ddd3;
+          --muted:#9aab9d;
+          --line:#2a362c;
+          --line-strong:#3a4a3d;
+          --green:#4ade80;
+          --green-bright:#22c55e;
+          --green-soft:#1a2e1e;
+          --green-paint:#34c06a;
+          --dark-band:#10160f;
+          --ground:#3a352a;
+          --ground-2:#2e2a21;
+          --amber:#fbbf24;
+          --amber-bg:#2a2110;
+          --shadow:0 12px 32px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height:1.5;
+      }
+      a{color:var(--green)}
+      button, input, select{font:inherit}
+      .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+      @media(min-width:720px){.wrap{padding:28px 24px 56px}}
+
+      /* Header */
+      .eyebrow{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+        margin-bottom:10px;
+      }
+      .eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+      .header-top{display:flex;align-items:center;gap:16px}
+      .header-logo{width:84px;height:84px;object-fit:cover;border-radius:18px;flex-shrink:0;display:block}
+      @media(min-width:720px){.header-top{gap:20px}.header-logo{width:104px;height:104px;border-radius:22px}}
+      h1{
+        font-size:clamp(32px,6vw,52px);
+        line-height:.95;letter-spacing:-.03em;font-weight:900;margin:0;max-width:18ch;
+      }
+      h1 span{color:var(--green-bright)}
+      .lede{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:64ch}
+      .lede strong{color:var(--ink-2)}
+
+      /* Presets */
+      .presets{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+      .presets-label{width:100%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .preset{
+        appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+        padding:9px 13px;border-radius:99px;font-size:13.5px;font-weight:600;cursor:pointer;
+      }
+      .preset:hover{border-color:var(--green-bright)}
+      .preset:active{transform:translateY(1px)}
+      .preset b{color:var(--ink)}
+
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);
+      }
+      .card h2{margin:0;font-size:18px;letter-spacing:-.02em}
+      .card h3{margin:0;font-size:14px;letter-spacing:-.01em}
+      .hint{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 0}
+
+      /* ---------- Product selector ---------- */
+      .products{margin-top:22px;padding:20px}
+      @media(min-width:720px){.products{padding:24px}}
+      .prod-group-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+      .prod-group-label:first-of-type{margin-top:14px}
+      .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+      @media(min-width:960px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+      .prod-card{
+        appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--surface);
+        border-radius:14px;padding:0;cursor:pointer;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;
+      }
+      .prod-card:hover{border-color:var(--green-bright)}
+      .prod-card[aria-pressed="true"]{border-color:var(--green-bright);background:var(--green-soft);box-shadow:0 0 0 1px var(--green-bright)}
+      .prod-card .thumb{aspect-ratio:3/2;background:#ffffff;overflow:hidden;flex-shrink:0}
+      .prod-card .thumb img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+      .prod-card .meta{padding:9px 11px 11px}
+      .prod-card b{display:block;font-size:14.5px;line-height:1.25}
+      .prod-card .dims{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+      .prod-card .len{font-size:12px;color:var(--green);font-weight:800;margin-top:3px;font-family:"IBM Plex Mono",monospace}
+
+      .prod-detail{
+        margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+        display:grid;gap:0;overflow:hidden;
+      }
+      @media(min-width:720px){.prod-detail{grid-template-columns:340px 1fr}}
+      .prod-detail .photo{background:#ffffff;min-height:200px}
+      .prod-detail .photo img{width:100%;height:100%;max-height:340px;object-fit:contain;padding:14px;display:block}
+      .prod-detail .info{padding:16px 18px}
+      .prod-detail .info h3{font-size:19px;letter-spacing:-.02em}
+      .prod-detail .best{color:var(--ink-2);font-size:14px;line-height:1.55;margin:6px 0 0;max-width:56ch}
+      .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+      @media(min-width:520px){.spec-grid{grid-template-columns:repeat(3,1fr)}}
+      .spec{background:var(--surface);padding:9px 11px}
+      .spec .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .spec .v{font-size:14px;font-weight:800;margin-top:1px}
+      .spec .v small{font-weight:600;color:var(--muted);font-size:12px}
+      .prod-detail .links{margin-top:12px;font-size:13.5px;font-weight:700}
+
+      /* Layout */
+      .grid{display:grid;gap:18px;margin-top:18px}
+      @media(min-width:920px){.grid{grid-template-columns:400px 1fr;align-items:start}}
+
+      .controls{padding:20px}
+      @media(min-width:720px){.controls{padding:24px}}
+      .in-use{
+        display:flex;gap:10px;align-items:center;background:var(--green-soft);border:1px solid var(--line);
+        border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:var(--ink-2);
+      }
+      .in-use img{width:52px;height:40px;object-fit:contain;border-radius:8px;flex-shrink:0;background:#ffffff}
+      .in-use b{color:var(--ink)}
+      .in-use button{margin-left:auto;flex-shrink:0;appearance:none;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
+
+      .field{padding:18px 0;border-top:1px solid var(--line)}
+      .field:first-of-type{border-top:0;padding-top:16px}
+      .field[hidden]{display:none !important}
+      .calc-mode button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+      .calc-mode button[aria-pressed="true"] small{color:rgba(255,255,255,.82)}
+      @media (prefers-color-scheme: dark){.calc-mode button[aria-pressed="true"]{background:#22c55e;color:#0f1410;border-color:#22c55e}.calc-mode button[aria-pressed="true"] small{color:rgba(15,20,16,.75)}}
+      .reverse-note{background:var(--green-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-top:10px}
+      .reverse-note b{color:var(--ink)}
+      .warn-note{background:var(--amber-bg);color:var(--amber);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;font-weight:600;margin-top:10px;display:none}
+      .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+      .field-head label{font-weight:800;font-size:15px;letter-spacing:-.01em}
+      .field-head .sub{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+
+      /* segmented */
+      .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+      .seg button{
+        flex:1;appearance:none;border:0;background:transparent;color:var(--muted);
+        padding:9px 8px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2;
+      }
+      .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid var(--line)}
+      .seg button small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+      .seg-units{display:grid;grid-template-columns:1fr 1fr}
+      .seg-units button small{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+      @media(min-width:520px){.controls .seg-units{grid-template-columns:repeat(4,1fr)} .controls .seg-units button{padding-left:4px;padding-right:4px;font-size:13px}}
+
+      /* slider + number */
+      .slider-row{display:flex;align-items:center;gap:12px}
+      input[type="range"]{
+        flex:1;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;
+        background:linear-gradient(to right, var(--green-bright) var(--fill,50%), var(--surface-3) var(--fill,50%));
+        outline-offset:4px;min-width:0;
+      }
+      input[type="range"]::-webkit-slider-thumb{
+        -webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--surface);
+        border:3px solid var(--green-bright);box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:pointer;
+      }
+      input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--green-bright);cursor:pointer}
+      .numbox{display:flex;align-items:center;gap:6px;flex-shrink:0}
+      .numbox input{
+        width:84px;padding:10px 10px;border:1.5px solid var(--line-strong);border-radius:10px;
+        background:var(--surface);color:var(--ink);font-weight:800;font-size:16px;text-align:right;
+        font-family:"IBM Plex Mono", ui-monospace, monospace;
+      }
+      .numbox input:focus{outline:2px solid var(--green-bright);outline-offset:1px;border-color:transparent}
+      .numbox .unit{font-weight:700;color:var(--muted);font-size:14px;min-width:18px}
+      .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:6px;font-family:"IBM Plex Mono",monospace}
+
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .mini label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink-2)}
+      .mini input{
+        width:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);
+        color:var(--ink);font-weight:700;font-family:"IBM Plex Mono",monospace;
+      }
+      .mini input:focus{outline:2px solid var(--green-bright);outline-offset:1px}
+      .mini .u{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+
+      /* Results */
+      .results{overflow:hidden}
+      .result-top{
+        background:var(--dark-band);color:#f2f5f2;padding:22px 20px 18px;position:relative;
+      }
+      @media(min-width:720px){.result-top{padding:26px 24px 20px}}
+      .result-top::after{
+        content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+        background:linear-gradient(90deg,var(--green-bright),var(--green-paint));
+      }
+      .result-label{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#a7b8a9}
+      .big-count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+      .big-count strong{font-size:clamp(48px,9vw,76px);line-height:.95;letter-spacing:-.04em;font-weight:900}
+      .big-count span{font-size:18px;font-weight:700;color:#d7e2d8}
+      .result-sub{color:#b9c7ba;font-size:14px;margin:8px 0 6px;line-height:1.5;max-width:58ch}
+      .verdict{
+        display:inline-flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+        padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;color:#eef5ee;margin-top:8px;max-width:64ch;
+      }
+      .verdict i{width:9px;height:9px;border-radius:50%;background:#4ade80;flex-shrink:0;margin-top:5px}
+      .verdict:has(#verdictText:empty){display:none}
+
+      .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+      @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+      .stat{background:var(--surface);padding:16px}
+      .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+      .stat .v{font-size:22px;font-weight:900;letter-spacing:-.02em;margin-top:3px;font-family:"IBM Plex Mono",monospace}
+      .stat .d{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+      .viz{padding:20px}
+      @media(min-width:720px){.viz{padding:22px 24px}}
+      .viz-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+      .viz-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+
+      /* top-view diagram */
+      .ground{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line-strong);background:var(--ground)}
+      .ground-inner{padding:12px 12px 10px;position:relative}
+      .ground-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+      @media (prefers-color-scheme: dark){.ground-label{color:#b6ad97}}
+      .run-track-wrap{
+        margin-top:10px;border-radius:8px;padding:12px 8px;position:relative;
+        background:var(--ground-2);
+        background-image:radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.4px);background-size:14px 14px;
+      }
+      .lane-track{display:flex;align-items:center;height:40px;gap:0;overflow:hidden}
+      .p-block{
+        background:#14532d;border:1.5px solid #bbf7d0;flex-shrink:1;position:relative;min-width:0;
+        height:20px;align-self:center;border-radius:5px;
+        box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);
+        background-image:radial-gradient(circle at 30% 50%, #4ade80 0 3px, transparent 4px),radial-gradient(circle at 65% 55%, #22c55e 0 3px, transparent 4px),radial-gradient(circle at 50% 40%, #86efac 0 2px, transparent 3px);
+      }
+      .p-block.round{border-radius:99px;height:26px}
+      .p-block.square{border-radius:7px;height:24px}
+      @media (prefers-color-scheme: dark){.p-block{background-color:#166534}}
+      .gap-block{flex-shrink:1;min-width:0}
+      .opening-block{
+        flex-shrink:1;background:repeating-linear-gradient(45deg,#f5c542 0 7px,#222823 7px 14px);border-radius:3px;min-width:6px;
+        height:34px;align-self:center;
+      }
+      .lane-meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--ink-2);font-size:11.5px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+      @media (prefers-color-scheme: dark){.lane-meta{color:#d8d2c0}}
+      .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:600}
+      .legend span{display:inline-flex;align-items:center;gap:6px}
+      .sw{width:16px;height:10px;border-radius:3px;display:inline-block}
+      .sw-planter{width:24px;height:10px}
+      .sw-planter{background:#14532d;border:1.5px solid #86c99a}
+      .sw-ground{background:var(--ground-2);border:1px solid var(--line-strong)}
+      .sw-open{background:repeating-linear-gradient(45deg,#f5c542 0 4px,#222823 4px 8px)}
+      .truncated-note{font-size:12.5px;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:8px 10px;margin-top:12px;font-weight:600;display:none}
+
+      .breakdown{padding:0 20px 20px}
+      @media(min-width:720px){.breakdown{padding:0 24px 24px}}
+      .breakdown h3{margin-bottom:10px}
+      .rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+      .row{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;background:var(--surface);font-size:14px}
+      .row + .row{border-top:1px solid var(--line)}
+      .row span{color:var(--muted)}
+      .row b{font-family:"IBM Plex Mono",monospace;text-align:right}
+      .row.total{background:var(--green-soft);font-weight:800}
+      .row.total span{color:var(--ink-2)}
+
+      .actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 22px}
+      @media(min-width:720px){.actions{padding:0 24px 24px}}
+      .btn{
+        appearance:none;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;
+        display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2;
+      }
+      .btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+      @media (prefers-color-scheme: dark){.btn-primary{background:#22c55e;color:#0f1410;border-color:#22c55e}}
+      .btn-secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong)}
+      .btn:active{transform:translateY(1px)}
+      .copied{font-size:13px;color:var(--green);font-weight:700;align-self:center;display:none}
+
+      .how{margin-top:18px;padding:20px}
+      @media(min-width:720px){.how{padding:22px 24px}}
+      .how-grid{display:grid;gap:14px;margin-top:12px}
+      @media(min-width:720px){.how-grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:1020px){.how-grid{grid-template-columns:repeat(4,1fr)}}
+      .how-item{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface-2)}
+      .how-item b{display:block;font-size:14px;margin-bottom:4px}
+      .how-item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+      .how-item code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:6px;color:var(--ink)}
+      .foot{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6}
+      .foot a{font-weight:700}
+      :focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+    </style>
+    <style>
+      /* Extra rules for this planner (on top of the shared spacing-calculator styles) */
+      .model-pick label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink-2)}
+      .model-pick select{width:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
+      .model-pick select:focus{outline:2px solid var(--green-bright);outline-offset:1px}
+      .model-pick .row-specs{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.5}
+      .model-pick .row-specs b{color:var(--green)}
+      .p-block.cap{background:#b45309;border-color:#fde68a;background-image:radial-gradient(circle at 30% 50%, #fbbf24 0 3px, transparent 4px),radial-gradient(circle at 65% 55%, #f59e0b 0 3px, transparent 4px)}
+      @media (prefers-color-scheme: dark){.p-block.cap{background-color:#92400e}}
+      .sw-cap{background:#b45309;border:1.5px solid #fde68a}
+      .cap-note{background:var(--green-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-top:10px}
+      .cap-note b{color:var(--ink)}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-top">
+          <!-- LOGO: Measuring-tape header logo from Wix Media, URL supplied by Dean 2026-11-03 -->
+          <img class="header-logo" src="https://static.wixstatic.com/media/d478b2_3eec89e9dce24b54a6da45368f683b05~mv2.png" onerror="this.style.display='none'" alt="Olive calculator with a row of small planters above a measuring tape on its display">
+          <div>
+            <div class="eyebrow">Sybertech · Millennium Series</div>
+            <h1>Streetscape Project <span>Planner</span></h1>
+          </div>
+        </div>
+        <p class="lede">Plan a full streetscape run: enter the street length, pick your planter, set the gap, add driveways and crossings — and finish the run with <strong>flat-end or round-end caps</strong>. You'll get the planter count per side, the end-cap split, and the full project totals for water, soil, rock wool and filled weight.</p>
+
+        <div class="presets" aria-label="Quick scenarios">
+          <span class="presets-label">Try a scenario</span>
+          <button class="preset" type="button" data-preset="downtown"><b>Downtown block</b> · 54″ Rect · 150 m · 1 m gap</button>
+          <button class="preset" type="button" data-preset="bikelane"><b>Bike-lane barrier</b> · 54″ Rect · 1 km · 1 m gap · both sides</button>
+          <button class="preset" type="button" data-preset="mainstreet"><b>Town main street</b> · 250 m · 3 m gap · 4 openings</button>
+          <button class="preset" type="button" data-preset="gateway"><b>Gateway run</b> · 48″ Round End · round-end caps</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- CONTROLS -->
+        <section class="card controls" aria-label="Planner settings">
+          <h2>1 · Your street</h2>
+          <p class="hint">Drag a slider or type a number — the answer updates instantly.</p>
+
+          <div class="field" style="border-top:0">
+            <div class="in-use">
+              <!-- PHOTO SLOT: In-use photo (this is set automatically from the selected product) --><img id="inUseImg" src="https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png" alt="">
+              <div>Planter in use: <b id="inUseName">54″ Rectangular</b><br><span id="inUseLen">Footprint 54″ · 1.37 m along the run</span></div>
+              <button type="button" id="changePlanterBtn">Change</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label>Distance units</label><span class="sub">For run length</span></div>
+            <div class="seg seg-units" role="group" aria-label="Distance units for run length">
+              <button type="button" id="unitM" aria-pressed="true">Metres<small>m</small></button>
+              <button type="button" id="unitKm" aria-pressed="false">Kilometres<small>km</small></button>
+              <button type="button" id="unitFt" aria-pressed="false">Feet<small>ft</small></button>
+              <button type="button" id="unitMi" aria-pressed="false">Miles<small>mi</small></button>
+            </div>
+            <p class="hint">Pick km or miles for long corridors — the run length switches to that unit. Gap and openings follow along in metres (metric) or feet (imperial).</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="lengthInput">Run length</label>
+              <span class="sub" id="lengthSub">One continuous run</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="lengthRange" min="10" max="2000" step="5" value="150" aria-label="Run length slider">
+              <div class="numbox">
+                <input type="number" id="lengthInput" value="150" min="0" step="any" inputmode="decimal">
+                <span class="unit" id="lengthUnitLabel">m</span>
+              </div>
+            </div>
+            <div class="ticks"><span data-tick-length-min>10 m</span><span data-tick-length-max>2,000 m</span></div>
+            <p class="hint">The full frontage you want to plant along — a street block, a main street, a bike-lane barrier.</p>
+          </div>
+
+          <div class="field" id="modelField">
+            <div class="field-head"><label for="modelSelect">Planter model</label><span class="sub">Main run</span></div>
+            <div class="model-pick">
+              <select id="modelSelect"></select>
+              <div class="row-specs" id="modelSpecs"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="gapInput">Gap between planters</label>
+              <span class="sub">Clear space, edge to edge</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="gapRange" min="0.5" max="10" step="0.25" value="1" aria-label="Gap between planters slider">
+              <div class="numbox">
+                <input type="number" id="gapInput" value="1" min="0" step="0.25" inputmode="decimal">
+                <span class="unit" data-unit>m</span>
+              </div>
+            </div>
+            <div class="ticks"><span data-tick-gap-min>0.5 m</span><span data-tick-gap-max>10 m</span></div>
+            <p class="hint" id="gapHint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label>Number of runs</label></div>
+            <div class="seg" role="group" aria-label="Number of runs">
+              <button type="button" id="sideOne" aria-pressed="true">One run<small>Single row of planters</small></button>
+              <button type="button" id="sideBoth" aria-pressed="false">Two runs<small>Both sides of the street</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label>How the run ends</label><span class="sub">End caps</span></div>
+            <div class="seg" role="group" aria-label="End cap style" style="flex-wrap:wrap">
+              <button type="button" id="capSame" aria-pressed="true" style="flex:1 1 30%">Same model<small>Run ends as it runs</small></button>
+              <button type="button" id="capFlat" aria-pressed="false" style="flex:1 1 30%">Flat-end caps<small>48″ Flat End at each end</small></button>
+              <button type="button" id="capRound" aria-pressed="false" style="flex:1 1 30%">Round-end caps<small>48″ Round End at each end</small></button>
+            </div>
+            <div class="cap-note" id="capNote"></div>
+            <p class="hint">End caps replace the first and last planter of each run — one at each end — so the run finishes cleanly at crossings and gateways. They are counted separately in the breakdown and the quote.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label>Breaks in the run</label>
+              <span class="sub">Optional</span>
+            </div>
+            <div class="two-col">
+              <div class="mini">
+                <label for="openingsInput">No. of openings</label>
+                <input type="number" id="openingsInput" value="0" min="0" max="20" step="1" inputmode="numeric">
+                <div class="u">Driveways, doors, crossings, gates</div>
+              </div>
+              <div class="mini">
+                <label for="openingWidthInput">Width of each</label>
+                <input type="number" id="openingWidthInput" value="6" min="0" step="0.5" inputmode="decimal">
+                <div class="u" data-opening-unit>metres each</div>
+              </div>
+            </div>
+            <p class="hint">Openings split the run into equal segments. Planters are counted per segment, so you never end up with a planter blocking a doorway or driveway.</p>
+          </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section class="card results" aria-label="Results">
+          <div class="result-top">
+            <div class="result-label" id="resultLabel">Planters needed</div>
+            <div class="big-count" aria-live="polite">
+              <strong id="bigCount">—</strong>
+              <span id="bigCountLabel">planters total</span>
+            </div>
+            <p class="result-sub" id="resultSub"></p>
+            <div class="verdict"><i></i><span id="verdictText"></span></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="k" id="statPerSideK">Per run</div><div class="v" id="statPerSide">—</div><div class="d" id="statPerSideD"></div></div>
+            <div class="stat"><div class="k" id="statGapK">Actual gap</div><div class="v" id="statGap">—</div><div class="d" id="statGapD">Edge to edge</div></div>
+            <div class="stat"><div class="k">Centre spacing</div><div class="v" id="statSpacing">—</div><div class="d">Planter centre to centre</div></div>
+            <div class="stat"><div class="k">Run covered</div><div class="v" id="statCoverage">—</div><div class="d" id="statCoverageD"></div></div>
+          </div>
+
+          <div class="viz">
+            <div class="viz-head">
+              <h3>What it looks like — top view</h3>
+              <p id="vizCaption"></p>
+            </div>
+            <div class="ground" aria-hidden="true">
+              <div class="ground-inner">
+                <div class="ground-label"><span>Your run — top view</span><span id="roadLengthLabel"></span></div>
+                <div class="run-track-wrap">
+                  <div class="lane-track" id="laneTrack"></div>
+                  <div class="lane-meta"><span>◀ START</span><span id="laneMidLabel"></span><span>END ▶</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="sw sw-planter"></i> Planter</span>
+              <span><i class="sw sw-cap"></i> End cap</span>
+              <span><i class="sw sw-ground"></i> Open ground between planters</span>
+              <span><i class="sw sw-open"></i> Opening (kept clear)</span>
+            </div>
+            <div class="truncated-note" id="truncatedNote"></div>
+          </div>
+
+          <div class="breakdown">
+            <h3>Breakdown</h3>
+            <div class="rows" id="breakdownRows"></div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" id="quoteBtn" href="https://www.swrl.com/request-quote" target="_top">✉ Request a quote for this layout</a>
+            <button class="btn btn-secondary" type="button" id="copyBtn">Copy summary</button>
+            <span class="copied" id="copiedMsg">Copied ✓</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="card how" aria-label="How the count works">
+        <h2>How the count works</h2>
+        <div class="how-grid">
+          <div class="how-item">
+            <b>Exact gap</b>
+            <p>Planters are placed at your exact gap until the next one wouldn't fit. Count per segment = <code>⌊ (length + gap) ÷ (planter + gap) ⌋</code>. Any leftover is shown in the breakdown.</p>
+          </div>
+          <div class="how-item">
+            <b>End caps</b>
+            <p>With flat-end or round-end caps, the first and last planter of each run are swapped for a 48″ Flat End or 48″ Round End. The count doesn't change — only the mix does — and caps are listed on their own line in the breakdown and the quote.</p>
+          </div>
+          <div class="how-item">
+            <b>Openings</b>
+            <p>Each opening is subtracted from the run, then the run is split into equal segments around it. Planters are counted per segment, so nothing ever blocks a driveway, door or crossing.</p>
+          </div>
+          <div class="how-item">
+            <b>Project totals</b>
+            <p>Reservoir, soil, rock wool and filled weight are the published spec for each model × its count, added across the main planters and the end caps. Totals are what you order — spares are suggested on top.</p>
+          </div>
+        </div>
+        <p class="foot">All dimensions, reservoir and soil figures are the published specs for each Millennium Series model — see the product pages at <a href="https://www.swrl.com/self-watering-planters-and-baskets" target="_blank" rel="noopener">swrl.com/self-watering-planters-and-baskets</a> for more info. Planning a project? Sybertech Waste Reduction Ltd. supplies self-watering reservoir planters across Canada and the USA - contact us at <a href="mailto:sales@swrl.com">sales@swrl.com</a> or toll free at 1-888-888-7975.</p>
+      </section>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var M_TO_FT = 3.28084;
+        var M_PER_KM = 1000;
+        var M_PER_MI = 1609.344;
+        var IN_TO_M = 0.0254;
+        var LB_TO_KG = 0.45359237;
+
+        var PRODUCTS = [
+          
+/* PHOTO SLOT: 54″ Rectangular (rect54) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"rect54", group:"rect", name:"54″ Rectangular", dims:"54″L × 26″W × 21″H", dimsMetric:"137 × 66 × 53 cm", lenIn:54, reservoirL:189.80, reservoirGal:50.15, soil:8.6, emptyLb:56, filledLb:645.6, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/54-inch-rectangular", best:"The longest single unit in the line — fewest pieces to buy, place and fill on long streetscape, patio and barrier runs." },
+          
+/* PHOTO SLOT: 48″ Divider (divider48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"divider48", group:"rect", name:"48″ Divider", dims:"48.7″L × 17.8″W × 22″H", dimsMetric:"124 × 45 × 56 cm", lenIn:48.7, reservoirL:36.79, reservoirGal:9.72, soil:2.40, emptyLb:47.5, filledLb:176.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-divider", best:"Slim divider profile built for medians and for separating lanes, zones and seating areas where width is tight." },
+          
+/* PHOTO SLOT: 48″ Flat End (flatend48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"flatend48", group:"rect", name:"48″ Flat End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:79.49, reservoirGal:21.04, soil:3.96, emptyLb:54, filledLb:308.4, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_ed10c09293b74fe6a61b4db6391dcb86~mv2.jpg", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-flat-end", best:"Flat ends butt directly against the next planter, so a run can read as one near-continuous planter wall." },
+          
+/* PHOTO SLOT: 48″ Round End (roundend48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"roundend48", group:"rect", name:"48″ Round End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:74.46, reservoirGal:19.67, soil:3.72, emptyLb:48, filledLb:286.5, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_612b414a8c834ed0942dcff9e28edff7~mv2.jpg", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-round-end", best:"Same 48″ footprint as the Flat End, with rounded ends that soften corners at crossings, gateways and entrances." },
+          
+/* PHOTO SLOT: 42″ Round (round42) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round42", group:"round", name:"42″ Round", dims:"42″ dia. × 30″H", dimsMetric:"107 dia. × 76 cm", lenIn:42, reservoirL:187.30, reservoirGal:49.48, soil:13.9, emptyLb:69, filledLb:759.1, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/42-inch-round", best:"The largest round — a statement planter for entrances and plazas, with soil volume for shrubs and small trees." },
+          
+/* PHOTO SLOT: 36″ Round (round36) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round36", group:"round", name:"36″ Round", dims:"36″ dia. × 24″H", dimsMetric:"91 dia. × 61 cm", lenIn:36, reservoirL:137.60, reservoirGal:36.35, soil:7.50, emptyLb:46, filledLb:498.7, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-round", best:"The workhorse round planter — streetscapes, corners and curb bump-outs." },
+          
+/* PHOTO SLOT: 36″ Bowl Planter (bowl36) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"bowl36", group:"round", name:"36″ Bowl Planter", dims:"36″ dia. × 23.6″H", dimsMetric:"91 dia. × 60 cm", lenIn:36, reservoirL:52.62, reservoirGal:13.91, soil:5.5, emptyLb:45.5, filledLb:271.5, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_aa48095eafa94b87a3f62a4269f74d52~mv2.jpg", contain:true, shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-bowl-planter", best:"A wide bowl on a raised base — strong presence at entrances and on patios without a tall profile." },
+          
+/* PHOTO SLOT: 34″ Square (square34) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"square34", group:"round", name:"34″ Square", dims:"34″L × 34″W × 26″H", dimsMetric:"86 × 86 × 66 cm", lenIn:34, reservoirL:156.00, reservoirGal:41.28, soil:6.40, emptyLb:62, filledLb:533.9, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png", shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/34%22-square", best:"Big square footprint with a large reservoir — boardwalks, plazas and anywhere a substantial single planter is wanted." },
+          
+/* PHOTO SLOT: 33″ Conical (conical33) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"conical33", group:"round", name:"33″ Conical", dims:"33″ dia. × 24″H", dimsMetric:"84 dia. × 61 cm", lenIn:33, reservoirL:49.90, reservoirGal:13.20, soil:3.25, emptyLb:37, filledLb:212, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/33-inch-conical", best:"Classic tapered-pot shape that suits traditional streetscapes, entrances and patios." },
+          
+/* PHOTO SLOT: 30″ Round (round30) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round30", group:"round", name:"30″ Round", dims:"30″ dia. × 20″H", dimsMetric:"76 dia. × 51 cm", lenIn:30, reservoirL:95.56, reservoirGal:25.24, soil:3.82, emptyLb:29, filledLb:315.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/30-inch-round", best:"Compact round for tighter frontages, cafés and residential-style streetscaping." },
+          
+/* PHOTO SLOT: 20″ Square (square20) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"square20", group:"round", name:"20″ Square", dims:"20″L × 20″W × 23″H", dimsMetric:"51 × 51 × 58 cm", lenIn:20, reservoirL:28.00, reservoirGal:7.40, soil:1.03, emptyLb:18, filledLb:100.3, rockWool:3, img:"https://static.wixstatic.com/media/d478b2_314bf8745ae04d8ea6a50c752152c4f7~mv2.jpg", contain:true, shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/20-inch-square", best:"Small square accent planter — doorways, steps and filling short gaps in a run." },
+          
+          
+          
+        ];
+
+        var state = {
+          unit: "m",
+          lengthUnit: "m",
+          lengthM: 150,
+          gapM: 1,
+          productId: "rect54",
+          sides: 1,
+          openings: 0,
+          openingWidthM: 6,
+          capMode: "same"
+        };
+
+        function productById(id){
+          for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id === id) return PRODUCTS[i];
+          return PRODUCTS[0];
+        }
+        function product(){
+          return productById(state.productId);
+        }
+        function planterLenM(){
+          return product().lenIn * IN_TO_M;
+        }
+        function capProduct(){
+          if(state.capMode === "flat") return productById("flatend48");
+          if(state.capMode === "round") return productById("roundend48");
+          return null;
+        }
+
+        function $(id){ return document.getElementById(id); }
+        var els = {
+          lengthRange: $("lengthRange"), lengthInput: $("lengthInput"),
+          gapRange: $("gapRange"), gapInput: $("gapInput"),
+          openingsInput: $("openingsInput"), openingWidthInput: $("openingWidthInput"),
+          bigCount: $("bigCount"), bigCountLabel: $("bigCountLabel"), resultSub: $("resultSub"),
+          resultLabel: $("resultLabel"), verdictText: $("verdictText"),
+          gapHint: $("gapHint"), capNote: $("capNote"),
+          statPerSide: $("statPerSide"), statPerSideD: $("statPerSideD"),
+          statGap: $("statGap"), statGapD: $("statGapD"),
+          statSpacing: $("statSpacing"), statCoverage: $("statCoverage"), statCoverageD: $("statCoverageD"),
+          laneTrack: $("laneTrack"), vizCaption: $("vizCaption"), roadLengthLabel: $("roadLengthLabel"),
+          laneMidLabel: $("laneMidLabel"), truncatedNote: $("truncatedNote"),
+          breakdownRows: $("breakdownRows"), quoteBtn: $("quoteBtn"),
+          copyBtn: $("copyBtn"), copiedMsg: $("copiedMsg"), lengthSub: $("lengthSub"),
+          inUseImg: $("inUseImg"), inUseName: $("inUseName"), inUseLen: $("inUseLen"),
+          modelSpecs: $("modelSpecs")
+        };
+
+        function toDisplay(m){ return state.unit === "m" ? m : m * M_TO_FT; }
+        function fromDisplay(v){ return state.unit === "m" ? v : v / M_TO_FT; }
+        function toLengthDisplay(m){
+          if(state.lengthUnit === "km") return m / M_PER_KM;
+          if(state.lengthUnit === "mi") return m / M_PER_MI;
+          if(state.lengthUnit === "ft") return m * M_TO_FT;
+          return m;
+        }
+        function fromLengthDisplay(v){
+          if(state.lengthUnit === "km") return v * M_PER_KM;
+          if(state.lengthUnit === "mi") return v * M_PER_MI;
+          if(state.lengthUnit === "ft") return v / M_TO_FT;
+          return v;
+        }
+        function fmtLen(m, digits){
+          var v = toDisplay(m);
+          var d = (digits != null) ? digits : (v >= 100 ? 0 : (v >= 10 ? 1 : 2));
+          return v.toLocaleString("en-CA",{minimumFractionDigits:d, maximumFractionDigits:d}) + " " + state.unit;
+        }
+        function fmtLength(m, digits){
+          var v = toLengthDisplay(m);
+          var d;
+          if(digits != null) d = digits;
+          else if(state.lengthUnit === "km" || state.lengthUnit === "mi") d = v < 1 ? 3 : (v < 10 ? 2 : 1);
+          else d = v >= 100 ? 0 : (v >= 10 ? 1 : 2);
+          return v.toLocaleString("en-CA",{minimumFractionDigits:d, maximumFractionDigits:d}) + " " + state.lengthUnit;
+        }
+        function fmtLengthInput(m){
+          var v = toLengthDisplay(m);
+          if(state.lengthUnit === "km" || state.lengthUnit === "mi") return Math.round(v * 1000) / 1000;
+          return Math.round(v * 10) / 10;
+        }
+        function fmtNum(v, d){
+          return v.toLocaleString("en-CA",{minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+        }
+        function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+        function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+        /* ---------- model selector ---------- */
+        function fillSelect(sel, selectedId){
+          sel.innerHTML = "";
+          PRODUCTS.forEach(function(p){
+            var o = document.createElement("option");
+            o.value = p.id;
+            o.textContent = p.name + " — " + p.dims;
+            if(p.id === selectedId) o.selected = true;
+            sel.appendChild(o);
+          });
+        }
+        function syncModel(){
+          var p = product();
+          fillSelect($("modelSelect"), p.id);
+          els.modelSpecs.innerHTML = "<b>" + esc(p.dims) + "</b> · " + esc(p.dimsMetric) +
+            "<br>Reservoir " + fmtNum(p.reservoirL, p.reservoirL % 1 ? 2 : 0) + " L (" + p.reservoirGal + " US gal) · Soil " + p.soil + " ft³ · Rock wool " + p.rockWool + " pieces";
+          els.inUseImg.src = p.img;
+          els.inUseName.textContent = p.name;
+          els.inUseLen.textContent = "Footprint " + p.lenIn + "″ · " + (p.lenIn * IN_TO_M).toFixed(2) + " m along the run";
+        }
+        function syncCapButtons(){
+          $("capSame").setAttribute("aria-pressed", state.capMode === "same" ? "true" : "false");
+          $("capFlat").setAttribute("aria-pressed", state.capMode === "flat" ? "true" : "false");
+          $("capRound").setAttribute("aria-pressed", state.capMode === "round" ? "true" : "false");
+          var cap = capProduct();
+          if(!cap){
+            els.capNote.innerHTML = "No end caps — the run starts and ends with the <b>" + esc(product().name) + "</b>, same as the rest of the run.";
+          } else if(cap.id === state.productId){
+            els.capNote.innerHTML = "End caps are the <b>" + esc(cap.name) + "</b> — which is already the model for this run, so the mix is unchanged and caps are not counted separately.";
+          } else {
+            els.capNote.innerHTML = "One <b>" + esc(cap.name) + "</b> at each end of every run (" + cap.dims + "). They replace the first and last " + esc(product().name) + " — the count stays the same, the mix changes.";
+          }
+        }
+
+        /* ---------- slider fill ---------- */
+        function paintRange(r){
+          var pct = (r.value - r.min) / (r.max - r.min) * 100;
+          r.style.setProperty("--fill", pct + "%");
+        }
+
+        /* ---------- sync controls from state ---------- */
+        function syncUnitButtons(){
+          $("unitM").setAttribute("aria-pressed", state.lengthUnit === "m" ? "true" : "false");
+          $("unitKm").setAttribute("aria-pressed", state.lengthUnit === "km" ? "true" : "false");
+          $("unitFt").setAttribute("aria-pressed", state.lengthUnit === "ft" ? "true" : "false");
+          $("unitMi").setAttribute("aria-pressed", state.lengthUnit === "mi" ? "true" : "false");
+        }
+        function setLengthUnit(u){
+          state.lengthUnit = u;
+          state.unit = (u === "ft" || u === "mi") ? "ft" : "m";
+          syncUnitButtons();
+        }
+        function syncControls(){
+          syncUnitButtons();
+          if(state.lengthUnit === "km"){
+            els.lengthRange.min = 0.05; els.lengthRange.max = 5; els.lengthRange.step = 0.01;
+          } else if(state.lengthUnit === "mi"){
+            els.lengthRange.min = 0.03; els.lengthRange.max = 3; els.lengthRange.step = 0.01;
+          } else if(state.lengthUnit === "ft"){
+            els.lengthRange.min = 30; els.lengthRange.max = 6500; els.lengthRange.step = 15;
+          } else {
+            els.lengthRange.min = 10; els.lengthRange.max = 2000; els.lengthRange.step = 5;
+          }
+          if(state.unit === "m"){
+            els.gapRange.min = 0.5; els.gapRange.max = 10; els.gapRange.step = 0.25;
+          } else {
+            els.gapRange.min = 1.5; els.gapRange.max = 33; els.gapRange.step = 0.5;
+          }
+          els.lengthRange.value = toLengthDisplay(state.lengthM);
+          els.lengthInput.value = fmtLengthInput(state.lengthM);
+          els.gapRange.value = Math.round(toDisplay(state.gapM) * 100) / 100;
+          els.gapInput.value = Math.round(toDisplay(state.gapM) * 100) / 100;
+          els.openingWidthInput.value = Math.round(toDisplay(state.openingWidthM) * 10) / 10;
+          els.openingsInput.value = state.openings;
+          document.querySelectorAll("[data-unit]").forEach(function(el){ el.textContent = state.unit; });
+          var lu = document.getElementById("lengthUnitLabel"); if(lu) lu.textContent = state.lengthUnit;
+          document.querySelector("[data-opening-unit]").textContent = state.unit === "m" ? "metres each" : "feet each";
+          document.querySelector("[data-tick-length-min]").textContent =
+            state.lengthUnit === "km" ? "0.05 km" : state.lengthUnit === "mi" ? "0.03 mi" : state.lengthUnit === "ft" ? "30 ft" : "10 m";
+          document.querySelector("[data-tick-length-max]").textContent =
+            state.lengthUnit === "km" ? "5 km" : state.lengthUnit === "mi" ? "3 mi" : state.lengthUnit === "ft" ? "6,500 ft" : "2,000 m";
+          document.querySelector("[data-tick-gap-min]").textContent = state.unit === "m" ? "0.5 m" : "1.5 ft";
+          document.querySelector("[data-tick-gap-max]").textContent = state.unit === "m" ? "10 m" : "33 ft";
+          paintRange(els.lengthRange); paintRange(els.gapRange);
+        }
+        function setPressed(idA, idB, aActive){
+          $(idA).setAttribute("aria-pressed", aActive ? "true" : "false");
+          $(idB).setAttribute("aria-pressed", aActive ? "false" : "true");
+        }
+
+        /* ---------- core math ---------- */
+        function countPerSegment(segLen, P, G){
+          if(segLen < P) return { n: 0, occupied: 0, leftover: segLen };
+          var n = Math.floor((segLen + G) / (P + G) + 1e-9);
+          var occ = n * P + (n - 1) * G;
+          return { n: n, occupied: occ, leftover: segLen - occ };
+        }
+        function calculate(){
+          var P = planterLenM(), G = state.gapM;
+          var openingsTotal = state.openings * state.openingWidthM;
+          var usable = Math.max(0, state.lengthM - openingsTotal);
+          var segments = state.openings + 1;
+          var segLen = segments > 0 ? usable / segments : 0;
+          var per = countPerSegment(segLen, P, G);
+          var perSide = per.n * segments;
+          var total = perSide * state.sides;
+
+          var cap = capProduct();
+          var capsPerSide = 0, mainPerSide = perSide;
+          var capsActive = false;
+          if(cap && cap.id !== state.productId && perSide >= 2){
+            capsPerSide = 2;
+            mainPerSide = perSide - 2;
+            capsActive = true;
+          }
+          var mainCount = mainPerSide * state.sides;
+          var capCount = capsPerSide * state.sides;
+
+          var main = product();
+          var resL = mainCount * main.reservoirL + (capsActive ? capCount * cap.reservoirL : 0);
+          var resGal = mainCount * main.reservoirGal + (capsActive ? capCount * cap.reservoirGal : 0);
+          var soil = mainCount * main.soil + (capsActive ? capCount * cap.soil : 0);
+          var rock = mainCount * main.rockWool + (capsActive ? capCount * cap.rockWool : 0);
+          var filledLb = mainCount * main.filledLb + (capsActive ? capCount * cap.filledLb : 0);
+
+          return {
+            P: P, G: G, segments: segments, segLen: segLen, usable: usable,
+            perSegment: per, perSide: perSide, total: total,
+            actualGap: per.n > 1 ? G : 0, leftoverPerSegment: per.leftover,
+            coverage: usable > 0 ? (perSide * P) / state.lengthM * 100 : 0,
+            cap: capsActive ? cap : null, capsPerSide: capsPerSide, mainPerSide: mainPerSide,
+            mainCount: mainCount, capCount: capCount,
+            resL: resL, resGal: resGal, soil: soil, rock: rock,
+            filledLb: filledLb, filledKg: filledLb * LB_TO_KG
+          };
+        }
+
+        function verdictFor(gapM){
+          if(gapM < 0.05) return "Single planter per segment — no gaps to judge. Lengthen the run or pick a smaller planter to build a row.";
+          if(gapM <= 0.6) return "Near-continuous row. At " + fmtLen(gapM) + " apart, planters read as one long planted edge — the go-to spacing for patio edges, parklets and barrier lines.";
+          if(gapM <= 1.5) return "Tight delineation. At " + fmtLen(gapM) + " apart, the row is clearly defined and hard to step or drive through, while still easy to sweep and clear snow around.";
+          if(gapM <= 3) return "";
+          if(gapM <= 5) return "Open spacing. At " + fmtLen(gapM) + " apart, each planter stands as its own feature — good for entrances and frontages where people pass between units.";
+          return "Feature spacing. At " + fmtLen(gapM) + " apart, planters act as accents along the run — the right register for gateway pairs and specimen planting.";
+        }
+
+        /* ---------- visualization ---------- */
+        function renderViz(r){
+          els.laneTrack.innerHTML = "";
+          var totalLen = state.lengthM;
+          if(totalLen <= 0) return;
+          var p = product();
+          var trackW = els.laneTrack.clientWidth || 600;
+          var MAX_DRAW = Math.max(6, Math.min(18, Math.floor(trackW / 42)));
+          var truncated = r.perSide > MAX_DRAW;
+          var showTotal = truncated ? MAX_DRAW : r.perSide;
+          var dispGap = Math.max(0.25, Math.min(state.gapM * 0.55, r.P * 0.85));
+          var dispOpening = Math.max(r.P * 1.1, Math.min(state.openingWidthM * 0.45, r.P * 2.2));
+          var seq = [];
+          if(r.perSide === 0){
+            seq.push({type:"g", len: 1});
+          } else {
+            var base = Math.floor(showTotal / r.segments);
+            var extra = showTotal % r.segments;
+            var drawn = 0;
+            for(var s = 0; s < r.segments; s++){
+              var showSeg = base + (s < extra ? 1 : 0);
+              for(var k = 0; k < showSeg; k++){
+                var isCap = false;
+                if(r.cap){
+                  var isFirst = (drawn === 0);
+                  var isLast = (drawn === showTotal - 1);
+                  isCap = isFirst || isLast;
+                }
+                seq.push({type: isCap ? "c" : "p", len: r.P});
+                drawn++;
+                if(k < showSeg - 1) seq.push({type:"g", len: dispGap});
+              }
+              if(s < r.segments - 1) seq.push({type:"o", len: dispOpening});
+            }
+            if(!truncated && r.leftoverPerSegment > 0.01 && r.perSegment.n > 0){
+              seq.push({type:"g", len: Math.min(r.leftoverPerSegment * 0.55, r.P * 1.5)});
+            }
+          }
+          seq.forEach(function(item){
+            var d = document.createElement("div");
+            d.style.flexGrow = String(item.len);
+            d.style.flexShrink = "1";
+            d.style.flexBasis = "0";
+            if(item.type === "p"){
+              d.className = "p-block " + (p.shape || "rect");
+            } else if(item.type === "c"){
+              d.className = "p-block cap " + (p.shape || "rect");
+            } else if(item.type === "o"){
+              d.className = "opening-block";
+            } else {
+              d.className = "gap-block";
+            }
+            els.laneTrack.appendChild(d);
+          });
+          els.truncatedNote.style.display = truncated ? "block" : "none";
+          if(truncated){
+            els.truncatedNote.textContent = "Diagram is representative — with " + fmtNum(r.perSide) + " planters per run, each block above stands for several planters at the same spacing. Counts and spacing in the results are exact.";
+          }
+          els.vizCaption.textContent = state.sides === 2 ? "One run shown — the second run mirrors it" : "Single run";
+          els.roadLengthLabel.textContent = fmtLength(totalLen);
+          els.laneMidLabel.textContent = r.perSide > 0
+            ? fmtNum(r.perSide) + " planters per run" + (r.cap ? " · incl. " + fmtNum(r.capsPerSide) + " end caps" : "") + " · " + fmtLen(Math.max(0, r.actualGap || 0)) + " gaps"
+            : "No planters fit";
+        }
+
+        /* ---------- main update ---------- */
+        var lastSummary = "";
+        function update(){
+          var r = calculate();
+          var p = product();
+          var spacing = r.perSegment.n > 1 ? r.P + r.actualGap : r.P;
+
+          if(els.resultLabel) els.resultLabel.textContent = "Planters needed";
+          var gapK = document.getElementById("statGapK"); if(gapK) gapK.textContent = "Actual gap";
+          var perK = document.getElementById("statPerSideK"); if(perK) perK.textContent = "Per run";
+          els.bigCount.textContent = fmtNum(r.total);
+          els.bigCountLabel.textContent = r.total === 1 ? "planter total" : "planters total";
+          els.resultSub.textContent =
+            "For " + fmtLength(state.lengthM) + " of run" +
+            (state.sides === 2 ? ", on two runs" : ", on one run") +
+            " using the " + p.name +
+            (r.cap ? ", finished with " + r.cap.name + " end caps" : "") +
+            (state.openings > 0 ? ", with " + state.openings + " opening" + (state.openings === 1 ? "" : "s") + " of " + fmtLen(state.openingWidthM) + " left clear" : "") + ".";
+          els.verdictText.textContent = r.total === 0
+            ? "No planter fits in a segment this short — pick a smaller planter, reduce the openings, or lengthen the run."
+            : verdictFor(r.perSegment.n > 1 ? r.actualGap : state.gapM);
+          els.gapHint.textContent = state.gapM <= 0.6 ? "Tight: near-continuous planted edge." :
+            state.gapM <= 1.5 ? "Tight delineation: a clearly defined row." :
+            state.gapM <= 3 ? "Standard: the most common streetscape spacing." :
+            state.gapM <= 5 ? "Open: planters stand as individual features." :
+            "Feature spacing: accents and entrances.";
+
+          els.statPerSide.textContent = fmtNum(r.perSide);
+          els.statPerSideD.textContent = r.cap
+            ? fmtNum(r.mainPerSide) + " main + " + fmtNum(r.capsPerSide) + " caps" + (r.segments > 1 ? " · " + r.segments + " segments" : "")
+            : (r.segments > 1 ? fmtNum(r.perSegment.n) + " per segment × " + r.segments + " segments" : "In one continuous run");
+          els.statGap.textContent = r.perSegment.n > 1 ? fmtLen(r.actualGap) : "—";
+          els.statGapD.textContent = "Edge to edge, as set";
+          els.statSpacing.textContent = r.perSegment.n > 0 ? fmtLen(spacing) : "—";
+          els.statCoverage.textContent = Math.round(r.coverage) + "%";
+          els.statCoverageD.textContent = fmtLen(r.perSide * r.P, 1) + " of planter frontage per run";
+          els.lengthSub.textContent = state.openings > 0 ? r.segments + " segments · " + fmtLength(r.segLen) + " each" : "One continuous run";
+
+          var rows = [];
+          rows.push(["Planter model (main run)", p.name + " — " + p.dims]);
+          if(r.cap){
+            rows.push(["Main planters", fmtNum(r.mainCount) + " × " + p.name]);
+            rows.push(["End caps", fmtNum(r.capCount) + " × " + r.cap.name + " — " + r.cap.dims]);
+          }
+          rows.push(["Total reservoir capacity", fmtNum(r.resL) + " L (" + fmtNum(r.resGal, 1) + " US gal)"]);
+          rows.push(["Total soil capacity", fmtNum(r.soil, 1) + " ft³"]);
+          rows.push(["Total rock wool", fmtNum(r.rock) + " pieces"]);
+          rows.push(["Total weight, filled", "≈ " + fmtNum(r.filledLb) + " lb (" + fmtNum(r.filledKg) + " kg)"]);
+          rows.push(["Run length", fmtLength(state.lengthM)]);
+          if(state.openings > 0){
+            rows.push(["Less: " + state.openings + " opening" + (state.openings===1?"":"s") + " × " + fmtLen(state.openingWidthM), "− " + fmtLen(state.openings * state.openingWidthM, 1)]);
+            rows.push(["Usable length (" + r.segments + " segments)", fmtLength(r.usable)]);
+          }
+          rows.push(["Planters per segment", fmtNum(r.perSegment.n)]);
+          rows.push(["Planters per run", fmtNum(r.perSide)]);
+          if(state.sides === 2) rows.push(["Runs", "× 2"]);
+          rows.push(["Leftover per segment (unplanted)", fmtLen(r.leftoverPerSegment, 2)]);
+          rows.push(["Suggested spares (damage cover)", "+ " + Math.max(1, Math.ceil(r.total * 0.03))]);
+          var html = rows.map(function(row){ return '<div class="row"><span>' + row[0] + '</span><b>' + row[1] + '</b></div>'; }).join("");
+          html += '<div class="row total"><span>Total to order (incl. spares)</span><b>' + fmtNum(r.total + Math.max(1, Math.ceil(r.total * 0.03))) + '</b></div>';
+          html += '<div class="row"><span>Total planters for the run itself</span><b>' + fmtNum(r.total) + '</b></div>';
+          els.breakdownRows.innerHTML = html;
+
+          renderViz(r);
+
+          var lines = [
+            "Streetscape Project Plan",
+            "Planter (main run): " + p.name + " (" + p.dims + ")",
+            "Run length: " + fmtLength(state.lengthM) + (state.lengthUnit === "km" || state.lengthUnit === "mi" ? " (" + fmtLen(state.lengthM, 0) + ")" : "") + (state.sides === 2 ? " (two runs)" : " (one run)"),
+            "Gap between planters: " + fmtLen(state.gapM),
+            state.openings > 0 ? "Openings: " + state.openings + " × " + fmtLen(state.openingWidthM) : "Openings: none",
+            "Planters per run: " + r.perSide,
+            "TOTAL PLANTERS NEEDED: " + r.total
+          ];
+          if(r.cap){
+            lines.push("Main planters: " + fmtNum(r.mainCount) + " × " + p.name);
+            lines.push("End caps: " + fmtNum(r.capCount) + " × " + r.cap.name + " (" + r.cap.dims + ")");
+          }
+          lines.push("Total reservoir capacity: " + fmtNum(r.resL) + " L (" + fmtNum(r.resGal, 1) + " US gal)");
+          lines.push("Total soil: " + fmtNum(r.soil, 1) + " ft³");
+          lines.push("Total rock wool: " + fmtNum(r.rock) + " pieces");
+          lines.push("Total filled weight: " + fmtNum(r.filledLb) + " lb (" + fmtNum(r.filledKg) + " kg)");
+          lines.push("Centre-to-centre spacing: " + fmtLen(spacing));
+          lines.push("Run covered by planters: " + Math.round(r.coverage) + "%");
+          lines.push("Product page (" + p.name + "): " + p.url);
+          if(r.cap) lines.push("Product page (" + r.cap.name + "): " + r.cap.url);
+          lastSummary = lines.join("\n");
+          els.quoteBtn.href = "https://www.swrl.com/request-quote?message=" + encodeURIComponent("\n\n\n----------------------------------------\n" + lastSummary);
+          els.quoteBtn.textContent = "✉ Request a quote — " + fmtNum(r.total) + " planters";
+        }
+
+        /* ---------- events ---------- */
+        $("modelSelect").addEventListener("change", function(){
+          state.productId = $("modelSelect").value;
+          syncModel(); syncCapButtons(); update();
+        });
+        els.lengthRange.addEventListener("input", function(){
+          state.lengthM = clamp(fromLengthDisplay(parseFloat(els.lengthRange.value) || 0), 1, 20000);
+          els.lengthInput.value = fmtLengthInput(state.lengthM);
+          paintRange(els.lengthRange); update();
+        });
+        els.lengthInput.addEventListener("input", function(){
+          var v = parseFloat(els.lengthInput.value);
+          if(isNaN(v) || v <= 0) return;
+          state.lengthM = clamp(fromLengthDisplay(v), 1, 20000);
+          els.lengthRange.value = clamp(toLengthDisplay(state.lengthM), parseFloat(els.lengthRange.min), parseFloat(els.lengthRange.max));
+          paintRange(els.lengthRange); update();
+        });
+        els.gapRange.addEventListener("input", function(){
+          state.gapM = clamp(fromDisplay(parseFloat(els.gapRange.value) || 0), 0, 30);
+          els.gapInput.value = Math.round(toDisplay(state.gapM) * 100) / 100;
+          paintRange(els.gapRange); update();
+        });
+        els.gapInput.addEventListener("input", function(){
+          var v = parseFloat(els.gapInput.value);
+          if(isNaN(v) || v < 0) return;
+          state.gapM = clamp(fromDisplay(v), 0, 30);
+          els.gapRange.value = clamp(toDisplay(state.gapM), parseFloat(els.gapRange.min), parseFloat(els.gapRange.max));
+          paintRange(els.gapRange); update();
+        });
+        els.openingsInput.addEventListener("input", function(){
+          var v = parseInt(els.openingsInput.value, 10);
+          state.openings = isNaN(v) ? 0 : clamp(v, 0, 20);
+          update();
+        });
+        els.openingWidthInput.addEventListener("input", function(){
+          var v = parseFloat(els.openingWidthInput.value);
+          if(isNaN(v) || v < 0) return;
+          state.openingWidthM = clamp(fromDisplay(v), 0, 100);
+          update();
+        });
+
+        ["unitM","unitKm","unitFt","unitMi"].forEach(function(id){
+          $(id).addEventListener("click", function(){
+            var u = id === "unitKm" ? "km" : id === "unitFt" ? "ft" : id === "unitMi" ? "mi" : "m";
+            if(state.lengthUnit !== u){ setLengthUnit(u); syncControls(); update(); }
+          });
+        });
+        $("sideOne").addEventListener("click", function(){ state.sides = 1; setPressed("sideOne","sideBoth",true); update(); });
+        $("sideBoth").addEventListener("click", function(){ state.sides = 2; setPressed("sideOne","sideBoth",false); update(); });
+        $("capSame").addEventListener("click", function(){ state.capMode = "same"; syncCapButtons(); update(); });
+        $("capFlat").addEventListener("click", function(){ state.capMode = "flat"; syncCapButtons(); update(); });
+        $("capRound").addEventListener("click", function(){ state.capMode = "round"; syncCapButtons(); update(); });
+        $("changePlanterBtn").addEventListener("click", function(){
+          $("modelField").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+
+        document.querySelectorAll("[data-preset]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var pr = btn.getAttribute("data-preset");
+            if(pr === "downtown"){ state.productId = "rect54"; setLengthUnit("m"); state.lengthM = 150; state.gapM = 1; state.sides = 1; setPressed("sideOne","sideBoth",true); state.openings = 0; state.capMode = "same"; }
+            if(pr === "bikelane"){ state.productId = "rect54"; setLengthUnit("km"); state.lengthM = 1000; state.gapM = 1; state.sides = 2; setPressed("sideOne","sideBoth",false); state.openings = 0; state.capMode = "same"; }
+            if(pr === "mainstreet"){ state.productId = "rect54"; setLengthUnit("m"); state.lengthM = 250; state.gapM = 3; state.sides = 1; setPressed("sideOne","sideBoth",true); state.openings = 4; state.openingWidthM = 9; state.capMode = "flat"; }
+            if(pr === "gateway"){ state.productId = "roundend48"; setLengthUnit("m"); state.lengthM = 60; state.gapM = 1.5; state.sides = 1; setPressed("sideOne","sideBoth",true); state.openings = 0; state.capMode = "round"; }
+            syncModel(); syncCapButtons(); syncControls(); update();
+            document.querySelector(".results").scrollIntoView({behavior:"smooth", block:"nearest"});
+          });
+        });
+
+        els.copyBtn.addEventListener("click", function(){
+          function done(){
+            els.copiedMsg.style.display = "inline";
+            setTimeout(function(){ els.copiedMsg.style.display = "none"; }, 2200);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(lastSummary).then(done).catch(function(){ fallback(); });
+          } else { fallback(); }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = lastSummary; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch(e){}
+            document.body.removeChild(ta); done();
+          }
+        });
+
+        var resizeTimer = null;
+        window.addEventListener("resize", function(){
+          if(resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(update, 120);
+        });
+
+        syncModel();
+        syncCapButtons();
+        syncControls();
+        update();
+      })();
+    </script>
+  </body>
+</html>

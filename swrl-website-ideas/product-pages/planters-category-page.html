@@ -1,0 +1,528 @@
+<!doctype html>
+<!-- PLANTERS CATEGORY PAGE — Sybertech Self-Watering Reservoir Planters
+Paste this WHOLE file into the new category page's HtmlComponent (#html1)
+via Edit Code. Sections top to bottom: top section (small video beside
+heading + benefits + stat), About paragraphs, product list (Example C
+compact rows, CMS sort order), estimator bar, Downloads.
+HOW IT WORKS: the shell posts "ready" to the page when its iframe loads; the
+Velo code answers with ALL items from the page dataset (getItems), and the
+shell renders the list from the live CMS items. If the dataset returns
+nothing, the shell renders the built-in catalogue below instead (same data,
+from the CMS export — regenerate with build_category_pages.py if products
+are added/removed/renamed). The top section, About copy, estimator bar and
+Downloads are fixed sections, not CMS-driven.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Self-Watering Reservoir Planters — Sybertech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--surface:#ffffff;--surface-2:#eef3ec;--ink:#132017;--ink-2:#2c3a30;--muted:#627065;--line:#d9e1d7;--line-strong:#becabe;--green:#166534;--green-bright:#1f8a46;--green-soft:#dcf0de;--dark-band:#1d2a20;--navy:#0f2a44;--gold:#d9a441;--radius:18px;--radius-sm:12px;--shadow:0 12px 32px rgba(19,32,23,.08),0 2px 8px rgba(19,32,23,.06)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--green)} button{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:720px){.wrap{padding:28px 24px 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+h1{font-size:clamp(30px,5.5vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;max-width:20ch}
+h1 span{color:var(--green-bright);white-space:nowrap} /* keep "Self-Watering Planter" on one line - never split after "Self-" */
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.pitch{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.pitch strong{color:var(--ink-2)}
+.prodno{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+section.card{margin-top:18px;padding:20px}
+@media(min-width:720px){section.card{padding:24px}}
+/* gallery */
+.gallery{margin-top:20px;padding:16px}
+@media(min-width:720px){.gallery{padding:20px}}
+.main-photo{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:260px;display:flex;align-items:center;justify-content:center}
+.main-photo img{max-width:100%;max-height:460px;width:auto;height:auto;object-fit:contain;display:block;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
+.thumbs-wrap{position:relative;margin-top:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 34px;scrollbar-width:thin;scroll-behavior:smooth}
+.thumb{flex:0 0 auto;width:72px;height:54px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:3px;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--green-bright);box-shadow:0 0 0 1px var(--green-bright)}
+.thumb-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.thumb-nav.prev{left:0} .thumb-nav.next{right:0}
+/* bullets */
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:7px 0;line-height:1.55}
+ul.tight li::marker{color:var(--green-bright)}
+/* spec table */
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;font-size:14.5px}
+.spec-table th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.spec-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.spec-table td:first-child{font-weight:800;width:38%}
+.spec-table tr:nth-child(even) td{background:var(--surface-2)}
+.spec-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* applications */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.btn{appearance:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.top-quote{margin-top:16px}
+/* calculator callout */
+/* Idea 3 (white instead of yellow): deep-green card, white button, white tape ticks */
+.calc-callout{background:var(--green);border-color:var(--green);color:#fff}
+.calc-callout h2{color:#fff}
+.calc-callout p{margin:6px 0 0;line-height:1.6;color:#cfe0d2}
+.tape-strip{margin:18px -20px -20px;border-radius:0 0 18px 18px;background:var(--green);background-image:linear-gradient(90deg,rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:60px 22px,12px 12px;background-repeat:repeat-x;background-position:0 0,0 0}
+.tape-planters{display:flex;justify-content:space-evenly;align-items:flex-end;height:64px;padding-bottom:4px}
+.tape-planter{height:36px;width:auto;flex:0 0 auto;display:block}
+.btn-estimator{background:#fff;color:#1d2a20;border-color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* related */
+.related-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:block}
+.rel-card:hover{border-color:var(--green-bright)}
+.rel-card .pic{background:#fff;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.rel-card .pic img{max-width:100%;max-height:100%;object-fit:contain;padding:8px}
+.rel-card .body{padding:12px 14px}
+.rel-card b{display:block;font-size:15px}
+.rel-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+/* downloads */
+.dl-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 14px;text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.dl-card:hover{border-color:var(--green-bright)}
+.dl-icon{flex:0 0 64px;width:64px;height:64px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line)}
+.dl-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.dl-pdf{background:#d32f2f;color:#fff;font-weight:900;font-size:15px;letter-spacing:.02em;border-color:#d32f2f}
+.dl-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dl-body b{text-decoration:underline;font-size:15px;line-height:1.35}
+.dl-click{font-size:13.5px;font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;gap:8px}
+.dl-arrow{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d2a20;color:#fff;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:800;line-height:1}
+/* product selector */
+/* product selector — sits beside the Request a Quote button */
+.top-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 2px}
+.top-actions .prod-switch{margin-left:auto}
+.prod-switch{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.prod-switch label{font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.prod-switch select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:280px}
+@media(max-width:640px){.top-actions{flex-direction:column;align-items:stretch;gap:10px}.top-actions .prod-switch{margin-left:0}.prod-switch{justify-content:flex-start}.prod-switch select{flex:1;max-width:none}}
+/* color selector — side panel beside the gallery (Dean's pick, Nov 15):
+   34px square swatches in a 5-column grid, names underneath */
+.gal-side{display:flex;gap:16px;align-items:stretch;margin-top:20px}
+.gal-side .gallery{flex:1;min-width:0;margin-top:0}
+.gal-side .color-section{flex:0 0 350px;margin-top:0}
+/* Swatch geometry (Nov 15 overlap fix — Dean's screenshot): the panel is
+   350px so each 5-column slot is ~65px, and names are 11px with no side
+   padding on the buttons, so the longest single-word names (Greenstone,
+   Sandstone, Greystone, Bluestone, Magenta) fit their own column instead
+   of spilling into the next name. Two-word names wrap inside the button.
+   The grid is minmax(0,1fr) so a long name can never force its column
+   wider than its cell. Names wrap ONLY at spaces — never mid-word: an
+   anywhere wrap was tried and it shattered names letter by letter in a
+   squeezed panel (Nov 15). Instead the panel is a size container, and when
+   the embed is squeezed narrower than the designed 350px the grid drops
+   columns (5 -> 4 -> 3 -> 2 -> 1) so every cell stays wide enough for the
+   longest name.
+   NESTED-GRID BUG (found by Claude, Nov 15): the shell's #swatchRows
+   container used to carry the swatch-grid class itself, so the two group
+   blocks became columns 1 and 2 of the outer 5-column grid and each group
+   was squeezed into ~1/5 of the panel — that was the side-by-side groups
+   and the crushed names in every screenshot. The container is now a plain
+   div; only the grids INSIDE the groups carry swatch-grid. The static
+   pages never had this bug (their container is .swatch-groups). */
+.color-section{container-type:inline-size}
+@container (max-width:340px){.swatch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:262px){.swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:200px){.swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:130px){.swatch-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.color-line{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+.color-line strong{font-weight:800}
+.swatch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+.sw-group{margin-top:14px}
+.sw-group:first-child{margin-top:0}
+.sw-group h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:4px 0;min-height:44px;min-width:0;max-width:100%}
+.sw-chip{width:34px;height:34px;border-radius:6px;border:2px solid var(--line-strong);display:block;background:#fff;flex:0 0 34px}
+.swatch[aria-pressed="true"] .sw-chip{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-bright)}
+.sw-name{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25;min-width:0;max-width:100%}
+@media(max-width:720px){.gal-side{flex-direction:column}.gal-side .color-section{flex:1 1 auto}}
+:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+/* category page additions */
+.wrap{max-width:1100px}
+/* top section: small video beside the text (live layout is two ~490px
+   columns) — NOT a full-width hero. Stacks on mobile. */
+.top-section{display:grid;grid-template-columns:minmax(0,490px) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:18px}
+.top-video video{width:100%;border-radius:var(--radius);display:block;background:#000;box-shadow:var(--shadow)}
+.page-heading{font-size:27px;text-align:center;color:#222222;margin:0 0 12px;line-height:1.3}
+.benefits{font-size:13px;line-height:1.9;margin:0;padding-left:18px;color:var(--ink)}
+.benefits li::marker{color:var(--green-bright)}
+.benefits a{color:var(--ink)}
+.stat{text-align:center;margin-top:16px}
+.stat .stat-up{display:block;font-size:15px;font-weight:700;color:var(--ink-2)}
+.stat .stat-num{display:block;font-size:44px;font-weight:900;line-height:1.1;color:var(--green)}
+.stat .stat-label{display:block;font-size:15px;font-weight:700;color:var(--ink-2)}
+/* About rows: icon beside a paragraph, as on the live pages */
+.about-row{display:flex;gap:16px;align-items:flex-start;margin-top:18px}
+.about-icon{flex:0 0 86px}
+.about-icon img{width:86px;height:86px;display:block;object-fit:contain}
+.about-icon.lg{flex-basis:96px}
+.about-icon.lg img{width:96px;height:96px}
+.about-row p{margin:0;line-height:1.6;font-size:15px}
+.about-row a{color:var(--ink)}
+/* "Click here" buttons open Wix lightbox popups (same postMessage pattern
+   as the Color Chart card — the Velo opens them by name, no fallback tab) */
+.popup-link{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;color:inherit;cursor:pointer}
+.list-section{margin-top:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.filters button.active{background:#1d2a20;color:#fff;border-color:#1d2a20}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px}
+.row .pic{flex:0 0 120px;display:block}
+.row .pic img{width:120px;height:90px;object-fit:contain;display:block}
+.row .info{flex:1;min-width:0}
+.row .name{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none}
+.row .name:hover{text-decoration:underline}
+.row .specs{font-size:13.5px;line-height:1.55;color:var(--ink-2);margin-top:4px}
+.row .prodno{font-size:13px;color:var(--muted);margin-top:2px}
+.row .btn{flex:0 0 auto;background:#111;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.row .btn:hover{background:#1d2a20}
+@media(max-width:720px){
+  .top-section{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}
+  .row .pic{flex-basis:96px}
+  .row .pic img{width:96px;height:72px}
+  .row .btn{margin-left:auto}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loading" style="padding:40px 0;text-align:center;color:var(--muted);font-weight:700">Loading products…</div>
+  <div id="pageBody" style="display:none">
+    <section class="top-section" aria-label="About"><div class="top-video"><video autoplay muted loop playsinline preload="metadata" src="https://video.wixstatic.com/video/11062b_7e61ffd6dbb040ee8b0e4dc604e8fd4e/720p/mp4/file.mp4"></video></div><div class="top-text"><h1 class="page-heading">Millennium Series Self-Watering Reservoir Planters</h1><ul class="benefits"><li>Promotes superior, lush plant growth</li><li>Large water reservoir that eliminates daily watering</li><li>Up to 80% reduction in water usage</li><li>Dry surface area equaling less weed growth</li><li>Filter columns allow water to permeate through the soil encouraging deep root growth via capillary action - <button type="button" class="popup-link" data-popup="Filter">Click here</button></li><li>Overflow drain &amp; large, built-in fill tubes on all models - <button type="button" class="popup-link" data-popup="Planter">Click here</button></li><li>All Sybertech planters have built-in lifting slots for ease of relocation - <button type="button" class="popup-link" data-popup="Lifting Slots">Click here</button></li></ul><div class="stat"><span class="stat-up">Up to</span><span class="stat-num">80%</span><span class="stat-label">Reduction in Water Usage</span></div></div></section>
+
+    <section class="about-section" aria-label="About the planters"><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_c3c120c548bc4177b7592b507edb8abb~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Time%20Savings%20Bullet(2).png" alt="" loading="lazy"></span><p>Our Millennium Series Self-Watering Reservoir Planters will give you more time to stop and smell the roses, instead of spending the time watering them daily. These commercial grade planters come in both hanging and floor mount styles - in a wide variety of shapes, sizes and colors, including stone finish options.</p></div><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_5f4154c73ae348f69a612f808ad0dc57~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Bike%20Bullet(1).png" alt="" loading="lazy"></span><p>Sybertech planters work very well in many different areas, including <a href="https://www.swrl.com/bike-lanes-and-crosswalk-applications" target="_top">protected bike lanes</a>, <a href="https://www.swrl.com/bike-lanes-and-crosswalk-applications" target="_top">crosswalk applications</a>, <a href="https://www.swrl.com/community-gardens-and-streetscape-projects" target="_top">streetscape beautification projects</a>, <a href="https://www.swrl.com/community-gardens-and-streetscape-projects" target="_top">school/community gardens</a>, and <a href="https://www.swrl.com/outdoor-patio-and-residential-use" target="_top">outdoor patios/parklets</a> - see our photo galleries under the products tab!</p></div><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_6dadbfbc7dea475f8a8c92eed5794f58~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Planter%20Bullet(1).png" alt="" loading="lazy"></span><p>All of our planters have a water reservoir in the bottom of the planter with perforated tubes or <button type="button" class="popup-link" data-popup="Filter">filter columns</button> that extend up to up to the &ldquo;floor&rdquo; that holds the soil. The perforations allow water into the tubes while rock wool is provided to limit soil erosion back into the water chamber and act as the wicking material.</p></div><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_733bca775a5749dcb44df3825fa166fa~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Planter%20Savings%20Bullet(1).png" alt="" loading="lazy"></span><p>The planters are designed to store 7 to 8 inches of water in the reservoir. This eliminates the requirement of daily watering with some planters going a month in between filling the reservoir. (There is an overflow drain just below the soil level to make sure that the planter is never over-saturated by rainfall and/or over-watering.)</p></div><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_d395f68e7c604868b5f5bd0d3b580122~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Moisture%20Bullet(1).png" alt="" loading="lazy"></span><p>Plants flourish best in an environment where they are never under stress. The solution is our self-watering reservoir planters which work by capillary action - never too much or too little moisture. Deep rooting is encouraged because of the lower water table.</p></div><div class="about-row"><span class="about-icon"><img src="https://static.wixstatic.com/media/d478b2_c9be5fb3e8524f9a8dd5bcae03019d88~mv2.png/v1/fit/w_172,h_172,al_c,q_80,enc_avif,quality_auto/Water%20Percentage%20Bullet(1).png" alt="" loading="lazy"></span><p>Sybertech planters have the additional advantage that the surface area is generally dry, therefore less weed germination is noticed and a cleaner presentation is achieved. The results are stronger, larger plants with more vibrant color &amp; more bloom.</p></div></section>
+
+    <section class="list-section" aria-label="Product list">
+      <div class="filters" id="filterPills"></div>
+      <div class="list" id="listRows"></div>
+    </section>
+
+    <section class="card calc-callout" aria-label="Plan your project"><h2>Plan how many you need</h2><p>Work out the count and spacing for your project.</p><p><a class="btn btn-primary btn-estimator" href="https://www.swrl.com/planter-estimator" target="_top">Open the Planter Spacing Estimator &rarr;</a></p><div class="tape-strip" aria-hidden="true"><div class="tape-planters"><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg></div></div></section>
+
+    <section class="card" id="docsSection" aria-label="Downloads">
+      <h2>Downloads</h2>
+      <div class="dl-grid" id="docsGrid"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Built-in catalogue — FALLBACK only. The live items from the CMS are
+   tried first; when the dataset returns nothing the page renders this
+   instead (same data, from the CMS export). */
+var CATALOGUE = [{"title": "54\" Rectangular", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/54-inch-rectangular", "img": "https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/rectangular_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/rectangular_lg_edited.png", "dims": [["Length", "54\""], ["Width", "26\""], ["Height", "21\""]], "gal": "50.14 US Gallons", "litres": "189.81 Litres", "soil": "8.60 Cubic Feet of Soil", "prodno": "6054RE-SC / 6054RE-SF", "sort": 1}, {"title": "48\" Flat End", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-flat-end", "img": "https://static.wixstatic.com/media/d478b2_e960c8e0996f4b73ad63a376e907790f~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1902_np_25%20(2)_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_e960c8e0996f4b73ad63a376e907790f~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/1902_np_25%20(2)_edited.png", "dims": [["Length", "48\""], ["Width", "20\""], ["Height", "23\""]], "gal": "21.04 US Gallons", "litres": "79.49 Litres", "soil": "3.96 Cubic Feet of Soil", "prodno": "6050RF-SC / 6050RF-SF", "sort": 2}, {"title": "48\" Round End", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-round-end", "img": "https://static.wixstatic.com/media/d478b2_8e22a2e92a924075856fd8f56de63087~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/round_end_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_8e22a2e92a924075856fd8f56de63087~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/round_end_lg_edited.png", "dims": [["Length", "48\""], ["Width", "20\""], ["Height", "23\""]], "gal": "19.67 US Gallons", "litres": "74.46 Litres", "soil": "3.72 Cubic Feet of Soil", "prodno": "6049RR-SC / 6049RR-SF", "sort": 3}, {"title": "30\" Round", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/30-inch-round", "img": "https://static.wixstatic.com/media/d478b2_71a6fcb3ed694165822ae8b72da31f4e~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_71a6fcb3ed694165822ae8b72da31f4e~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited_edited.png", "dims": [["Diameter", "30\""], ["Height", "20\""]], "gal": "25.24 US Gallons", "litres": "95.56 Litres", "soil": "3.82 Cubic Feet of Soil", "prodno": "6030RO-SC / 6030RO-SF", "sort": 4}, {"title": "36\" Round", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-round", "img": "https://static.wixstatic.com/media/d478b2_9a6f19f7b96f4ad483cdb88bd8b500be~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_9a6f19f7b96f4ad483cdb88bd8b500be~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited_edited_edited.png", "dims": [["Diameter", "36\""], ["Height", "24\""]], "gal": "36.35 US Gallons", "litres": "137.61 Litres", "soil": "7.50 Cubic Feet of Soil", "prodno": "6036RO-SC / 6036RO-SF", "sort": 5}, {"title": "42\" Round", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/42-inch-round", "img": "https://static.wixstatic.com/media/d478b2_7add914658d340b8bfa4f576dcef021a~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_7add914658d340b8bfa4f576dcef021a~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/round_lg_edited_edited.png", "dims": [["Diameter", "42\""], ["Height", "30\""]], "gal": "49.48 US Gallons", "litres": "187.3 Litres", "soil": "13.90 Cubic Feet of Soil", "prodno": "6042RO-SC / 6042RO-SF", "sort": 6}, {"title": "34\" Square", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/34%22-square", "img": "https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/square_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/square_lg_edited.png", "dims": [["Length", "34\""], ["Width", "34\""], ["Height", "26\""]], "gal": "41.28 US Gallons", "litres": "156.0 Litres", "soil": "6.40 Cubic Feet of Soil", "prodno": "6034SQ-SC / 6034SQ-SF", "sort": 7}, {"title": "33\" Conical", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/33-inch-conical", "img": "https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/conical_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/conical_lg_edited.png", "dims": [["Diameter", "33\""], ["Height", "24\""]], "gal": "13.2 US Gallons", "litres": "49.9 Litres", "soil": "3.25 Cubic Feet of Soil", "prodno": "6033CO-SC / 6033CO-SF", "sort": 8}, {"title": "36\" Bowl Planter", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-bowl-planter", "img": "https://static.wixstatic.com/media/d478b2_d6bb61fcd4c34a66a5775460d6b06333~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1902_np_16%20(2)_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_d6bb61fcd4c34a66a5775460d6b06333~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/1902_np_16%20(2)_edited.png", "dims": [["Diameter", "36\""], ["Height", "23.6\""]], "gal": "13.91 US Gallons", "litres": "52.62 Litres", "soil": "5.5 Cubic Feet of Soil", "prodno": "6037BO-SC / 6037BO-SF", "sort": 9}, {"title": "48\" Divider", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-divider", "img": "https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/divider_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/divider_lg_edited.png", "dims": [["Length", "48.7\""], ["Width", "17.8\""], ["Height", "22\""]], "gal": "9.72 US Gallons", "litres": "36.79 Litres", "soil": "2.40 Cubic Feet of Soil", "prodno": "6048DV-SC / 6048DV-SF", "sort": 10}, {"title": "20\" Square", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/20-inch-square", "img": "https://static.wixstatic.com/media/d478b2_bf3c7cff974645b098d6e22efc07b454~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/20_square_02_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_bf3c7cff974645b098d6e22efc07b454~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/20_square_02_lg_edited.png", "dims": [["Length", "20\""], ["Width", "20\""], ["Height", "23\""]], "gal": "7.4 US Gallons", "litres": "28 Litres", "soil": "1.03 Cubic Feet of Soil", "prodno": "6020SQ-SC / 6020SQ-SF", "sort": 11}, {"title": "Sconce", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/sconce", "img": "https://static.wixstatic.com/media/d478b2_e4b8e161930647b58a5d62ccf31e9807~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1902_np_72%20(2)_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_e4b8e161930647b58a5d62ccf31e9807~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/1902_np_72%20(2)_edited.png", "dims": [["Diameter", "24\""], ["Width", "13\""], ["Height", "16.25\""]], "gal": "4 US Gallons", "litres": "15.151 Litres", "soil": "0.50 Cubic Feet of Soil", "prodno": "6025WS-SC / 6026WS-SF", "sort": 12}, {"title": "20\" Hanging Basket", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/20-inch-hanging-basket", "img": "https://static.wixstatic.com/media/d478b2_7889147b6f004786963045de3f73b784~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_7889147b6f004786963045de3f73b784~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited_edited.png", "dims": [["Diameter", "20\""], ["Height", "9\""]], "gal": "1.8 US Gallons", "litres": "6.85 Litres", "soil": "0.50 Cubic Feet of Soil", "prodno": "6020HP-SC / 6020HP-SF", "sort": 13}, {"title": "24\" Hanging Basket", "url": "https://www.swrl.com/self-watering-planters-and-baskets-products/24-inch-hanging-basket", "img": "https://static.wixstatic.com/media/d478b2_78142f358d084f5387e85ea8c4836008~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited.png", "img_sm": "https://static.wixstatic.com/media/d478b2_78142f358d084f5387e85ea8c4836008~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/hanging_planter_lg_edited.png", "dims": [["Diameter", "24\""], ["Height", "12\""]], "gal": "2.7 US Gallons", "litres": "10.24 Litres", "soil": "1.30 Cubic Feet of Soil", "prodno": "6024HP-SC / 6024HP-SF", "sort": 14}];
+var SITE = "https://www.swrl.com";
+var COLOR_CHART_URL = "https://static.wixstatic.com/media/d478b2_b16f38db7ff94c06aefb51091519cc79~mv2.png";
+var PLANTER_DOCS = [{"title": "Installation Instructions", "url": "https://www.swrl.com/_files/ugd/24bf3b_2304e07316cf4211a1865b7d69fd0d1a.pdf", "kind": "pdf"}, {"title": "PowerPoint Presentation", "url": "https://www.swrl.com/_files/ugd/24bf3b_c35ed5e2dc484dffaa6bd7dc47e7aae0.pdf", "kind": "pdf"}, {"title": "Soil & Water Capacities", "url": "https://www.swrl.com/_files/ugd/d478b2_e5c9aca478f44c78801655568c4fe49a.pdf", "kind": "pdf"}, {"title": "Color Options", "url": "https://static.wixstatic.com/media/59ae597a76768a3f214a93e353f74e59.jpg", "kind": "image"}];
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function cleanText(s){
+  if(!s) return "";
+  var d = s.replace(/<[^>]+>/g, " ");
+  d = d.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+  return d.replace(/\s+/g, " ").trim();
+}
+function pick(obj){
+  for(var i=1;i<arguments.length;i++){
+    var k=arguments[i];
+    if(obj && obj[k]!==undefined && obj[k]!==null && obj[k]!=="") return obj[k];
+  }
+  return "";
+}
+/* Accepts both the wix:image:// URI the CMS hands over and a direct
+   static.wixstatic.com URL. Returns {base, id, name} or null (.heic skipped). */
+function imageParts(uri){
+  if(!uri || typeof uri!=="string") return null;
+  var m;
+  if(uri.indexOf("wix:image://v1/")===0){
+    m = uri.match(/^wix:image:\/\/v1\/([^\/]+)\/([^#]+)/);
+    if(!m || /\.heic$/i.test(m[2])) return null;
+    return { base:"https://static.wixstatic.com/media/"+m[1], id:m[1], name:m[2] };
+  }
+  if(uri.indexOf("https://static.wixstatic.com/media/")===0){
+    m = uri.match(/^https:\/\/static\.wixstatic\.com\/media\/([^\/]+)\/(?:v1\/(?:fit|fill)\/[^\/]+\/)?([^?#]+)/);
+    if(!m || /\.heic$/i.test(m[2])) return null;
+    return { base:"https://static.wixstatic.com/media/"+m[1], id:m[1], name:m[2] };
+  }
+  return null;
+}
+function findPrimary(item){
+  var keys=["image","mainImage","productImage","photo","primaryImage","imageUrl"];
+  for(var i=0;i<keys.length;i++){ var p=imageParts(item[keys[i]]||""); if(p) return p; }
+  return null;
+}
+function sizedUrl(base, filename, w, h, q){
+  q = q||80;
+  return base + "/v1/fit/w_"+w+",h_"+h+",al_c,q_"+q+",enc_avif,quality_auto/" + filename.replace(/ /g, "%20");
+}
+/* The product-page URL field: try the CMS column title as the dataset hands
+   it over, then camelCase variants, then a plain url/link. A relative path
+   gets the site prefix; a missing URL falls back to the embedded catalogue
+   entry for the same title (so a mis-keyed dataset still links right). */
+function itemUrl(item, urlKeys){
+  var u = pick.apply(null, [item].concat(urlKeys));
+  if(u){
+    u = String(u).trim();
+    if(u.indexOf("http")===0) return u;
+    if(u.charAt(0)==="/") return SITE + u;
+    return u;
+  }
+  var byTitle = {};
+  CATALOGUE.forEach(function(c){ byTitle[c.title]=c.url; });
+  return byTitle[item.title] || byTitle[displayTitle(item.title||"")] || "";
+}
+var colorChartTimer=null; var colorChartAcked=false;
+function openColorChart(url){
+  colorChartAcked=false;
+  if(window.parent && window.parent.postMessage){ window.parent.postMessage({type:"openLightbox", name:"Color Chart", url:url}, "*"); }
+  if(colorChartTimer) clearTimeout(colorChartTimer);
+  colorChartTimer=setTimeout(function(){ if(!colorChartAcked){ window.open(url, "_blank"); } }, 800);
+}
+/* "Click here" buttons in the About copy open Wix lightbox popups (Filter /
+   Planter / Lifting Slots) — same postMessage as the Color Chart card, but
+   with no fallback tab: there is no image URL for these popups, so if the
+   lightbox does not open we just console.warn and do nothing. */
+function openPopup(name){
+  if(window.parent && window.parent.postMessage){ window.parent.postMessage({type:"openLightbox", name:name}, "*"); }
+}
+function wirePopups(){
+  var btns = document.querySelectorAll ? document.querySelectorAll(".popup-link") : [];
+  for(var i=0;i<btns.length;i++){
+    (function(btn){ btn.addEventListener("click", function(){ openPopup(btn.getAttribute("data-popup")); }); })(btns[i]);
+  }
+}
+var heightTimer = null;
+function contentHeight(){
+  /* Measure the content wrapper, NOT the document. documentElement's
+     scrollHeight is at least the iframe's viewport height, so measuring
+     it feeds back on itself: the page posts H+2, the embed grows to H+2,
+     the next measurement reads the new viewport height H+2 and posts
+     H+4, and the page grows 2px per cycle forever. The .wrap div's height
+     is purely content-driven, so the measurement is stable. */
+  var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+  if (wrap) return wrap.scrollHeight || 0;
+  return document.body ? (document.body.scrollHeight || 0) : 0;
+}
+function sendHeight(){
+  if(heightTimer) clearTimeout(heightTimer);
+  heightTimer = setTimeout(function(){
+    heightTimer = null;
+    var h = contentHeight();
+    if(h > 0 && window.parent && window.parent.postMessage){
+      window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+    }
+  }, 100);
+}
+if(typeof ResizeObserver !== "undefined" && document.body){
+  new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+}
+window.addEventListener("resize", sendHeight);
+window.addEventListener("load", sendHeight);
+
+function displayTitle(t){ return (t||"").replace(/(\d+)\s+Inch\b/g, '$1"'); }
+function shapeOf(title){
+  var t = title || "";
+  if(t.indexOf("Hanging Basket")!==-1 || t==="Sconce") return "hanging";
+  if((t.indexOf('30"')===0 || t.indexOf('36"')===0 || t.indexOf('42"')===0) && t.indexOf("Round")!==-1) return "round";
+  if(t.indexOf("Conical")!==-1 || t.indexOf("Bowl")!==-1) return "round";
+  return "rect";
+}
+var SHAPE_LABEL = { all:"All", rect:"Rectangular & square", round:"Round", hanging:"Hanging & wall" };
+/* Parse the Length field the way the CMS stores it:
+   "Length: 54\"\nWidth: 26\"\nHeight: 21\"" or "Diameter: 30\"\nHeight: 20\"".
+   Falls back to the separate length/width/height keys when the field is
+   not the multi-line string. */
+function parseDims(item){
+  var out = [];
+  var lf = item.length || "";
+  if(typeof lf === "string" && lf.indexOf(":")!==-1){
+    lf.split("\n").forEach(function(line){
+      var m = line.match(/^\s*([^:]+):\s*(.+?)\s*$/);
+      if(m) out.push([m[1].trim(), m[2].trim()]);
+    });
+  }
+  if(!out.length){
+    var l = item.length, w = item.width, h = item.height;
+    if(l) out.push(["Length", String(l).replace(/"+$/, "")+'"']);
+    if(w) out.push(["Width", String(w).replace(/"+$/, "")+'"']);
+    if(h) out.push(["Height", String(h).replace(/"+$/, "")+'"']);
+  }
+  return out;
+}
+/* Water Storage field: "Water Storage\n50.14 US Gallons\n189.81 Litres"
+   (CMS field values — the list uses these, NOT the Description values). */
+function parseWater(ws){
+  if(!ws) return ["", ""];
+  var lines = String(ws).split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  if(lines.length >= 3 && /^Water Storage/i.test(lines[0])) return [lines[1], lines[2]];
+  var m = String(ws).match(/([\d.]+)\s*US Gallons?\s*\n?\s*([\d.]+)\s*Litres?/i);
+  if(m) return [m[1]+" US Gallons", m[2]+" Litres"];
+  return ["", ""];
+}
+function parseSoil(sc){
+  if(!sc) return "";
+  return String(sc).replace(/^Soil Capacity:\s*/i, "").trim();
+}
+function itemToCard(item){
+  var rawTitle = item.title || "";
+  var title = displayTitle(rawTitle);
+  var url = itemUrl(item, ["Self Watering Planters Products (Title)", "selfWateringPlantersProductsTitle", "url", "link", "pageUrl"]);
+  var prim = findPrimary(item);
+  var img = prim ? sizedUrl(prim.base, prim.name, 600, 450) : "";
+  var imgSm = prim ? sizedUrl(prim.base, prim.name, 320, 240) : "";
+  /* A live item missing its photo still shows the catalogue photo for the
+     same title, so a mis-keyed image field never leaves a broken row. */
+  if(!imgSm){
+    CATALOGUE.forEach(function(c){ if(c.title===title){ img=c.img; imgSm=c.img_sm; } });
+  }
+  var w = parseWater(item.waterStorage || item["Water Storage"] || "");
+  var prodno = String(pick(item, "product", "productNumber", "productNo", "Product #", "productNum")||"").replace(/^Product\s*#\s*/, "");
+  return {
+    title:title, url:url, img:img, img_sm:imgSm,
+    dims:parseDims(item),
+    gal:w[0], litres:w[1],
+    soil:parseSoil(item.soilCapacity || item["Soil Capacity"] || ""),
+    prodno:prodno,
+    sort:parseInt(item.sortOrder, 10) || parseInt(item["Sort Order"], 10) || 999,
+    shape:shapeOf(title)
+  };
+}
+function rowHtml(c){
+  var parts = [];
+  var dims = c.dims.map(function(d){ return d[0]+": "+d[1]; }).join(" · ");
+  if(dims) parts.push(dims);
+  if(c.gal && c.litres) parts.push("Water Storage: "+c.gal+" / "+c.litres);
+  else if(c.gal) parts.push("Water Storage: "+c.gal);
+  if(c.soil) parts.push("Soil Capacity: "+c.soil);
+  var h = '<article class="row" data-shape="'+esc(c.shape)+'">'
+    + '<a class="pic" href="'+esc(c.url)+'" target="_top"><img src="'+esc(c.img_sm)+'" alt="'+esc(c.title)+'" loading="lazy"></a>'
+    + '<div class="info"><a class="name" href="'+esc(c.url)+'" target="_top">'+esc(c.title)+'</a>';
+  if(parts.length) h += '<div class="specs">'+esc(parts.join(" · "))+'</div>';
+  if(c.prodno) h += '<div class="prodno">Product # '+esc(c.prodno)+'</div>';
+  h += '</div><a class="btn" href="'+esc(c.url)+'" target="_top">View More</a></article>';
+  return h;
+}
+var activeFilter = "all";
+function applyFilter(shape){
+  activeFilter = shape;
+  var rows = document.querySelectorAll(".row");
+  for(var i=0;i<rows.length;i++){
+    rows[i].style.display = (shape==="all" || rows[i].getAttribute("data-shape")===shape) ? "" : "none";
+  }
+  var pills = document.querySelectorAll(".filters button");
+  for(var j=0;j<pills.length;j++){
+    pills[j].classList.toggle("active", pills[j].getAttribute("data-filter")===shape);
+  }
+  sendHeight();
+}
+function renderFilters(rows){
+  var counts = { all:rows.length, rect:0, round:0, hanging:0 };
+  rows.forEach(function(c){ if(counts[c.shape]!==undefined) counts[c.shape]++; });
+  var html = "";
+  ["all","rect","round","hanging"].forEach(function(k){
+    html += '<button type="button" data-filter="'+k+'" class="'+(k==="all"?"active":"")+'">'+esc(SHAPE_LABEL[k])+" ("+counts[k]+")</button>";
+  });
+  $("filterPills").innerHTML = html;
+  var pills = document.querySelectorAll(".filters button");
+  for(var i=0;i<pills.length;i++){
+    (function(btn){ btn.addEventListener("click", function(){ applyFilter(btn.getAttribute("data-filter")); }); })(pills[i]);
+  }
+  activeFilter = "all";
+}
+function downloadCards(){
+  var out = "";
+  PLANTER_DOCS.forEach(function(d){
+    var icon = d.kind==="image"
+      ? '<span class="dl-icon"><img src="'+esc(d.url)+'" alt="Color chart" loading="lazy"></span>'
+      : '<span class="dl-icon dl-pdf" aria-hidden="true">PDF</span>';
+    var body = '<span class="dl-body"><b>'+esc(d.title)+'</b><span class="dl-click">Click Here <span class="dl-arrow">›</span></span></span>';
+    if(d.kind==="image"){
+      out += '<button type="button" class="dl-card dl-color" data-img="'+esc(COLOR_CHART_URL)+'">'+icon+body+'</button>';
+    } else {
+      out += '<a class="dl-card" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+icon+body+'</a>';
+    }
+  });
+  return out;
+}
+function renderList(items){
+  var rows = [];
+  (items||[]).forEach(function(it){
+    try {
+      var c = itemToCard(it);
+      if(c.title && c.url) rows.push(c);
+    } catch(e){ /* a bad live item is dropped, not fatal */ }
+  });
+  if(!rows.length){
+    if(typeof console!=="undefined" && console.log){
+      console.log("Planters category page: dataset returned no usable items; rendering the built-in catalogue ("+CATALOGUE.length+" products).");
+    }
+    rows = CATALOGUE.slice();
+  } else if(typeof console!=="undefined" && console.log){
+    console.log("Planters category page: rendering "+rows.length+" live items from the CMS.");
+  }
+  rows.sort(function(a,b){ return (a.sort-b.sort) || (a.title<b.title?-1:a.title>b.title?1:0); });
+  /* The embedded catalogue rows carry no shape — derive it from the title
+     so the filter pills count and filter them. Live rows already have one. */
+  rows.forEach(function(c){ if(!c.shape){ c.shape = shapeOf(c.title); } });
+  $("listRows").innerHTML = rows.map(rowHtml).join("");
+  renderFilters(rows);
+  if(activeFilter!=="all") applyFilter(activeFilter);
+  sendHeight();
+}
+var $ = function(id){ return document.getElementById(id); };
+function renderDownloads(){
+  $("docsGrid").innerHTML = downloadCards();
+  var cbs = document.querySelectorAll(".dl-color");
+  for(var ci=0; ci<cbs.length; ci++){ (function(btn){ btn.addEventListener("click", function(){ openColorChart(btn.getAttribute("data-img")); }); })(cbs[ci]); }
+  $("docsSection").style.display="";
+}
+window.addEventListener("message", function(event){
+  var data = event.data;
+  if(data && data.type==="items" && Array.isArray(data.items)){
+    try { renderList(data.items); }
+    catch(err){ var l=$("loading"); if(l){ l.textContent="Could not load the product list."; } }
+    return;
+  }
+  if(data && data.type==="lightboxOpened"){
+    colorChartAcked=true;
+    if(colorChartTimer){ clearTimeout(colorChartTimer); colorChartTimer=null; }
+    return;
+  }
+  if(data && data.type==="lightboxFailed"){
+    colorChartAcked=true;
+    if(colorChartTimer){ clearTimeout(colorChartTimer); colorChartTimer=null; }
+    if(data.url){ window.open(data.url, "_blank"); }
+    return;
+  }
+});
+$("loading").style.display="none";
+$("pageBody").style.display="";
+renderList([]);
+renderDownloads();
+wirePopups();
+if(window.parent && window.parent.postMessage){ window.parent.postMessage("ready", "*"); }
+sendHeight();
+if(typeof window!=="undefined"){ window.__test = { itemToCard:itemToCard, parseDims:parseDims, parseWater:parseWater, parseSoil:parseSoil, renderList:renderList, shapeOf:shapeOf, downloadCards:downloadCards, openColorChart:openColorChart, openPopup:openPopup, sendHeight:sendHeight }; }
+})();
+</script>
+</body>
+</html>

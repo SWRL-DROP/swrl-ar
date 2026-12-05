@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+  Sybertech 20" Square Planter - interactive 3D viewer (SLIM version with colour options).
+
+  SLIM: the model-viewer library loads from Google's CDN instead of being
+  inlined, so this file is only a few KB. Same viewer, same GLB URL.
+
+  TO EMBED ON YOUR WEBSITE: upload planter-20in-square.glb to your site's
+  media/files, then paste this snippet where you want the viewer
+  (needs internet access for the model-viewer library):
+
+  NOTE: unlike the flat-end viewer, this file does NOT embed the GLB.
+  The 20" GLB is 554 KB, so embedding it would make this file ~1.7 MB,
+  over Wix's ~1 MB HtmlComponent cap. Upload planter-20in-square.glb
+  to your site's media/files and replace every https://static.wixstatic.com/3d/d478b2_9701198e4a124e638d5c4377a001dbb5.glb below
+  (in the snippet AND in the standalone page) with the file's URL.
+
+  
+  <model-viewer src="https://static.wixstatic.com/3d/d478b2_9701198e4a124e638d5c4377a001dbb5.glb" camera-controls auto-rotate
+      camera-target="0m 11.5m 0m" shadow-intensity="0.6"
+      style="width:100%;height:520px;background:#eef1ee"></model-viewer>
+
+  AR TEST VERSION 2 (AUTO-USDZ): same viewer, but no separate iPhone file.
+  model-viewer generates the USDZ from the live GLB on the fly when the AR
+  button is tapped (model-viewer FAQ: it "can now auto-generate a USDZ on the
+  fly" for Quick Look, and material edits in 3D mode propagate into Quick Look
+  - so the picked colour may carry into AR, unlike the supplied black-only
+  USDZ). No USDZ host needed, nothing expires Dec 5. If the AR button does
+  nothing on iPhone Safari, fall back to the version with a properly hosted
+  USDZ (see ar-hosting/).
+
+  COLOUR OPTIONS: 17 swatches recolour the model live by setting the
+  planter_body material's base colour (hex converted sRGB to linear).
+  Black restores the model's own colour. Stone finishes get a speckled
+  fine sand-size grain (canvas-generated, applied as baseColorTexture).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20&quot; Square Planter - Interactive 3D | Sybertech</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: #f4f6f4; color: #1c2b1f; }
+  header { background: #1e7a38; color: #fff; padding: 22px 28px; }
+  header .brand { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  header h1 { font-size: 26px; margin-top: 6px; font-weight: 700; }
+  header p { margin-top: 6px; font-size: 14px; opacity: .92; }
+  .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .specs span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+                padding: 5px 12px; border-radius: 20px; font-size: 13px; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 40px; }
+  .viewer-card { background: #fff; border-radius: 14px; overflow: hidden;
+                 box-shadow: 0 6px 24px rgba(20,40,25,.10); }
+  model-viewer { width: 100%; height: 560px; background: #eef1ee; --poster-color: #eef1ee; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px;
+              border-top: 1px solid #e3e8e3; align-items: center; }
+  .controls button { border: 1px solid #cfd8cf; background: #fff; color: #1e7a38;
+                     font-size: 14px; font-weight: 600; padding: 8px 16px;
+                     border-radius: 8px; cursor: pointer; }
+  .controls button:hover { background: #eef5ef; }
+  .controls button.active { background: #1e7a38; color: #fff; border-color: #1e7a38; }
+  .hint { padding: 0 18px 16px; font-size: 13px; color: #5c6b5e; }
+  footer { text-align: center; font-size: 12px; color: #8a958b; padding-bottom: 30px; }
+
+  .colours { padding: 4px 18px 16px; border-top: 1px solid #e3e8e3; }
+  .colours .group-label { font-size: 12px; font-weight: 700; letter-spacing: 1px;
+                          text-transform: uppercase; color: #5c6b5e; margin: 12px 0 8px; }
+  .colours .swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #d5ddd5;
+            cursor: pointer; padding: 0; }
+  .swatch:hover { border-color: #1e7a38; }
+  .swatch.active { border-color: #1e7a38; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e7a38; }
+  .colour-picked { font-size: 14px; margin-top: 12px; }
+  .colour-note { font-size: 12px; color: #8a958b; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Sybertech Waste Reduction Ltd.</div>
+  <h1>20&Prime; Square Planter &mdash; Interactive 3D</h1>
+  <p>Drag the model to spin it. Check every angle before you buy.</p>
+  <div class="specs">
+    <span>20&Prime; W &times; 20&Prime; D &times; 23&Prime; H</span>
+    <span>Self-watering reservoir</span>
+    <span>Roto-moulded polyethylene</span>
+  </div>
+</header>
+<main>
+  <div class="viewer-card">
+    <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" src="https://static.wixstatic.com/3d/d478b2_9701198e4a124e638d5c4377a001dbb5.glb" camera-controls auto-rotate auto-rotate-delay="500"
+        camera-target="0m 11.5m 0m" shadow-intensity="0.6"
+        min-camera-orbit="auto auto 15m" max-camera-orbit="auto auto 120m"
+        exposure="1.05" alt="3D model of the Sybertech 20 inch square planter">
+    </model-viewer>
+    <div class="controls" id="views">
+      <button data-orbit="38deg 68deg 45m" class="active">&#190; view</button>
+      <button data-orbit="0deg 75deg 45m">Front</button>
+      <button data-orbit="90deg 75deg 45m">End</button>
+      <button data-orbit="0deg 12deg 45m">Top</button>
+      <button data-orbit="25deg 38deg 28m">Inside</button>
+      <button id="spin" class="active">Auto-spin: on</button>
+    </div>
+    <div class="colours" id="colours">
+      <div class="colour-picked">Colour: <b id="colourName">Black</b></div>
+      <div class="group-label">Standard colour</div>
+      <div class="swatches">
+        <button class="swatch active" data-name="Black" data-hex="#21252e" style="background:#21252e" title="Black" aria-label="Black"></button>
+        <button class="swatch" data-name="Grey" data-hex="#929dbd" style="background:#929dbd" title="Grey" aria-label="Grey"></button>
+        <button class="swatch" data-name="Dark Green" data-hex="#1c3532" style="background:#1c3532" title="Dark Green" aria-label="Dark Green"></button>
+        <button class="swatch" data-name="Lime Green" data-hex="#01a14b" style="background:#01a14b" title="Lime Green" aria-label="Lime Green"></button>
+        <button class="swatch" data-name="Dark Blue" data-hex="#0a2c5c" style="background:#0a2c5c" title="Dark Blue" aria-label="Dark Blue"></button>
+        <button class="swatch" data-name="Recycle Blue" data-hex="#1487d8" style="background:#1487d8" title="Recycle Blue" aria-label="Recycle Blue"></button>
+        <button class="swatch" data-name="Teal" data-hex="#25bfbd" style="background:#25bfbd" title="Teal" aria-label="Teal"></button>
+        <button class="swatch" data-name="Red" data-hex="#910a1e" style="background:#910a1e" title="Red" aria-label="Red"></button>
+        <button class="swatch" data-name="Orange" data-hex="#b92f15" style="background:#b92f15" title="Orange" aria-label="Orange"></button>
+        <button class="swatch" data-name="Dark Brown" data-hex="#563e37" style="background:#563e37" title="Dark Brown" aria-label="Dark Brown"></button>
+        <button class="swatch" data-name="Tan" data-hex="#ac6645" style="background:#ac6645" title="Tan" aria-label="Tan"></button>
+        <button class="swatch" data-name="Magenta" data-hex="#b136a0" style="background:#b136a0" title="Magenta" aria-label="Magenta"></button>
+      </div>
+      <div class="group-label">Stone finish</div>
+      <div class="swatches">
+        <button class="swatch" data-name="Greystone" data-hex="#9c9b96" style="background:#9c9b96" title="Greystone" aria-label="Greystone"></button>
+        <button class="swatch" data-name="Sandstone" data-hex="#bf9d80" style="background:#bf9d80" title="Sandstone" aria-label="Sandstone"></button>
+        <button class="swatch" data-name="Millstone" data-hex="#736b6d" style="background:#736b6d" title="Millstone" aria-label="Millstone"></button>
+        <button class="swatch" data-name="Greenstone" data-hex="#3d8274" style="background:#3d8274" title="Greenstone" aria-label="Greenstone"></button>
+        <button class="swatch" data-name="Bluestone" data-hex="#3067a7" style="background:#3067a7" title="Bluestone" aria-label="Bluestone"></button>
+      </div>
+      <div class="colour-note">Stone finishes show a fine sand-size grain.</div>
+    </div>
+    <div class="hint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Right-drag to pan &middot; On your phone, tap the AR button to see it in your space</div>
+  </div>
+</main>
+<footer>Model built from Sybertech CAD data &middot; Shown in <span id="footerColour">Black</span></footer>
+<script>
+  const mv = document.getElementById('mv');
+  document.getElementById('views').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'spin') {
+      mv.toggleAttribute('auto-rotate');
+      const on = mv.hasAttribute('auto-rotate');
+      b.textContent = 'Auto-spin: ' + (on ? 'on' : 'off');
+      b.classList.toggle('active', on);
+      return;
+    }
+    mv.cameraOrbit = b.dataset.orbit;
+    document.querySelectorAll('#views button[data-orbit]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+  mv.addEventListener('pointerdown', () => {
+    if (mv.hasAttribute('auto-rotate')) document.getElementById('spin').click();
+  }, { once: false });
+
+  // ---- Colour options (17 swatches, live recolour) ----
+  // Stone finishes get a fine sand-size grain (canvas-generated, applied
+  // as baseColorTexture); standard colours stay flat. The model now has UVs.
+  const colourRow = document.getElementById('colours');
+  const colourName = document.getElementById('colourName');
+  const footerColour = document.getElementById('footerColour');
+  const STONE_NAMES = new Set(['Greystone', 'Sandstone', 'Millstone', 'Greenstone', 'Bluestone']);
+  let originalBase = null;
+  let pendingPick = null;
+  let stoneTexture = null;
+  let stoneTexturePromise = null;
+  function srgbToLinear(c) {
+    c = c / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  function hexToLinear(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [srgbToLinear((n >> 16) & 255), srgbToLinear((n >> 8) & 255), srgbToLinear(n & 255), 1];
+  }
+  function makeStoneCanvas() {
+    // Sand-size grain, matched to Urbanscape's Millstone/Blackstone references:
+    // dense 1-2mm grains over the whole face. 512px canvas, one UV tile = 24in,
+    // so 1px is about 1.2mm. Per-pixel sand base, then aggregate dots on top.
+    const s = 512;
+    const cv = document.createElement('canvas');
+    cv.width = s; cv.height = s;
+    const ctx = cv.getContext('2d');
+    let seed = 987654321;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const img = ctx.createImageData(s, s);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const g = 232 + Math.floor(rnd() * 23);
+      d[i] = g; d[i + 1] = g; d[i + 2] = g; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const dot = (x, y, r, g, a) => {
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    };
+    for (let i = 0; i < 16000; i++) {
+      dot(rnd() * s, rnd() * s, 0.3 + rnd() * 0.5, 150 + Math.floor(rnd() * 85), 0.35 + rnd() * 0.35);
+    }
+    for (let i = 0; i < 800; i++) {
+      dot(rnd() * s, rnd() * s, 0.7 + rnd() * 0.5, 120 + Math.floor(rnd() * 80), 0.35 + rnd() * 0.3);
+    }
+    for (let i = 0; i < 2000; i++) {
+      dot(rnd() * s, rnd() * s, 0.3 + rnd() * 0.3, 95 + Math.floor(rnd() * 40), 0.4 + rnd() * 0.3);
+    }
+    for (let i = 0; i < 10; i++) {
+      const x = rnd() * s, y = rnd() * s, r = 50 + rnd() * 40;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      grad.addColorStop(0, 'rgba(200,200,200,0.04)');
+      grad.addColorStop(1, 'rgba(200,200,200,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    return cv;
+  }
+  function ensureStoneTexture() {
+    if (stoneTexture) return Promise.resolve(stoneTexture);
+    if (!stoneTexturePromise) {
+      stoneTexturePromise = new Promise(resolve => {
+        makeStoneCanvas().toBlob(async blob => {
+          try {
+            const url = URL.createObjectURL(blob);
+            stoneTexture = await mv.createTexture(url);
+          } catch (err) {
+            stoneTexture = null;
+          }
+          resolve(stoneTexture);
+        }, 'image/png');
+      });
+    }
+    return stoneTexturePromise;
+  }
+  async function paint(name, hex) {
+    if (!mv.model) { pendingPick = { name, hex }; return; }
+    const mats = mv.model.materials || [];
+    if (name === 'Black') {
+      mats.forEach(m => {
+        if (originalBase) m.pbrMetallicRoughness.setBaseColorFactor(originalBase);
+        m.pbrMetallicRoughness.baseColorTexture.setTexture(null);
+      });
+      return;
+    }
+    const rgba = hexToLinear(hex);
+    if (STONE_NAMES.has(name)) {
+      const tex = await ensureStoneTexture();
+      mats.forEach(m => {
+        m.pbrMetallicRoughness.setBaseColorFactor(rgba);
+        if (tex) m.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
+      });
+    } else {
+      mats.forEach(m => {
+        m.pbrMetallicRoughness.setBaseColorFactor(rgba);
+        m.pbrMetallicRoughness.baseColorTexture.setTexture(null);
+      });
+    }
+  }
+  mv.addEventListener('load', () => {
+    const mats = mv.model.materials || [];
+    if (mats.length && mats[0].pbrMetallicRoughness) {
+      originalBase = mats[0].pbrMetallicRoughness.baseColorFactor.slice();
+    }
+    if (pendingPick !== null) {
+      const pick = pendingPick; pendingPick = null;
+      paint(pick.name, pick.hex);
+    }
+  });
+  colourRow.addEventListener('click', e => {
+    const b = e.target.closest('.swatch'); if (!b) return;
+    colourRow.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const name = b.dataset.name;
+    colourName.textContent = name;
+    footerColour.textContent = name;
+    paint(name, b.dataset.hex);
+  });
+</script>
+</body>
+</html>

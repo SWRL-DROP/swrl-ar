@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  Sybertech — Home page stats section (standalone paste-in)
+  =========================================================
+  Paste this whole file into its own HtmlComponent on the home page.
+  No Velo, no dataset. The v1 Custom Code (Body-end, All pages) picks up
+  the resize messages below and grows the section to fit — no scrollbar,
+  no gap. Light-only, transparent background: it sits on whatever colour
+  the home page section behind it uses.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Sybertech — Stats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { background: transparent; }
+  body {
+    margin: 0;
+    color: #132017;
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The resize handshake measures .wrap — keep all content inside it. */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #d9e1d7;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(19,32,23,.08), 0 2px 8px rgba(19,32,23,.06);
+    padding: 16px 14px;
+    text-align: left;
+  }
+  .stat b {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    color: #166534;
+    line-height: 1.05;
+  }
+  .stat b .upto {
+    display: inline;
+    font-size: 15px;
+    font-weight: 400;
+    color: #166534;
+  }
+  .stat b .num {
+    display: inline;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+  }
+  .stat span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #627065;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .stat span.nowrap {
+    display: inline;
+    white-space: nowrap;
+  }
+  .ic {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+  }
+  .ic svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .txt {
+    flex: 1;
+    min-width: 0;
+  }
+  @keyframes ic-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes ic-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes ic-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .anim-cal { animation: ic-rock 2.4s ease-in-out infinite; }
+  .anim-coin { animation: ic-pulse 2.4s ease-in-out infinite; }
+  .anim-drop { animation: ic-bob 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-cal, .anim-coin, .anim-drop { animation: none; }
+  }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat" aria-label="30+ years in business"><div class="ic anim-cal" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><path d="M10 22a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v4H10z" fill="#f59e0b"/><rect x="20" y="8" width="4" height="10" rx="2" fill="#374151"/><rect x="40" y="8" width="4" height="10" rx="2" fill="#374151"/><text x="32" y="45" text-anchor="middle" font-size="17" font-weight="800" fill="#166534" font-family="Archivo,Arial,sans-serif">30</text></svg></div><div class="txt"><b data-target="30" data-suffix="+" aria-hidden="true">0+</b><span>Years in business</span></div></div>
+    <div class="stat" aria-label="Up to 72% lower collection costs with in-ground trash"><div class="ic anim-coin" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#16a34a"/><circle cx="32" cy="32" r="22" fill="none" stroke="#15803d" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Archivo,Arial,sans-serif">$</text></svg></div><div class="txt"><b data-target="72" data-suffix="%" aria-hidden="true"><span class="upto">Up to </span><span class="num">0%</span></b><span>Lower collection costs with <span class="nowrap">in-ground trash</span></span></div></div>
+    <div class="stat" aria-label="Up to 80% less water with self-watering planters"><div class="ic anim-drop" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M32 8C32 8 14 28 14 40a18 18 0 0 0 36 0C50 28 32 8 32 8Z" fill="url(#dropGrad)"/><ellipse cx="25" cy="40" rx="5" ry="8" fill="#fff" opacity=".65"/></svg></div><div class="txt"><b data-target="80" data-suffix="%" aria-hidden="true"><span class="upto">Up to </span><span class="num">0%</span></b><span>Less water with self-watering planters</span></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Wix auto-resize handshake: measure .wrap only (never the document —
+   the document height includes the embed height and grows every cycle),
+   debounce, and post the height to the parent for the v1 Custom Code. */
+var heightTimer = null;
+function contentHeight(){
+  var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+  if (wrap) return wrap.scrollHeight || 0;
+  return document.body ? (document.body.scrollHeight || 0) : 0;
+}
+function sendHeight(){
+  if (heightTimer) clearTimeout(heightTimer);
+  heightTimer = setTimeout(function(){
+    heightTimer = null;
+    var h = contentHeight();
+    if (h > 0 && window.parent && window.parent.postMessage){
+      window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+    }
+  }, 100);
+}
+if (typeof ResizeObserver !== "undefined" && document.body){
+  new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+}
+window.addEventListener("resize", sendHeight);
+window.addEventListener("load", sendHeight);
+sendHeight();
+
+/* Stats count-up: each number animates 0 -> target over ~1.6s on load,
+   ease-out, same as the About Us page. */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stats = document.querySelectorAll(".stat b");
+  stats.forEach(function(el){
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var num = el.querySelector(".num") || el;
+    if (isNaN(target)) return;
+    if (reduce){ num.textContent = target + suffix; return; }
+    var start = null;
+    var dur = 1600;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      num.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    num.textContent = "0" + suffix;
+    requestAnimationFrame(step);
+  });
+})();
+
+})();
+</script>
+</body>
+</html>

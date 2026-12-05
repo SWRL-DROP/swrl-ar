@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+SITE FOOTER — standalone paste-in file.
+The green bottom bar for every page: SWRL Bullet logo, mailing address,
+toll-free / email / website, and "Parks Make Life Better!". Bar colour is
+#557d5a, sampled from the current footer.
+
+SETUP: paste this WHOLE file into an HtmlComponent at the bottom of the page
+(Add Elements → Embed Code → Embed HTML → Edit Code), then apply the
+existing v1 Custom Code (product-page-resize-custom-code.html, Settings →
+Custom Code, Body-end) to that page so the embed grows to fit the bar, and
+Publish. Judge it live, not in Preview — Custom Code only runs on the
+published site.
+
+NOTES: the Bullet image already carries its own white rounded-square
+outline, so it is used as-is. "Parks Make Life Better!" is white text, not
+the colourful Parks logo image (that logo's green/blue/orange would not read
+on the green bar).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Footer — Sybertech Waste Reduction Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--footer-green:#557d5a;--ink:#132017;--line:#d9e1d7}
+body{margin:0;background:transparent;color:#fff;font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto}
+.footer-bar{background:var(--footer-green);color:#fff;display:flex;align-items:center;gap:28px;padding:18px 28px}
+.foot-logo{flex:0 0 auto;width:92px;height:92px}
+.foot-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.foot-addr{flex:1 1 auto;min-width:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.foot-addr address{font-style:normal}
+.foot-contact{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
+.foot-row{display:flex;gap:10px;align-items:center}
+.foot-row a{color:#fff;text-decoration:none}
+.foot-row a:hover{text-decoration:underline}
+.foot-icon{flex:0 0 auto;width:22px;height:22px;display:block}
+.foot-parks{flex:0 0 auto;text-align:right;font-weight:900;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+@media(max-width:720px){
+  .footer-bar{flex-direction:column;align-items:flex-start;gap:16px;padding:18px 20px}
+  .foot-addr,.foot-contact{flex:1 1 auto}
+  .foot-parks{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <footer class="footer-bar">
+    <div class="foot-logo"><img src="https://static.wixstatic.com/media/d478b2_6d94e4b487624fdc8d998141e78dc7c4~mv2.png/v1/fit/w_184,h_184,al_c,q_80,enc_avif,quality_auto/SWRL%20Bullet(3).png" alt="Sybertech" loading="lazy"></div>
+    <div class="foot-addr">
+      <svg class="foot-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <address>PO Box #3009 - 33191 First Ave.,<br>Mission, British Columbia<br>Canada<br>V2V 1G0</address>
+    </div>
+    <div class="foot-contact">
+      <div class="foot-row">
+        <svg class="foot-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Toll Free: <a href="tel:+18888887975">1-888-888-7975</a></span>
+      </div>
+      <div class="foot-row">
+        <svg class="foot-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a href="mailto:info@swrl.com">info@swrl.com</a>
+      </div>
+      <div class="foot-row">
+        <svg class="foot-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88z"/></svg>
+        <a href="http://www.swrl.com" target="_top">www.swrl.com</a>
+      </div>
+    </div>
+    <div class="foot-parks">Parks<br>Make<br>Life<br>Better!</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Auto-resize: same handshake as the other standalone sections — measure
+   the .wrap only (never documentElement.scrollHeight, which feeds back
+   ~2px/cycle), debounce 100ms, post {type:"resize"} for the v1 Custom Code. */
+var heightTimer = null;
+function contentHeight(){
+  var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+  if(wrap) return wrap.scrollHeight || 0;
+  return document.body ? (document.body.scrollHeight || 0) : 0;
+}
+function sendHeight(){
+  if(heightTimer) clearTimeout(heightTimer);
+  heightTimer = setTimeout(function(){
+    heightTimer = null;
+    var h = contentHeight();
+    if(h > 0 && window.parent && window.parent.postMessage){
+      window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+    }
+  }, 100);
+}
+if(typeof ResizeObserver !== "undefined" && document.body){
+  new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+}
+window.addEventListener("resize", sendHeight);
+window.addEventListener("load", sendHeight);
+if(window.parent && window.parent.postMessage){ window.parent.postMessage("ready", "*"); }
+sendHeight();
+})();
+</script>
+</body>
+</html>

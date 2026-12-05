@@ -1,0 +1,643 @@
+<!doctype html>
+<!-- DYNAMIC TRASH PRODUCT PAGE — Sybertech Trash & Recycling
+Paste this WHOLE file into the trash dynamic page's HtmlComponent (#html1)
+via Edit Code. It renders whichever product the page's Velo code sends it -
+one file serves all 9 trash products on the dynamic page. Do NOT paste this
+into the Velo Page Code tab; the Velo snippet is the separate file
+trash-product-page-dynamic-velo.js.
+HOW IT WORKS: the shell posts "ready" to the page when its iframe loads; the
+Velo code answers with the current product from the dataset, and the shell
+renders it. Product data comes live from the CMS, so CMS edits show up with
+no re-export. Only the Related products cards use the built-in catalogue
+below (regenerate with build_trash_dynamic_page.py if products are
+added/removed).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>In-Ground Trash &amp; Recycling — Sybertech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--surface:#ffffff;--surface-2:#eef3ec;--ink:#132017;--ink-2:#2c3a30;--muted:#627065;--line:#d9e1d7;--line-strong:#becabe;--green:#166534;--green-bright:#1f8a46;--green-soft:#dcf0de;--dark-band:#1d2a20;--navy:#0f2a44;--gold:#d9a441;--radius:18px;--radius-sm:12px;--shadow:0 12px 32px rgba(19,32,23,.08),0 2px 8px rgba(19,32,23,.06)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--green)} button{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:720px){.wrap{padding:28px 24px 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+h1{font-size:clamp(30px,5.5vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;max-width:20ch}
+h1 span{white-space:nowrap}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.pitch{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.pitch strong{color:var(--ink-2)}
+.prodno{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+section.card{margin-top:18px;padding:20px}
+@media(min-width:720px){section.card{padding:24px}}
+/* gallery */
+.gallery{margin-top:20px;padding:16px}
+@media(min-width:720px){.gallery{padding:20px}}
+.main-photo{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:260px;display:flex;align-items:center;justify-content:center}
+.main-photo img{max-width:100%;max-height:460px;width:auto;height:auto;object-fit:contain;display:block;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
+.thumbs-wrap{position:relative;margin-top:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 34px;scrollbar-width:thin;scroll-behavior:smooth}
+.thumb{flex:0 0 auto;width:72px;height:54px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:3px;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--green-bright);box-shadow:0 0 0 1px var(--green-bright)}
+.thumb-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.thumb-nav.prev{left:0} .thumb-nav.next{right:0}
+/* bullets */
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:7px 0;line-height:1.55}
+ul.tight li::marker{color:var(--green-bright)}
+/* spec table */
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;font-size:14.5px}
+.spec-table th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.spec-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.spec-table td:first-child{font-weight:800;width:38%}
+.spec-table tr:nth-child(even) td{background:var(--surface-2)}
+.spec-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* applications */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.btn{appearance:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.top-quote{margin-top:16px}
+.calc-callout{background:var(--green);border-color:var(--green);color:#fff}
+.calc-callout h2{color:#fff}
+.calc-callout p{margin:6px 0 0;line-height:1.6;color:#cfe0d2}
+.tape-strip{margin:18px -20px -20px;border-radius:0 0 18px 18px;background:var(--green);background-image:linear-gradient(90deg,rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:60px 22px,12px 12px;background-repeat:repeat-x;background-position:0 0,0 0}
+.tape-planters{display:flex;justify-content:space-evenly;align-items:flex-end;height:64px;padding-bottom:4px}
+.tape-planter{height:36px;width:auto;flex:0 0 auto;display:block}
+.btn-estimator{background:#fff;color:#1d2a20;border-color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* related */
+.related-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:block}
+.rel-card:hover{border-color:var(--green-bright)}
+.rel-card .pic{background:#fff;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.rel-card .pic img{max-width:100%;max-height:100%;object-fit:contain;padding:8px}
+.rel-card .body{padding:12px 14px}
+.rel-card b{display:block;font-size:15px}
+.rel-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+/* downloads */
+.dl-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 14px;text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.dl-card:hover{border-color:var(--green-bright)}
+.dl-icon{flex:0 0 64px;width:64px;height:64px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line)}
+.dl-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.dl-pdf{background:#d32f2f;color:#fff;font-weight:900;font-size:15px;letter-spacing:.02em;border-color:#d32f2f}
+.dl-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dl-body b{text-decoration:underline;font-size:15px;line-height:1.35}
+.dl-click{font-size:13.5px;font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;gap:8px}
+.dl-arrow{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d2a20;color:#fff;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:800;line-height:1}
+/* product selector */
+/* product selector — sits beside the Request a Quote button */
+.top-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 2px}
+.top-actions .prod-switch{margin-left:auto}
+.prod-switch{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.prod-switch label{font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.prod-switch select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:280px}
+@media(max-width:640px){.top-actions{flex-direction:column;align-items:stretch;gap:10px}.top-actions .prod-switch{margin-left:0}.prod-switch{justify-content:flex-start}.prod-switch select{flex:1;max-width:none}}
+/* color selector — side panel beside the gallery (Dean's pick, Nov 15):
+   34px square swatches in a 5-column grid, names underneath */
+.gal-side{display:flex;gap:16px;align-items:stretch;margin-top:20px}
+.gal-side .gallery{flex:1;min-width:0;margin-top:0}
+.gal-side .color-section{flex:0 0 350px;margin-top:0}
+/* Swatch geometry (Nov 15 overlap fix — Dean's screenshot): the panel is
+   350px so each 5-column slot is ~65px, and names are 11px with no side
+   padding on the buttons, so the longest single-word names (Greenstone,
+   Sandstone, Greystone, Bluestone, Magenta) fit their own column instead
+   of spilling into the next name. Two-word names wrap inside the button.
+   The grid is minmax(0,1fr) so a long name can never force its column
+   wider than its cell. Names wrap ONLY at spaces — never mid-word: an
+   anywhere wrap was tried and it shattered names letter by letter in a
+   squeezed panel (Nov 15). Instead the panel is a size container, and when
+   the embed is squeezed narrower than the designed 350px the grid drops
+   columns (5 -> 4 -> 3 -> 2 -> 1) so every cell stays wide enough for the
+   longest name.
+   NESTED-GRID BUG (found by Claude, Nov 15): the shell's #swatchRows
+   container used to carry the swatch-grid class itself, so the two group
+   blocks became columns 1 and 2 of the outer 5-column grid and each group
+   was squeezed into ~1/5 of the panel — that was the side-by-side groups
+   and the crushed names in every screenshot. The container is now a plain
+   div; only the grids INSIDE the groups carry swatch-grid. The static
+   pages never had this bug (their container is .swatch-groups). */
+.color-section{container-type:inline-size}
+@container (max-width:340px){.swatch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:262px){.swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:200px){.swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:130px){.swatch-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.color-line{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+.color-line strong{font-weight:800}
+.swatch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+.sw-group{margin-top:14px}
+.sw-group:first-child{margin-top:0}
+.sw-group h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:4px 0;min-height:44px;min-width:0;max-width:100%}
+.sw-chip{width:34px;height:34px;border-radius:6px;border:2px solid var(--line-strong);display:block;background:#fff;flex:0 0 34px}
+.swatch[aria-pressed="true"] .sw-chip{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-bright)}
+.sw-name{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25;min-width:0;max-width:100%}
+@media(max-width:720px){.gal-side{flex-direction:column}.gal-side .color-section{flex:1 1 auto}}
+:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loading" style="padding:40px 0;text-align:center;color:var(--muted);font-weight:700">Loading product…</div>
+  <div id="pageBody" style="display:none">
+    <div class="eyebrow">Sybertech · Trash &amp; Recycling</div>
+    <h1 id="prodTitle"></h1>
+    <p class="pitch" id="prodPitch"></p>
+    <p class="prodno" id="prodNo"></p>
+    <div class="top-actions"><a class="btn btn-primary top-quote" href="https://www.swrl.com/request-quote" target="_top">✉ Request a Quote</a><div class="prod-switch"><label for="prodSelect">Product</label><select id="prodSelect" aria-label="Choose a product"></select></div></div>
+
+    <section class="card gallery" aria-label="Product photos">
+      <div class="main-photo">
+        <button class="nav-arrow prev" type="button" id="galPrev" aria-label="Previous photo">‹</button>
+        <img id="galMain" src="" alt="">
+        <button class="nav-arrow next" type="button" id="galNext" aria-label="Next photo">›</button>
+      </div>
+      <div class="thumbs-wrap">
+        <button class="thumb-nav prev" type="button" id="thumbPrev" aria-label="Scroll photos left">‹</button>
+        <div class="thumbs" id="galThumbs" role="group" aria-label="Choose a photo"></div>
+        <button class="thumb-nav next" type="button" id="thumbNext" aria-label="Scroll photos right">›</button>
+      </div>
+    </section>
+
+    <section class="card" id="specsSection" aria-label="Specifications">
+      <h2>Specifications</h2>
+      <table class="spec-table">
+        <thead><tr><th>Spec</th><th>Value</th></tr></thead>
+        <tbody id="specBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="featuresSection" aria-label="Features">
+      <h2>Features</h2>
+      <ul class="tight" id="featuresList"></ul>
+    </section>
+
+    <section class="card" id="benefitsSection" aria-label="Key benefits">
+      <h2>Why it works</h2>
+      <ul class="tight" id="benefitsList"></ul>
+    </section>
+
+    <section class="card" id="appsSection" aria-label="Applications">
+      <h2>Where it works</h2>
+      <div class="chips" id="appsChips"></div>
+    </section>
+
+    <section class="card" aria-label="Related products">
+      <h2>Related products</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </section>
+
+    <section class="card" id="docsSection" aria-label="Downloads">
+      <h2>Downloads</h2>
+      <div class="dl-grid" id="docsGrid"></div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Built-in catalogue - ONLY used for the Related products cards. */
+var CATALOGUE = [{"title": "4000 Model - Bear Resistant", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/4000-model---bear-resistant", "thumb": "https://static.wixstatic.com/media/d478b2_a25d0bfa5b9f49179d0c3f0fe2288532~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Bear%20Cans.png", "group": "trash", "sort": 1, "best": "300 gallon capacity"}, {"title": "3000 Model - In-Ground Trash Can", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/3000-model---in-ground-trash-can", "thumb": "https://static.wixstatic.com/media/24bf3b_e7f95c8ae45b4bf0b74e1639112e9859~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/allentown%20pic%20edit%202017.png.jpg", "group": "trash", "sort": 2, "best": "300 gallon capacity"}, {"title": "2000 Model - In-Ground Trash Can", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/2000-model---in-ground-trash-can", "thumb": "https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%20_new%20trash%20and%20recycling%20can%202017.png", "group": "trash", "sort": 3, "best": "187 gallon capacity"}, {"title": "1000 Model - In-Ground Trash Can", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/1000-model---in-ground-trash-can", "thumb": "https://static.wixstatic.com/media/24bf3b_590b4fb3aef84174bf17ad401c0a60b7~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%201000%20-%20with%20steel%20skirt%20and%20recycle%20basket%202024.png", "group": "trash", "sort": 4, "best": "54 gallon capacity"}, {"title": "500 Model - Above-Ground Trash Can", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/500-model---above-ground-trash-can", "thumb": "https://static.wixstatic.com/media/24bf3b_d6142fe7c80e4ce7baf9abb86a00508b~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%20500%20-%20Above%20Ground%20unit%202024%20-%204.jpg", "group": "trash", "sort": 5, "best": "Large capacity"}, {"title": "Plastic Molded Skirting", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting", "thumb": "https://static.wixstatic.com/media/d478b2_c9661f31d81745a39cd2f014caef0154~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "group": "trash", "sort": 6, "best": "Standard Colors and Stone Finishes available"}, {"title": "Steel Skirting", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------", "thumb": "https://static.wixstatic.com/media/24bf3b_e025a05d239f4a4ca50fdeb8a38a33d3~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/North%20Las%20Vegas.jpg", "group": "trash", "sort": 7, "best": "Standard Colors Available"}, {"title": "Replacement Bags", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/replacement-bags", "thumb": "https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png", "group": "trash", "sort": 8, "best": "Single-use thick plastic bags in a lifting harness, black for trash or clear for recycling."}, {"title": "Lifting Platform Assembly", "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly", "thumb": "https://static.wixstatic.com/media/d478b2_3c91f444b6494f8bae76fc0b98d6d8a8~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Platform%20Strap.png", "group": "trash", "sort": 9, "best": "Lifting platform and straps for crane-removing a full bag from an in-ground container."}];
+/* Built-in gallery catalogue - FALLBACK only. The live gallery from the CMS
+   is tried first (see findGallery). On the planter page the live read has
+   been returning just 1 photo per product in production, for an unknown
+   reason, so when it yields fewer than 2 photos the page uses this built-in
+   gallery for the product instead. Regenerate with
+   build_trash_dynamic_page.py if gallery photos are added/removed in the
+   CMS. */
+var GALLERY_CATALOGUE = {"4000 Model - Bear Resistant": [{"thumb": "https://static.wixstatic.com/media/d478b2_7abff76cf2ee4d808ca31b3d8d8c4317~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Bear%2520Cans%2520single.png", "full": "https://static.wixstatic.com/media/d478b2_7abff76cf2ee4d808ca31b3d8d8c4317~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Bear%2520Cans%2520single.png", "alt": "Bear Cans single.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_76afd40186274442963326cf3d57b09b~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistant%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC.JPG", "full": "https://static.wixstatic.com/media/24bf3b_76afd40186274442963326cf3d57b09b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistant%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC.JPG", "alt": "Mill 4000 Bear Resistant In-Ground Trash Cans - Fernie BC.JPG"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_bb877692d06c46f9a3783f05d6c3c563~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistand%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC%25202.JPG", "full": "https://static.wixstatic.com/media/24bf3b_bb877692d06c46f9a3783f05d6c3c563~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistand%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC%25202.JPG", "alt": "Mill 4000 Bear Resistand In-Ground Trash Cans - Fernie BC 2.JPG"}, {"thumb": "https://static.wixstatic.com/media/d478b2_3389532944c24c8ea4931d6baf8027bf~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/bear%2520can%2520and%2520recycling%2520bear%2520can%2520(002).png", "full": "https://static.wixstatic.com/media/d478b2_3389532944c24c8ea4931d6baf8027bf~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/bear%2520can%2520and%2520recycling%2520bear%2520can%2520(002).png", "alt": "bear can and recycling bear can (002).png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_022e2a31ac8b4138a274c672051c2b07~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520-%2520bear%2520can.jpg", "full": "https://static.wixstatic.com/media/24bf3b_022e2a31ac8b4138a274c672051c2b07~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520-%2520bear%2520can.jpg", "alt": "Mill 4000 - bear can.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_5741664212344406be5b130ebc72c56c~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/trash%2520can%2520and%2520doghouse.png", "full": "https://static.wixstatic.com/media/24bf3b_5741664212344406be5b130ebc72c56c~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/trash%2520can%2520and%2520doghouse.png", "alt": "trash can and doghouse.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_c4ae07ce16cb4a029325b31bc3738bf7~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520-%2520bear%2520resistant%2520In-Ground%2520Trash%2520Can.jpg", "full": "https://static.wixstatic.com/media/24bf3b_c4ae07ce16cb4a029325b31bc3738bf7~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520-%2520bear%2520resistant%2520In-Ground%2520Trash%2520Can.jpg", "alt": "Mill 4000 - bear resistant In-Ground Trash Can.jpg"}], "3000 Model - In-Ground Trash Can": [{"thumb": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/9x12%2520access%2520opening.jpg", "full": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/9x12%2520access%2520opening.jpg", "alt": "9x12 access opening.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_a4351e2ded9644a588c2c80a6f4ecf1b~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/SWR_01.jpg", "full": "https://static.wixstatic.com/media/24bf3b_a4351e2ded9644a588c2c80a6f4ecf1b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/SWR_01.jpg", "alt": "SWR_01.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_0b2c4b0c06aa4f039d618d7a1c4f10fa~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%2520rib%2520lid%2520black%2520t%2520handle_edited.jpg", "full": "https://static.wixstatic.com/media/d478b2_0b2c4b0c06aa4f039d618d7a1c4f10fa~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%2520rib%2520lid%2520black%2520t%2520handle_edited.jpg", "alt": "5 - rib lid black t handle_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "full": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "alt": "img_0841.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520_new%2520trash%2520and%2520recycling%2520can%25202017.png", "full": "https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520_new%2520trash%2520and%2520recycling%2520can%25202017.png", "alt": "11 _new trash and recycling can 2017.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_8b0d5b182127477f9ea52ee8763550e3~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/____trash%2520can%2520diagram.jpg", "full": "https://static.wixstatic.com/media/d478b2_8b0d5b182127477f9ea52ee8763550e3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/____trash%2520can%2520diagram.jpg", "alt": "____trash can diagram.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_461ec35466464fb6bc78740ce5b18629~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/access%2520opening%2520and%2520locks.png", "full": "https://static.wixstatic.com/media/24bf3b_461ec35466464fb6bc78740ce5b18629~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/access%2520opening%2520and%2520locks.png", "alt": "access opening and locks.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_bb26544bb5e6401792c342106247c849~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/2%2520feet%2520between.png", "full": "https://static.wixstatic.com/media/24bf3b_bb26544bb5e6401792c342106247c849~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/2%2520feet%2520between.png", "alt": "2 feet between.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_905acc5999ee49cb97b64f7e3628f121~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "full": "https://static.wixstatic.com/media/d478b2_905acc5999ee49cb97b64f7e3628f121~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "alt": "cans by playground 2017_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios_edited.jpg", "full": "https://static.wixstatic.com/media/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios_edited.jpg", "alt": "5 - 20230508_204839000_ios_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_e5e346228f7e439b9bdca4a13e196fda~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520green%2520skirt%2520t%2520handle.jpg", "full": "https://static.wixstatic.com/media/d478b2_e5e346228f7e439b9bdca4a13e196fda~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520green%2520skirt%2520t%2520handle.jpg", "alt": "mill 3000 green skirt t handle.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "full": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "alt": "11 green can pic.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_5982c86746014fe7b8377cd1486b4f56~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img-1133.jpg", "full": "https://static.wixstatic.com/media/d478b2_5982c86746014fe7b8377cd1486b4f56~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img-1133.jpg", "alt": "img-1133.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_60a11f2159f547b896323dcfe7999866~mv2.jpeg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/trash%2520cans.jpeg", "full": "https://static.wixstatic.com/media/d478b2_60a11f2159f547b896323dcfe7999866~mv2.jpeg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/trash%2520cans.jpeg", "alt": "trash cans.jpeg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_251dc7e7423c4dac8332555bc3f9f403~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img-2794.jpg", "full": "https://static.wixstatic.com/media/d478b2_251dc7e7423c4dac8332555bc3f9f403~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img-2794.jpg", "alt": "img-2794.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_2f58853557654f8eabb604999fb293d8~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520gallery.jpg", "full": "https://static.wixstatic.com/media/d478b2_2f58853557654f8eabb604999fb293d8~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520gallery.jpg", "alt": "mill 3000 gallery.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_9f65fba1ed064318a909e1e8f02fe13e~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/4%2520-%25203000%2520green%2520trash%2520can%2520pic.png", "full": "https://static.wixstatic.com/media/d478b2_9f65fba1ed064318a909e1e8f02fe13e~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/4%2520-%25203000%2520green%2520trash%2520can%2520pic.png", "alt": "4 - 3000 green trash can pic.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_1c0d94af75c8418d98b75a2e78478e07~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/8%2520main%2520trash%2520can%2520page%2520picture.png", "full": "https://static.wixstatic.com/media/d478b2_1c0d94af75c8418d98b75a2e78478e07~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/8%2520main%2520trash%2520can%2520page%2520picture.png", "alt": "8 main trash can page picture.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_ee89e6bacb254bc6957d8f8a2f11b7c4~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios.jpg", "full": "https://static.wixstatic.com/media/d478b2_ee89e6bacb254bc6957d8f8a2f11b7c4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios.jpg", "alt": "5 - 20230508_204839000_ios.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_6d898a292e06444184df40690100094f~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/7%2520banner%2520picture.jpg", "full": "https://static.wixstatic.com/media/d478b2_6d898a292e06444184df40690100094f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/7%2520banner%2520picture.jpg", "alt": "7 banner picture.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_4e2dd531d7dc408a8cd2d7a13c066807~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%2520nmsu%2520trash%2520can.jpg", "full": "https://static.wixstatic.com/media/d478b2_4e2dd531d7dc408a8cd2d7a13c066807~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%2520nmsu%2520trash%2520can.jpg", "alt": "5 - nmsu trash can.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_269f2d3816064536916376f3166fa280~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520metal%2520skirt%2520with%2520recycle%2520basket.jpg", "full": "https://static.wixstatic.com/media/d478b2_269f2d3816064536916376f3166fa280~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520metal%2520skirt%2520with%2520recycle%2520basket.jpg", "alt": "11 metal skirt with recycle basket.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_24b76f8b90a64aad8b4a6001d8f836e6~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204847000_ios.jpg", "full": "https://static.wixstatic.com/media/d478b2_24b76f8b90a64aad8b4a6001d8f836e6~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204847000_ios.jpg", "alt": "5 - 20230508_204847000_ios.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "full": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "alt": "___trash can 2018.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_96fe561990ab4d519f5001ff9bd6fb64~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Underground%2520trash%2520and%2520recycling%2520containers.2jpg.jpg", "full": "https://static.wixstatic.com/media/24bf3b_96fe561990ab4d519f5001ff9bd6fb64~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Underground%2520trash%2520and%2520recycling%2520containers.2jpg.jpg", "alt": "Underground trash and recycling containers.2jpg.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_1e533931693a41bdae383d992b5464cf~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%25202%2520-%2520bench.png", "full": "https://static.wixstatic.com/media/24bf3b_1e533931693a41bdae383d992b5464cf~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%25202%2520-%2520bench.png", "alt": "Ladysmith photo EDIT 2 - bench.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_710602235e674be2b194b46173b41d75~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/DSC04159.JPG", "full": "https://static.wixstatic.com/media/24bf3b_710602235e674be2b194b46173b41d75~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/DSC04159.JPG", "alt": "DSC04159.JPG"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_6d50631c6b504214b067be75e65f0615~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_2236.jpg", "full": "https://static.wixstatic.com/media/24bf3b_6d50631c6b504214b067be75e65f0615~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img_2236.jpg", "alt": "img_2236.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_f1d186a4982a4d7ca2e351f1718c9dde~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%2520-%2520bus%2520stop.png", "full": "https://static.wixstatic.com/media/24bf3b_f1d186a4982a4d7ca2e351f1718c9dde~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%2520-%2520bus%2520stop.png", "alt": "Ladysmith photo EDIT - bus stop.png"}], "2000 Model - In-Ground Trash Can": [{"thumb": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/9x12%2520access%2520opening.jpg", "full": "https://static.wixstatic.com/media/d478b2_004f46bf52ce441aad04556087c42da2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/9x12%2520access%2520opening.jpg", "alt": "9x12 access opening.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_be00b5939bd741d1a28cb7aa45012d31~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017.jpg", "full": "https://static.wixstatic.com/media/d478b2_be00b5939bd741d1a28cb7aa45012d31~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017.jpg", "alt": "cans by playground 2017.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "full": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "alt": "img_0841.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_9f65fba1ed064318a909e1e8f02fe13e~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/4%2520-%25203000%2520green%2520trash%2520can%2520pic.png", "full": "https://static.wixstatic.com/media/d478b2_9f65fba1ed064318a909e1e8f02fe13e~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/4%2520-%25203000%2520green%2520trash%2520can%2520pic.png", "alt": "4 - 3000 green trash can pic.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_e5e346228f7e439b9bdca4a13e196fda~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520green%2520skirt%2520t%2520handle.jpg", "full": "https://static.wixstatic.com/media/d478b2_e5e346228f7e439b9bdca4a13e196fda~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520green%2520skirt%2520t%2520handle.jpg", "alt": "mill 3000 green skirt t handle.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_60a11f2159f547b896323dcfe7999866~mv2.jpeg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/trash%2520cans.jpeg", "full": "https://static.wixstatic.com/media/d478b2_60a11f2159f547b896323dcfe7999866~mv2.jpeg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/trash%2520cans.jpeg", "alt": "trash cans.jpeg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "full": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "alt": "11 green can pic.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_6d898a292e06444184df40690100094f~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/7%2520banner%2520picture.jpg", "full": "https://static.wixstatic.com/media/d478b2_6d898a292e06444184df40690100094f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/7%2520banner%2520picture.jpg", "alt": "7 banner picture.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "full": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "alt": "___trash can 2018.png"}], "1000 Model - In-Ground Trash Can": [{"thumb": "https://static.wixstatic.com/media/24bf3b_f6f6ca725fdb4d00919f807958686066~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/4millennium_1000_main_photo.jpg", "full": "https://static.wixstatic.com/media/24bf3b_f6f6ca725fdb4d00919f807958686066~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/4millennium_1000_main_photo.jpg", "alt": "4millennium_1000_main_photo.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_51d069f6852444a696d2904d809c663e~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/SWR_8.jpg", "full": "https://static.wixstatic.com/media/24bf3b_51d069f6852444a696d2904d809c663e~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/SWR_8.jpg", "alt": "SWR_8.jpg"}], "500 Model - Above-Ground Trash Can": [{"thumb": "https://static.wixstatic.com/media/24bf3b_3ef7509b2e624636a6af13f71954b436~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.jpg", "full": "https://static.wixstatic.com/media/24bf3b_3ef7509b2e624636a6af13f71954b436~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.jpg", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_142b127552f745c1ba2f15de9e7a170b~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.jpg", "full": "https://static.wixstatic.com/media/24bf3b_142b127552f745c1ba2f15de9e7a170b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.jpg", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_9f9d95308e1c46c3b9d33902e02793ec~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.jpg", "full": "https://static.wixstatic.com/media/24bf3b_9f9d95308e1c46c3b9d33902e02793ec~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.jpg", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_246f004afbae4e8a96e9ac1526e5ed1b~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.png", "full": "https://static.wixstatic.com/media/24bf3b_246f004afbae4e8a96e9ac1526e5ed1b~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.png", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_5afc61d917a44a69ab1a785cc36f4fcf~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.png", "full": "https://static.wixstatic.com/media/24bf3b_5afc61d917a44a69ab1a785cc36f4fcf~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.png", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_828afa04399247ed965e1a6a843a6afe~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.png", "full": "https://static.wixstatic.com/media/24bf3b_828afa04399247ed965e1a6a843a6afe~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.png", "alt": "500 Model - Above-Ground Trash Can"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_53968873d80242318797966c90482d15~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/_.jpg", "full": "https://static.wixstatic.com/media/24bf3b_53968873d80242318797966c90482d15~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/_.jpg", "alt": "500 Model - Above-Ground Trash Can"}], "Plastic Molded Skirting": [{"thumb": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "full": "https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img_0841.jpg", "alt": "img_0841.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_f2b08c7f853b49f7bdaac2c62c8215f7~mv2.jpeg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Recycle%2520and%2520Trash%2520Cans.jpeg", "full": "https://static.wixstatic.com/media/24bf3b_f2b08c7f853b49f7bdaac2c62c8215f7~mv2.jpeg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Recycle%2520and%2520Trash%2520Cans.jpeg", "alt": "Recycle and Trash Cans.jpeg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_6f29becd89274ecf8a8317ff9c63451a~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25203000%2520Green%2520Skirt%2520T%2520Handle.jpg", "full": "https://static.wixstatic.com/media/24bf3b_6f29becd89274ecf8a8317ff9c63451a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25203000%2520Green%2520Skirt%2520T%2520Handle.jpg", "alt": "Mill 3000 Green Skirt T Handle.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_76afd40186274442963326cf3d57b09b~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistant%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC.JPG", "full": "https://static.wixstatic.com/media/24bf3b_76afd40186274442963326cf3d57b09b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%25204000%2520Bear%2520Resistant%2520In-Ground%2520Trash%2520Cans%2520-%2520Fernie%2520BC.JPG", "alt": "Mill 4000 Bear Resistant In-Ground Trash Cans - Fernie BC.JPG"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_9bbec06043424a28a5da2f783b1f4aa9~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/IMG_2234.JPG", "full": "https://static.wixstatic.com/media/24bf3b_9bbec06043424a28a5da2f783b1f4aa9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/IMG_2234.JPG", "alt": "IMG_2234.JPG"}, {"thumb": "https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520_new%2520trash%2520and%2520recycling%2520can%25202017.png", "full": "https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520_new%2520trash%2520and%2520recycling%2520can%25202017.png", "alt": "11 _new trash and recycling can 2017.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_9aad48b709464cb29a64f705a0b67e6d~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520gallery_edited.png", "full": "https://static.wixstatic.com/media/24bf3b_9aad48b709464cb29a64f705a0b67e6d~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/mill%25203000%2520gallery_edited.png", "alt": "mill 3000 gallery_edited.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_9e6a16f62abc424dbbfe249efc03b6bd~mv2.jpeg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/multiple%2520can%2520picture.jpeg", "full": "https://static.wixstatic.com/media/24bf3b_9e6a16f62abc424dbbfe249efc03b6bd~mv2.jpeg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/multiple%2520can%2520picture.jpeg", "alt": "multiple can picture.jpeg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_96fe561990ab4d519f5001ff9bd6fb64~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Underground%2520trash%2520and%2520recycling%2520containers.2jpg.jpg", "full": "https://static.wixstatic.com/media/24bf3b_96fe561990ab4d519f5001ff9bd6fb64~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Underground%2520trash%2520and%2520recycling%2520containers.2jpg.jpg", "alt": "Underground trash and recycling containers.2jpg.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_3823a362ded74966a126f0256b9efd0d~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/8%2520-%25202%2520doghouse%2520with%2520trash%2520can.png", "full": "https://static.wixstatic.com/media/d478b2_3823a362ded74966a126f0256b9efd0d~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/8%2520-%25202%2520doghouse%2520with%2520trash%2520can.png", "alt": "8 - 2 doghouse with trash can.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_4e2dd531d7dc408a8cd2d7a13c066807~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%2520nmsu%2520trash%2520can.jpg", "full": "https://static.wixstatic.com/media/d478b2_4e2dd531d7dc408a8cd2d7a13c066807~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%2520nmsu%2520trash%2520can.jpg", "alt": "5 - nmsu trash can.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "full": "https://static.wixstatic.com/media/d478b2_017a78fc71914d18ae018c3848bde359~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/___trash%2520can%25202018.png", "alt": "___trash can 2018.png"}], "Steel Skirting": [{"thumb": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "full": "https://static.wixstatic.com/media/d478b2_4ea72590657143338dc01387aac1a307~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520green%2520can%2520pic.png", "alt": "11 green can pic.png"}, {"thumb": "https://static.wixstatic.com/media/d478b2_905acc5999ee49cb97b64f7e3628f121~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "full": "https://static.wixstatic.com/media/d478b2_905acc5999ee49cb97b64f7e3628f121~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "alt": "cans by playground 2017_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_269f2d3816064536916376f3166fa280~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/11%2520metal%2520skirt%2520with%2520recycle%2520basket.jpg", "full": "https://static.wixstatic.com/media/d478b2_269f2d3816064536916376f3166fa280~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/11%2520metal%2520skirt%2520with%2520recycle%2520basket.jpg", "alt": "11 metal skirt with recycle basket.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_50aaa7d3b67a436ab27368cae41316f6~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%2520-%2520bus%2520stop.png", "full": "https://static.wixstatic.com/media/24bf3b_50aaa7d3b67a436ab27368cae41316f6~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%2520-%2520bus%2520stop.png", "alt": "Ladysmith photo EDIT - bus stop.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_7240f4a8d674402dbe6001ddfa53422d~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204847000_ios_edited.jpg", "full": "https://static.wixstatic.com/media/24bf3b_7240f4a8d674402dbe6001ddfa53422d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204847000_ios_edited.jpg", "alt": "5 - 20230508_204847000_ios_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_169c9359abca4763af306e9345f9ad15~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img-1133_edited.jpg", "full": "https://static.wixstatic.com/media/24bf3b_169c9359abca4763af306e9345f9ad15~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img-1133_edited.jpg", "alt": "img-1133_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_1e533931693a41bdae383d992b5464cf~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%25202%2520-%2520bench.png", "full": "https://static.wixstatic.com/media/24bf3b_1e533931693a41bdae383d992b5464cf~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Ladysmith%2520photo%2520EDIT%25202%2520-%2520bench.png", "alt": "Ladysmith photo EDIT 2 - bench.png"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios_edited.jpg", "full": "https://static.wixstatic.com/media/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/5%2520-%252020230508_204839000_ios_edited.jpg", "alt": "5 - 20230508_204839000_ios_edited.jpg"}, {"thumb": "https://static.wixstatic.com/media/d478b2_251dc7e7423c4dac8332555bc3f9f403~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img-2794.jpg", "full": "https://static.wixstatic.com/media/d478b2_251dc7e7423c4dac8332555bc3f9f403~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/img-2794.jpg", "alt": "img-2794.jpg"}, {"thumb": "https://static.wixstatic.com/media/24bf3b_0e000dcec6074d668fb7eb85ac9303ec~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "full": "https://static.wixstatic.com/media/24bf3b_0e000dcec6074d668fb7eb85ac9303ec~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/cans%2520by%2520playground%25202017_edited.jpg", "alt": "cans by playground 2017_edited.jpg"}], "Replacement Bags": [{"thumb": "https://static.wixstatic.com/media/d478b2_496dd5469a29485d87b8c56fa9096a5d~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/3000%2520Rolls.jpg", "full": "https://static.wixstatic.com/media/d478b2_496dd5469a29485d87b8c56fa9096a5d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/3000%2520Rolls.jpg", "alt": "3000 Rolls.jpg"}], "Lifting Platform Assembly": []};
+var BENEFITS = [
+  "Large capacity means far fewer collections",
+  "Self-closing sealed lid keeps waste contained between collections",
+  "Lockable against vandalism",
+  "One-piece roto-moulded polyethylene — no leaks, no rust",
+  "Sunk design with ADA-compliant lid height for all users"
+];
+var APPLICATIONS = [
+  "Parks and trails",
+  "Streetscapes and downtowns",
+  "Campgrounds and beaches",
+  "Golf courses",
+  "Municipal facilities",
+  "Schools and universities"
+];
+/* Accessories (added Nov 28, 2026): not cans, so the can benefits /
+   applications and the container pitch do not apply — thin pages, same
+   as the skirting. */
+var ACCESSORIES = ["Replacement Bags", "Lifting Platform Assembly"];
+var ACCESSORY_PITCH = {
+  "Replacement Bags": "Single-use thick plastic bags in a lifting harness, black for trash or clear for recycling.",
+  "Lifting Platform Assembly": "Lifting platform and straps for crane-removing a full bag from an in-ground container."
+};
+/* Downloads — the 3 cards on the live product pages, same files for all 9
+   products (ugd IDs match on the 1000 and 3000 pages, checked Nov 14,
+   2026). From the live page, not the CMS: the CSV carries no docs for
+   these 7. The fan photo is the color card's icon; COLOR_CHART_URL is the
+   chart image the lightbox shows (and the fallback tab opens). */
+var TRASH_DOCS = [
+  {title:"In-Ground Trash Cans PowerPoint Presentation", url:"https://www.swrl.com/_files/ugd/24bf3b_7dd6adaefe1345ca81b68b95e43c82cf.pdf", kind:"pdf"},
+  {title:"In-Ground Trash Cans Installation Instructions", url:"https://www.swrl.com/_files/ugd/d478b2_0dd85217bc054b638da32e2509d5cff6.pdf", kind:"pdf"},
+  {title:"In-Ground Trash Cans Color Options", url:"https://static.wixstatic.com/media/59ae597a76768a3f214a93e353f74e59.jpg", kind:"image"}
+];
+var COLOR_CHART_URL = "https://static.wixstatic.com/media/d478b2_b16f38db7ff94c06aefb51091519cc79~mv2.png";
+function downloadCards(){
+  var out = "";
+  TRASH_DOCS.forEach(function(d){
+    var icon = d.kind==="image"
+      ? '<span class="dl-icon"><img src="'+esc(d.url)+'" alt="Color chart" loading="lazy"></span>'
+      : '<span class="dl-icon dl-pdf" aria-hidden="true">PDF</span>';
+    var body = '<span class="dl-body"><b>'+esc(d.title)+'</b><span class="dl-click">Click Here <span class="dl-arrow">›</span></span></span>';
+    if(d.kind==="image"){
+      out += '<button type="button" class="dl-card dl-color" data-img="'+esc(COLOR_CHART_URL)+'">'+icon+body+'</button>';
+    } else {
+      out += '<a class="dl-card" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+icon+body+'</a>';
+    }
+  });
+  return out;
+}
+/* The color card asks the page code to open the "Color Chart" lightbox and
+   the page code posts back when it opens. If no answer comes back within
+   800ms (old page code, or the lightbox missing), the chart image opens in
+   a new tab instead. */
+var colorChartTimer=null; var colorChartAcked=false;
+function openColorChart(url){
+  colorChartAcked=false;
+  if(window.parent && window.parent.postMessage){ window.parent.postMessage({type:"openLightbox", name:"Color Chart", url:url}, "*"); }
+  if(colorChartTimer) clearTimeout(colorChartTimer);
+  colorChartTimer=setTimeout(function(){ if(!colorChartAcked){ window.open(url, "_blank"); } }, 800);
+}
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* "3000 Model - In-Ground Trash Can" -> "3000 Model<br><span>In-Ground Trash Can</span>".
+   The dash after the model goes; the second half sits below it on one line. */
+function formatTitle(t){
+  t = (t || "").trim();
+  var i = t.indexOf(" - ");
+  if (i === -1) return esc(t);
+  return esc(t.slice(0, i)) + "<br><span>" + esc(t.slice(i + 3)) + "</span>";
+}
+function cleanText(s){
+  if(!s) return "";
+  var d = s.replace(/<[^>]+>/g, " ");
+  d = d.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+  return d.replace(/\s+/g, " ").trim();
+}
+/* Accepts both the wix:image:// URI the CMS hands over and a direct
+   static.wixstatic.com URL. Returns {base, id, name} or null (.heic skipped). */
+function imageParts(uri){
+  if(!uri || typeof uri!=="string") return null;
+  var m;
+  if(uri.indexOf("wix:image://v1/")===0){
+    m = uri.match(/^wix:image:\/\/v1\/([^\/]+)\/([^#]+)/);
+    if(!m || /\.heic$/i.test(m[2])) return null;
+    return { base:"https://static.wixstatic.com/media/"+m[1], id:m[1], name:m[2] };
+  }
+  if(uri.indexOf("https://static.wixstatic.com/media/")===0){
+    m = uri.match(/^https:\/\/static\.wixstatic\.com\/media\/([^\/]+)\/(?:v1\/(?:fit|fill)\/[^\/]+\/)?([^?#]+)/);
+    if(!m || /\.heic$/i.test(m[2])) return null;
+    return { base:"https://static.wixstatic.com/media/"+m[1], id:m[1], name:m[2] };
+  }
+  return null;
+}
+function wixImageUrl(uri){ return imageParts(uri); }
+/* Turn any gallery-shaped value into [{src:{base,id,name}, title}].
+   Handles: an array of {type,src,title} objects (the CMS shape), an array of
+   plain URI strings, a JSON string, or an object with an .items array. */
+function galleryItemsFrom(val){
+  var arr = val;
+  if(typeof val==="string"){ try{ arr=JSON.parse(val); }catch(e){ return []; } }
+  if(arr && typeof arr==="object" && !Array.isArray(arr) && Array.isArray(arr.items)) arr = arr.items;
+  if(!Array.isArray(arr)) return [];
+  var out=[];
+  arr.forEach(function(it){
+    if(typeof it==="string"){ var p=imageParts(it); if(p) out.push({src:p, title:""}); return; }
+    if(!it || typeof it!=="object") return;
+    if(it.type && it.type!=="image") return; /* skip wix:video items */
+    var p2=imageParts(it.src || it.image || it.url || it.fileUrl || "");
+    if(p2) out.push({src:p2, title:(it.title||"")});
+  });
+  return out;
+}
+/* The gallery lives in the CMS Media Gallery field — field ID "mediagallery"
+   (lowercase). Try that first, then the other known keys, then scan every
+   field of the item for an array of image URIs. */
+function findGallery(item){
+  var keys=["mediagallery","mediaGallery","gallery","media","additionalImages","images","productGallery","mediaGalleryItems","extraImages"];
+  var i, g;
+  for(i=0;i<keys.length;i++){ g=galleryItemsFrom(item[keys[i]]); if(g.length) return g; }
+  /* Last resort: scan every field except the primary image and the document
+     fields. */
+  var skip={image:true, multiDocument:true, document:true};
+  for(var k in item){
+    if(skip[k] || !Object.prototype.hasOwnProperty.call(item, k)) continue;
+    g=galleryItemsFrom(item[k]);
+    if(g.length) return g;
+  }
+  return [];
+}
+function sizedUrl(base, filename, w, h, q){
+  q = q||80;
+  return base + "/v1/fit/w_"+w+",h_"+h+",al_c,q_"+q+",enc_avif,quality_auto/" + filename.replace(/ /g, "%20");
+}
+function parseBullets(descHtml){
+  var out=[]; if(!descHtml) return out;
+  var re=/<li>([\s\S]*?)<\/li>/g, m;
+  while((m=re.exec(descHtml))!==null){ var t=cleanText(m[1]); if(t) out.push(t); }
+  return out;
+}
+/* Spec rows mirror build_trash_pages.parse_trash_specs (Python): same
+   regexes, same order, same omissions. */
+function parseSpecs(bullets, productNo){
+  var blob = bullets.join("\n");
+  var rows=[];
+  function add(label, value){ if(value) rows.push([label, value]); }
+  var m, i, b;
+  m = blob.match(/([\d.]+)\s*gallon capacity/i);
+  if(m){ add("Capacity", m[1]+" gal"); }
+  else if(/Large capacity/i.test(blob)){ add("Capacity", "Large capacity"); }
+  m = blob.match(/([\d.]+)\s*feet tall and ([\d.]+)\s*inch diameter/i);
+  if(m){ add("Dimensions", m[1]+" ft tall × "+m[2]+'" dia.'); }
+  else {
+    m = blob.match(/([\d.]+)\s*inches tall and ([\d.]+)\s*inch diameter/i);
+    if(m){ add("Dimensions", m[1]+'" tall × '+m[2]+'" dia.'); }
+  }
+  m = blob.match(/Sunk into the ground\s*([\d.]+)\s*(feet|foot|inches|inch)/i);
+  if(m){ var u=m[2].toLowerCase(); add("Buried depth", (u==="feet"||u==="foot") ? m[1]+" ft" : m[1]+'"'); }
+  for(i=0;i<bullets.length;i++){
+    b=bullets[i];
+    if(b.indexOf("One-piece polyethylene container")!==-1){
+      add("Construction", b.indexOf("roto-molding")!==-1 ? b : "One-piece polyethylene container — no leach in or out");
+      break;
+    }
+  }
+  if(/Self-closing counterweighted lid/i.test(blob)) add("Lid", "Self-closing counterweighted lid with seal — ADA compliant");
+  for(i=0;i<bullets.length;i++){
+    if(/locking system/i.test(bullets[i])){ add("Locking system", bullets[i]); break; }
+  }
+  m = blob.match(/Uses\s*([\d.]+)\s*foot waste bag/i);
+  if(m){ add("Waste bag", m[1]+" ft waste bag — 1 use only (available in black for trash & clear for recycling)"); }
+  else {
+    for(i=0;i<bullets.length;i++){ if(bullets[i].indexOf("Can use standard bag")!==-1){ add("Waste bag", bullets[i]); break; } }
+    m = blob.match(/Replacement bag size:\s*(.+)/);
+    if(m) add("Replacement bag size", m[1].trim());
+  }
+  add("Product #", productNo || null);
+  return rows;
+}
+function pick(obj){
+  for(var i=1;i<arguments.length;i++){
+    var k=arguments[i];
+    if(obj && obj[k]!==undefined && obj[k]!==null && obj[k]!=="") return obj[k];
+  }
+  return "";
+}
+function shortDescLines(shortHtml){
+  var lines=[];
+  if(!shortHtml) return lines;
+  var re=/<p[^>]*>([\s\S]*?)<\/p>/g, m;
+  while((m=re.exec(shortHtml))!==null){ var t=cleanText(m[1]); if(t) lines.push(t); }
+  if(!lines.length){ var t2=cleanText(shortHtml); if(t2) lines.push(t2); }
+  return lines;
+}
+function productFromItem(item){
+  var title = (item.title || "").trim();
+  var bullets = parseBullets(item.description || "");
+  /* The primary photo is the FIRST image of the Media Gallery — the old
+     "image" field is not referenced anymore. */
+  var gallery=[]; var seen={};
+  var gal = findGallery(item);
+  if(!gal.length && typeof console!=="undefined" && console.warn){
+    console.warn("Trash product page: no gallery found for this product. Item keys:", Object.keys(item||{}));
+  }
+  gal.forEach(function(it){
+    var u = it.src;
+    if(!u || seen[u.id]) return;
+    seen[u.id]=true;
+    gallery.push({ thumb:sizedUrl(u.base, u.name, 160, 120), full:sizedUrl(u.base, u.name, 1200, 900), alt:(it.title||"").trim()||title });
+  });
+  /* Live gallery read has been returning just 1 photo per product in
+     production on the planter page. Keep whatever the live read returned
+     (a newly added CMS photo shows up here if the dataset delivers it)
+     and fill in the rest from the built-in gallery (same data, from the
+     CMS export), instead of throwing the live photos away. A new photo
+     still needs a re-export + rebuild only if the live read does not
+     deliver it at all. */
+  if(gallery.length < 2){
+    var embedded = GALLERY_CATALOGUE[title] || [];
+    if(embedded.length >= 2){
+      var have = {};
+      gallery.forEach(function(s){ have[s.full]=true; });
+      var merged = gallery.slice();
+      embedded.forEach(function(s){
+        if(!have[s.full]){ merged.push({ thumb:s.thumb, full:s.full, alt:s.alt||title }); have[s.full]=true; }
+      });
+      if(typeof console!=="undefined" && console.log){ console.log("Trash product page: live gallery had only "+gallery.length+" photo(s) for "+title+"; showing those first, plus "+(merged.length-gallery.length)+" from the built-in gallery ("+merged.length+" total)."); }
+      gallery = merged;
+    }
+  }
+  /* Primary = first photo of the final gallery (live first, baked fill-in
+     behind it); the rest are the gallery thumbnails. */
+  var primary = null;
+  if(gallery.length){
+    primary = { thumb:gallery[0].thumb, full:gallery[0].full, alt:title+" — Sybertech in-ground trash container" };
+    gallery = gallery.slice(1);
+  }
+  var lines = shortDescLines(item.shortDescription || "");
+  var pitch = lines.join(" · ");
+  if(!pitch){ pitch = ACCESSORY_PITCH[title] || (/skirting/i.test(title) ? "Skirting for the in-ground trash and recycling system." : "A large-capacity in-ground container that cuts collections and reduces surface litter."); }
+  var productNo = String(pick(item, "product", "productNumber", "productNo", "product #", "productNum")||"").replace(/^Product\s*#\s*:?\s*/, "");
+  return {
+    title:title, group:"trash",
+    sort: parseInt(item.sortOrder, 10) || 999,
+    productNo: productNo,
+    primary:primary, gallery:gallery, pitch:pitch,
+    specs: parseSpecs(bullets, productNo),
+    features: bullets,
+    applications: APPLICATIONS,
+    isSkirting: /skirting/i.test(title),
+    isAccessory: ACCESSORIES.indexOf(title) !== -1
+  };
+}
+function relatedFor(p){
+  var same = CATALOGUE.filter(function(c){ return c.title!==p.title; });
+  same.sort(function(a,b){ return (Math.abs(a.sort-p.sort)-Math.abs(b.sort-p.sort)) || (a.sort-b.sort); });
+  return same.slice(0,3);
+}
+var $ = function(id){ return document.getElementById(id); };
+var slides=[], current=0;
+function showSlide(i){
+  if(!slides.length) return;
+  current = (i+slides.length)%slides.length;
+  var t = slides[current];
+  var main = $("galMain");
+  /* Re-measure when the new photo finishes loading (set before src, so it
+     fires even for cached images): a taller photo makes the page longer,
+     and the embed has to grow with it instead of scrolling inside itself. */
+  main.onload = function(){ sendHeight(); };
+  main.src = t.full; main.alt = t.alt;
+  var btns = document.querySelectorAll(".thumb");
+  for(var j=0;j<btns.length;j++) btns[j].setAttribute("aria-pressed", j===current?"true":"false");
+}
+function renderProduct(p){
+  $("loading").style.display="none";
+  $("pageBody").style.display="";
+  /* Top-right product selector: all 9 trash products in CMS sort order,
+     the current product selected. Picking another navigates to that
+     product's page (same as the related cards), so the URL, dataset and
+     details all stay in sync. */
+  var sel = $("prodSelect");
+  if(sel){
+    var opts = "";
+    var currentUrl = "";
+    var sorted = CATALOGUE.slice().sort(function(a,b){ return a.sort-b.sort; });
+    sorted.forEach(function(c){
+      opts += '<option value="'+esc(c.url)+'"'+(c.title===p.title?' selected':'')+'>'+esc(c.title)+'</option>';
+      if(c.title===p.title) currentUrl = c.url;
+    });
+    sel.innerHTML = opts;
+    if(currentUrl) sel.value = currentUrl;
+    sel.onchange = function(){ if(this.value && window.top) window.top.location.href = this.value; };
+  }
+  $("prodTitle").innerHTML = formatTitle(p.title);
+  document.title = p.title + " — Sybertech";
+  $("prodPitch").textContent = p.pitch;
+  var pn = $("prodNo");
+  if(p.productNo){ pn.textContent = p.productNo; pn.style.display=""; } else { pn.style.display="none"; }
+  slides = [];
+  if(p.primary) slides.push(p.primary);
+  slides = slides.concat(p.gallery);
+  var thumbsHtml = "";
+  slides.forEach(function(s,i){
+    thumbsHtml += '<button type="button" class="thumb" data-full="'+esc(s.full)+'" data-alt="'+esc(s.alt)+'" aria-pressed="'+(i===0?"true":"false")+'"><img src="'+esc(s.thumb)+'" alt="'+esc(s.alt)+'" loading="lazy"></button>';
+  });
+  $("galThumbs").innerHTML = thumbsHtml;
+  var btns = document.querySelectorAll(".thumb");
+  for(var i=0;i<btns.length;i++){ (function(idx){ btns[idx].addEventListener("click", function(){ showSlide(idx); }); })(i); }
+  showSlide(0);
+  /* Specifications section stays hidden when the CMS has no spec values
+     beyond the Product # (which already shows at the top of the page) —
+     the two skirting products have only the Product # row, so no empty
+     table. The Product # row itself stays in the table on the can pages. */
+  var hasRealSpecs = p.specs.some(function(r){ return r[0] !== "Product #"; });
+  if(hasRealSpecs){
+    var s=""; p.specs.forEach(function(r){ s+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"; });
+    $("specBody").innerHTML=s;
+    $("specsSection").style.display="";
+  } else { $("specsSection").style.display="none"; }
+  if(p.features.length){
+    var f=""; p.features.forEach(function(x){ f+="<li>"+esc(x)+"</li>"; });
+    $("featuresList").innerHTML=f;
+    $("featuresSection").style.display="";
+  } else { $("featuresSection").style.display="none"; }
+  /* Skirting pages are thin by design: the can benefits and application
+     chips do not apply to a skirt, so those sections stay hidden. Same
+     for the accessories (bags / lifting platform): they are not cans. */
+  if(!p.isSkirting && !p.isAccessory){
+    var b=""; BENEFITS.forEach(function(x){ b+="<li>"+esc(x)+"</li>"; });
+    $("benefitsList").innerHTML=b;
+    $("benefitsSection").style.display="";
+    var a=""; p.applications.forEach(function(x){ a+='<span class="chip">'+esc(x)+"</span>"; });
+    $("appsChips").innerHTML=a;
+    $("appsSection").style.display="";
+  } else {
+    $("benefitsSection").style.display="none";
+    $("appsSection").style.display="none";
+  }
+  var rel="";
+  relatedFor(p).forEach(function(r){
+    rel += '<a class="rel-card" href="'+esc(r.url)+'" target="_top">';
+    rel += r.thumb ? '<div class="pic"><img src="'+esc(r.thumb)+'" alt="'+esc(r.title)+'" loading="lazy"></div>' : '<div class="pic"></div>';
+    rel += '<div class="body"><b>'+esc(r.title)+'</b><span>'+esc(r.best)+'</span></div></a>';
+  });
+  $("relatedGrid").innerHTML=rel;
+  $("docsGrid").innerHTML = downloadCards();
+  var cbs = document.querySelectorAll(".dl-color");
+  for(var ci=0; ci<cbs.length; ci++){ (function(btn){ btn.addEventListener("click", function(){ openColorChart(btn.getAttribute("data-img")); }); })(cbs[ci]); }
+  $("docsSection").style.display="";
+  sendHeight();
+}
+$("galPrev").addEventListener("click", function(){ showSlide(current-1); });
+$("galNext").addEventListener("click", function(){ showSlide(current+1); });
+$("thumbPrev").addEventListener("click", function(){ $("galThumbs").scrollBy({left:-240, behavior:"smooth"}); });
+$("thumbNext").addEventListener("click", function(){ $("galThumbs").scrollBy({left:240, behavior:"smooth"}); });
+document.addEventListener("keydown", function(e){
+  if(e.key==="ArrowLeft") showSlide(current-1);
+  if(e.key==="ArrowRight") showSlide(current+1);
+});
+window.addEventListener("message", function(event){
+  var data = event.data;
+  if(data && data.type==="product" && data.item){
+    try { renderProduct(productFromItem(data.item)); }
+    catch(err){ var l=$("loading"); if(l){ l.textContent="Could not load this product."; } }
+    return;
+  }
+  if(data && data.type==="lightboxOpened"){
+    colorChartAcked=true;
+    if(colorChartTimer){ clearTimeout(colorChartTimer); colorChartTimer=null; }
+    return;
+  }
+  if(data && data.type==="lightboxFailed"){
+    colorChartAcked=true;
+    if(colorChartTimer){ clearTimeout(colorChartTimer); colorChartTimer=null; }
+    if(data.url){ window.open(data.url, "_blank"); }
+    return;
+  }
+});
+if(window.parent && window.parent.postMessage){ window.parent.postMessage("ready", "*"); }
+/* Auto-resize: a Wix HtmlComponent is a fixed-height box, so content taller
+   than the box scrolls inside it. Tell the page how tall this content is
+   and the page code stretches the embed to match, so the whole page scrolls
+   as one instead. Re-measured whenever the content changes (render, images
+   and fonts loading, window resize). Debounced 100ms so a photo swap — the
+   old image unloading (page briefly shorter) then the new one loading
+   (page longer) — posts one message with the final height, not two. */
+var heightTimer = null;
+function contentHeight(){
+  /* Measure the content wrapper, NOT the document. documentElement's
+     scrollHeight is at least the iframe's viewport height, so measuring
+     it feeds back on itself: the page posts H+2, the embed grows to H+2,
+     the next measurement reads the new viewport height H+2 and posts
+     H+4, and the page grows 2px per cycle forever. The .wrap div's height
+     is purely content-driven, so the measurement is stable. */
+  var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+  if (wrap) return wrap.scrollHeight || 0;
+  return document.body ? (document.body.scrollHeight || 0) : 0;
+}
+function sendHeight(){
+  if(heightTimer) clearTimeout(heightTimer);
+  heightTimer = setTimeout(function(){
+    heightTimer = null;
+    var h = contentHeight();
+    if(h > 0 && window.parent && window.parent.postMessage){
+      window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+    }
+  }, 100);
+}
+if(typeof ResizeObserver !== "undefined" && document.body){
+  new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+}
+window.addEventListener("resize", sendHeight);
+window.addEventListener("load", sendHeight);
+sendHeight();
+if(typeof window!=="undefined"){ window.__test = { productFromItem:productFromItem, parseSpecs:parseSpecs, parseBullets:parseBullets, relatedFor:relatedFor, wixImageUrl:wixImageUrl, downloadCards:downloadCards, openColorChart:openColorChart, sendHeight:sendHeight, showSlide:showSlide }; }
+})();
+</script>
+</body>
+</html>

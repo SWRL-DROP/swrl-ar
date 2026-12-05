@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- TRASH PRODUCT PAGE — Replacement Bags — Sybertech Trash & Recycling
+Built from Products.csv (CMS export) with build_trash_pages.py — to update
+a value, change it in the CMS, re-export the CSV, and re-run the script.
+Paste the whole file into Wix (Add Elements > Embed Code > Embed HTML).
+IMAGES: primary image is the CMS "Image" column; thumbnails are the CMS
+"Media Gallery" (videos and .heic files excluded). Click a thumbnail to switch
+the main photo. Image URLs use the Wix /v1/fit/ transform (never /v1/fill/).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Replacement Bags — Sybertech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--surface:#ffffff;--surface-2:#eef3ec;--ink:#132017;--ink-2:#2c3a30;--muted:#627065;--line:#d9e1d7;--line-strong:#becabe;--green:#166534;--green-bright:#1f8a46;--green-soft:#dcf0de;--dark-band:#1d2a20;--navy:#0f2a44;--gold:#d9a441;--radius:18px;--radius-sm:12px;--shadow:0 12px 32px rgba(19,32,23,.08),0 2px 8px rgba(19,32,23,.06)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--green)} button{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:720px){.wrap{padding:28px 24px 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+h1{font-size:clamp(30px,5.5vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;max-width:20ch}
+h1 span{white-space:nowrap}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.pitch{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.pitch strong{color:var(--ink-2)}
+.prodno{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+section.card{margin-top:18px;padding:20px}
+@media(min-width:720px){section.card{padding:24px}}
+/* gallery */
+.gallery{margin-top:20px;padding:16px}
+@media(min-width:720px){.gallery{padding:20px}}
+.main-photo{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:260px;display:flex;align-items:center;justify-content:center}
+.main-photo img{max-width:100%;max-height:460px;width:auto;height:auto;object-fit:contain;display:block;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
+.thumbs-wrap{position:relative;margin-top:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 34px;scrollbar-width:thin;scroll-behavior:smooth}
+.thumb{flex:0 0 auto;width:72px;height:54px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:3px;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--green-bright);box-shadow:0 0 0 1px var(--green-bright)}
+.thumb-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.thumb-nav.prev{left:0} .thumb-nav.next{right:0}
+/* bullets */
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:7px 0;line-height:1.55}
+ul.tight li::marker{color:var(--green-bright)}
+/* spec table */
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;font-size:14.5px}
+.spec-table th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.spec-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.spec-table td:first-child{font-weight:800;width:38%}
+.spec-table tr:nth-child(even) td{background:var(--surface-2)}
+.spec-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* applications */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.btn{appearance:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.top-quote{margin-top:16px}
+.calc-callout{background:var(--green);border-color:var(--green);color:#fff}
+.calc-callout h2{color:#fff}
+.calc-callout p{margin:6px 0 0;line-height:1.6;color:#cfe0d2}
+.tape-strip{margin:18px -20px -20px;border-radius:0 0 18px 18px;background:var(--green);background-image:linear-gradient(90deg,rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:60px 22px,12px 12px;background-repeat:repeat-x;background-position:0 0,0 0}
+.tape-planters{display:flex;justify-content:space-evenly;align-items:flex-end;height:64px;padding-bottom:4px}
+.tape-planter{height:36px;width:auto;flex:0 0 auto;display:block}
+.btn-estimator{background:#fff;color:#1d2a20;border-color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* related */
+.related-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:block}
+.rel-card:hover{border-color:var(--green-bright)}
+.rel-card .pic{background:#fff;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.rel-card .pic img{max-width:100%;max-height:100%;object-fit:contain;padding:8px}
+.rel-card .body{padding:12px 14px}
+.rel-card b{display:block;font-size:15px}
+.rel-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+/* downloads */
+.dl-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 14px;text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.dl-card:hover{border-color:var(--green-bright)}
+.dl-icon{flex:0 0 64px;width:64px;height:64px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line)}
+.dl-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.dl-pdf{background:#d32f2f;color:#fff;font-weight:900;font-size:15px;letter-spacing:.02em;border-color:#d32f2f}
+.dl-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dl-body b{text-decoration:underline;font-size:15px;line-height:1.35}
+.dl-click{font-size:13.5px;font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;gap:8px}
+.dl-arrow{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d2a20;color:#fff;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:800;line-height:1}
+/* product selector */
+/* product selector — sits beside the Request a Quote button */
+.top-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 2px}
+.top-actions .prod-switch{margin-left:auto}
+.prod-switch{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.prod-switch label{font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.prod-switch select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:280px}
+@media(max-width:640px){.top-actions{flex-direction:column;align-items:stretch;gap:10px}.top-actions .prod-switch{margin-left:0}.prod-switch{justify-content:flex-start}.prod-switch select{flex:1;max-width:none}}
+/* color selector — side panel beside the gallery (Dean's pick, Nov 15):
+   34px square swatches in a 5-column grid, names underneath */
+.gal-side{display:flex;gap:16px;align-items:stretch;margin-top:20px}
+.gal-side .gallery{flex:1;min-width:0;margin-top:0}
+.gal-side .color-section{flex:0 0 350px;margin-top:0}
+/* Swatch geometry (Nov 15 overlap fix — Dean's screenshot): the panel is
+   350px so each 5-column slot is ~65px, and names are 11px with no side
+   padding on the buttons, so the longest single-word names (Greenstone,
+   Sandstone, Greystone, Bluestone, Magenta) fit their own column instead
+   of spilling into the next name. Two-word names wrap inside the button.
+   The grid is minmax(0,1fr) so a long name can never force its column
+   wider than its cell. Names wrap ONLY at spaces — never mid-word: an
+   anywhere wrap was tried and it shattered names letter by letter in a
+   squeezed panel (Nov 15). Instead the panel is a size container, and when
+   the embed is squeezed narrower than the designed 350px the grid drops
+   columns (5 -> 4 -> 3 -> 2 -> 1) so every cell stays wide enough for the
+   longest name.
+   NESTED-GRID BUG (found by Claude, Nov 15): the shell's #swatchRows
+   container used to carry the swatch-grid class itself, so the two group
+   blocks became columns 1 and 2 of the outer 5-column grid and each group
+   was squeezed into ~1/5 of the panel — that was the side-by-side groups
+   and the crushed names in every screenshot. The container is now a plain
+   div; only the grids INSIDE the groups carry swatch-grid. The static
+   pages never had this bug (their container is .swatch-groups). */
+.color-section{container-type:inline-size}
+@container (max-width:340px){.swatch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:262px){.swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:200px){.swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:130px){.swatch-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.color-line{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+.color-line strong{font-weight:800}
+.swatch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+.sw-group{margin-top:14px}
+.sw-group:first-child{margin-top:0}
+.sw-group h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:4px 0;min-height:44px;min-width:0;max-width:100%}
+.sw-chip{width:34px;height:34px;border-radius:6px;border:2px solid var(--line-strong);display:block;background:#fff;flex:0 0 34px}
+.swatch[aria-pressed="true"] .sw-chip{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-bright)}
+.sw-name{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25;min-width:0;max-width:100%}
+@media(max-width:720px){.gal-side{flex-direction:column}.gal-side .color-section{flex:1 1 auto}}
+:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Sybertech · Trash &amp; Recycling</div>
+  <h1>Replacement Bags</h1>
+  <p class="pitch">Mill 3000 &amp; 4000 Replacement Bags - 30 Bags per roll · Bag Size: 47.5&quot; X 118&quot; · Product #: 5503B (Black) or 5502C (Clear) · Mill 2000 Replacement Bags - 50 Bags per roll · Bag Size: 47.5&quot; X 87&quot; · Product #: 5501B (Black) or 5501C (Clear) · Mill 1000 Replacement Bags - 75 Bags per roll · Bag Size: 27.5&quot; X 75&quot; · Product #: 5500 B (Black) · Mill 500 Replacement Bags - 50 Bags per roll · Bag Size: 47.5&quot; X 48&quot; · Product #: 5602 (Black)</p>
+  <p class="prodno">5503 B or 5502 C—Mill 3000 &amp; Mill 4000
+5501 B or 5501 C—Mill 2000
+5500 B—Mill 1000
+5602—Mill 500</p>
+  <div class="top-actions"><a class="btn btn-primary top-quote" href="https://www.swrl.com/request-quote" target="_top">✉ Request a Quote</a><div class="prod-switch"><label for="prodSelect">Product</label><select id="prodSelect" aria-label="Choose a product"><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/4000-model---bear-resistant">4000 Model - Bear Resistant</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/3000-model---in-ground-trash-can">3000 Model - In-Ground Trash Can</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/2000-model---in-ground-trash-can">2000 Model - In-Ground Trash Can</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/1000-model---in-ground-trash-can">1000 Model - In-Ground Trash Can</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/500-model---above-ground-trash-can">500 Model - Above-Ground Trash Can</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting">Plastic Molded Skirting</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------">Steel Skirting</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/replacement-bags" selected>Replacement Bags</option><option value="https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly">Lifting Platform Assembly</option></select></div></div>
+
+  <section class="card gallery" aria-label="Product photos">
+    <div class="main-photo">
+      <button class="nav-arrow prev" type="button" id="galPrev" aria-label="Previous photo">‹</button>
+      <img id="galMain" src="https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png" alt="Replacement Bags — Sybertech in-ground trash container">
+      <button class="nav-arrow next" type="button" id="galNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="thumbs-wrap">
+      <button class="thumb-nav prev" type="button" id="thumbPrev" aria-label="Scroll photos left">‹</button>
+      <div class="thumbs" id="galThumbs" role="group" aria-label="Choose a photo">
+        <button type="button" class="thumb" data-full="https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png" data-alt="Replacement Bags — Sybertech in-ground trash container" aria-pressed="true"><img src="https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png" alt="Replacement Bags — Sybertech in-ground trash container" loading="lazy"></button><button type="button" class="thumb" data-full="https://static.wixstatic.com/media/d478b2_496dd5469a29485d87b8c56fa9096a5d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/3000%2520Rolls.jpg" data-alt="3000 Rolls.jpg" aria-pressed="false"><img src="https://static.wixstatic.com/media/d478b2_496dd5469a29485d87b8c56fa9096a5d~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/3000%2520Rolls.jpg" alt="3000 Rolls.jpg" loading="lazy"></button>
+      </div>
+      <button class="thumb-nav next" type="button" id="thumbNext" aria-label="Scroll photos right">›</button>
+    </div>
+  </section>
+
+  
+
+  
+
+  
+
+  
+
+  <section class="card" aria-label="Related products">
+    <h2>Related products</h2>
+    <div class="related-grid">
+      <a class="rel-card" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------" target="_top"><div class="pic"><img src="https://static.wixstatic.com/media/24bf3b_e025a05d239f4a4ca50fdeb8a38a33d3~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/North%20Las%20Vegas.jpg" alt="Steel Skirting" loading="lazy"></div><div class="body"><b>Steel Skirting</b><span>Standard Colors Available</span></div></a><a class="rel-card" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly" target="_top"><div class="pic"><img src="https://static.wixstatic.com/media/d478b2_3c91f444b6494f8bae76fc0b98d6d8a8~mv2.png/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/Platform%20Strap.png" alt="Lifting Platform Assembly" loading="lazy"></div><div class="body"><b>Lifting Platform Assembly</b><span>Lifting platform and straps for crane-removing a full bag from an in-ground container.</span></div></a><a class="rel-card" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting" target="_top"><div class="pic"><img src="https://static.wixstatic.com/media/d478b2_c9661f31d81745a39cd2f014caef0154~mv2.jpg/v1/fit/w_160,h_120,al_c,q_80,enc_avif,quality_auto/img_0841.jpg" alt="Plastic Molded Skirting" loading="lazy"></div><div class="body"><b>Plastic Molded Skirting</b><span>Standard Colors and Stone Finishes available</span></div></a>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Downloads">
+    <h2>Downloads</h2>
+    <div class="dl-grid">
+      <a class="dl-card" href="https://www.swrl.com/_files/ugd/24bf3b_7dd6adaefe1345ca81b68b95e43c82cf.pdf" target="_blank" rel="noopener"><span class="dl-icon dl-pdf" aria-hidden="true">PDF</span><span class="dl-body"><b>In-Ground Trash Cans PowerPoint Presentation</b><span class="dl-click">Click Here <span class="dl-arrow">›</span></span></span></a><a class="dl-card" href="https://www.swrl.com/_files/ugd/d478b2_0dd85217bc054b638da32e2509d5cff6.pdf" target="_blank" rel="noopener"><span class="dl-icon dl-pdf" aria-hidden="true">PDF</span><span class="dl-body"><b>In-Ground Trash Cans Installation Instructions</b><span class="dl-click">Click Here <span class="dl-arrow">›</span></span></span></a><a class="dl-card" href="https://static.wixstatic.com/media/d478b2_b16f38db7ff94c06aefb51091519cc79~mv2.png" target="_blank" rel="noopener"><span class="dl-icon"><img src="https://static.wixstatic.com/media/59ae597a76768a3f214a93e353f74e59.jpg" alt="Color chart" loading="lazy"></span><span class="dl-body"><b>In-Ground Trash Cans Color Options</b><span class="dl-click">Click Here <span class="dl-arrow">›</span></span></span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var main = document.getElementById("galMain");
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll(".thumb"));
+  var current = 0;
+  function show(i){
+    if(!thumbs.length) return;
+    current = (i + thumbs.length) % thumbs.length;
+    var t = thumbs[current];
+    main.src = t.getAttribute("data-full");
+    main.alt = t.getAttribute("data-alt") || main.alt;
+    thumbs.forEach(function(b, j){ b.setAttribute("aria-pressed", j === current ? "true" : "false"); });
+  }
+  thumbs.forEach(function(b, i){ b.addEventListener("click", function(){ show(i); }); });
+  var prev = document.getElementById("galPrev"), next = document.getElementById("galNext");
+  if(prev) prev.addEventListener("click", function(){ show(current - 1); });
+  if(next) next.addEventListener("click", function(){ show(current + 1); });
+  var strip = document.getElementById("galThumbs");
+  var tp = document.getElementById("thumbPrev"), tn = document.getElementById("thumbNext");
+  if(tp) tp.addEventListener("click", function(){ strip.scrollBy({left:-240, behavior:"smooth"}); });
+  if(tn) tn.addEventListener("click", function(){ strip.scrollBy({left:240, behavior:"smooth"}); });
+  var ps=document.getElementById("prodSelect");
+  if(ps) ps.addEventListener("change", function(){ if(this.value && window.top) window.top.location.href=this.value; });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft") show(current - 1);
+    if(e.key === "ArrowRight") show(current + 1);
+  });
+})();
+</script>
+</body>
+</html>

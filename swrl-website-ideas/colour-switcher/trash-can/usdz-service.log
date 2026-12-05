@@ -1,0 +1,11 @@
+mill3000-usdz listening on 127.0.0.1:8765 base=/home/hatch/workspace/goals/swrl-com-planter-product-pages/files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000.usdz
+[15:14:40] {'lid': '3d8274', 'skirt': 'stone-millstone', 'can': '1487d8'} -> 6701419 bytes gen 127ms total 129ms
+[15:23:42] {'lid': '3d8274', 'skirt': 'e42c0f', 'can': '1487d8'} -> 6701393 bytes gen 451ms total 452ms
+[15:23:42] {'lid': 'stone-greystone', 'skirt': 'stone-sandstone', 'can': 'stone-bluestone'} -> 6701417 bytes gen 27ms total 29ms
+[15:26:32] {'lid': 'zzz', 'skirt': '', 'can': 'stone-bogus'} -> 6701357 bytes gen 1057ms total 1060ms
+[15:26:35] {'lid': 'stone-greystone', 'skirt': 'stone-sandstone', 'can': 'stone-bluestone'} -> 6701417 bytes gen 280ms total 281ms
+[15:36:48] starting usdz_service.py
+mill3000-usdz listening on 127.0.0.1:8765 base=/home/hatch/workspace/goals/swrl-com-planter-product-pages/files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000.usdz
+[15:36:52] {'lid': '3d8274', 'skirt': 'stone-millstone', 'can': '1487d8'} -> 6701419 bytes gen 116ms total 117ms
+[15:38:59] {'lid': '3d8274', 'skirt': 'stone-millstone', 'can': '1487d8'} -> 6701419 bytes gen 47ms total 49ms
+[16:00:41] {'lid': '3d8274', 'skirt': 'e42c0f', 'can': '1487d8'} -> 6701393 bytes gen 402ms total 403ms

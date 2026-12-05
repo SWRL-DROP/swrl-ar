@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare in-ground vs above-ground trash costs — Sybertech Millennium In-Ground</title>
+<!-- WIX PASTE-IN: Paste this whole file into Add Elements > Embed Code > Embed HTML on the page you want it on.
+     Set the Embed HTML frame to full width. Set its height to about 980px to start so nothing is clipped
+     on mobile (where the panels stack); you can trim it after previewing on desktop if there is blank space.
+     The "Get a Real Quote" button links to https://www.swrl.com/request-quote and uses target="_top"
+     so it breaks out of the Embed HTML frame to the full form page. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: transparent; color: #1a1a1a; }
+  .compare-wrap { background: #2f7d5c; padding: 18px; border-radius: 24px; }
+  .compare-card { background: #f8f1dc; border-radius: 18px; overflow: hidden; padding: 34px 34px 30px; }
+  .compare-card h2 { margin: 0 0 10px; font-size: 30px; line-height: 1.15; color: #111; letter-spacing: -0.3px; }
+  .compare-card .sub { margin: 0 0 28px; font-size: 15px; line-height: 1.55; color: #4a4a42; max-width: 640px; }
+  .inputs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-bottom: 30px; }
+  .slider-group label { display: block; font-size: 15px; font-weight: 700; color: #111; margin-bottom: 12px; }
+  .slider-group .hint { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; color: #4a4a42; margin-top: 8px; }
+  .slider-group input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px;
+    background: #d8d8d8; outline: none; cursor: pointer;
+  }
+  .slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: #5a5a5a; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: grab;
+  }
+  .slider-group input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #5a5a5a; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: grab;
+  }
+  table.compare { width: 100%; border-collapse: collapse; margin: 0 0 22px; background: #fff; border-radius: 12px; overflow: hidden; }
+  table.compare th, table.compare td { padding: 14px 16px; text-align: left; font-size: 15px; line-height: 1.45; border-bottom: 1px solid #e5e0cd; }
+  table.compare tr:last-child th, table.compare tr:last-child td { border-bottom: none; }
+  table.compare thead th { background: #2f7d5c; color: #fff; font-size: 15px; }
+  table.compare thead th .tag { display: block; font-size: 12px; font-weight: 400; color: #c6f16d; margin-top: 2px; }
+  table.compare tbody th { color: #111; font-weight: 700; width: 34%; }
+  table.compare td.now { color: #111; }
+  table.compare td.new { color: #1f6b3a; font-weight: 700; }
+  .saving-banner { background: #2f7d5c; color: #fff; border-radius: 12px; padding: 22px 24px; margin: 0 0 22px; }
+  .saving-banner .eyebrow { font-size: 11px; letter-spacing: 2.5px; color: #c6f16d; font-weight: 700; margin-bottom: 10px; }
+  .saving-banner .saving { font-size: 44px; line-height: 1.05; font-weight: 800; color: #c6f16d; margin: 0 0 8px; letter-spacing: -1px; }
+  .saving-banner .from-to { font-size: 15px; line-height: 1.5; color: #e8e8e8; margin: 0; }
+  blockquote.testimonial { margin: 0 0 22px; padding: 20px 22px; background: #fff; border-left: 5px solid #c6f16d; border-radius: 0 12px 12px 0; }
+  blockquote.testimonial p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: #111; font-style: italic; }
+  blockquote.testimonial cite { display: block; font-size: 13px; font-style: normal; line-height: 1.5; color: #4a4a42; }
+  .quote-btn {
+    display: inline-block; background: #c6f16d; color: #0e2f24;
+    font-size: 16px; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 999px;
+  }
+  .quote-btn:hover { background: #d8fa8a; }
+  .note { margin: 22px 0 0; font-size: 12.5px; line-height: 1.6; color: #4a4a42; }
+  .page-footer { margin: 18px 4px 0; font-size: 13px; line-height: 1.6; color: #e8e8e8; }
+  .page-footer a { color: #c6f16d; }
+  @media (max-width: 700px) {
+    .compare-wrap { padding: 12px; border-radius: 20px; }
+    .compare-card { padding: 26px 22px 22px; }
+    .compare-card h2 { font-size: 26px; }
+    .inputs-grid { grid-template-columns: 1fr; gap: 26px; }
+    .saving-banner .saving { font-size: 36px; }
+    table.compare th, table.compare td { padding: 12px 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="compare-wrap">
+  <div class="compare-card">
+    <h2>In-ground vs above-ground trash costs</h2>
+    <p class="sub">A planning comparison — not a quote. Drag the sliders to your current setup and see what the Millennium In-Ground system could mean. We&rsquo;ll confirm real numbers on a quote.</p>
+
+    <div class="inputs-grid">
+      <div class="slider-group">
+        <label for="bins">Bins in your program: <span id="binsVal">5</span></label>
+        <input type="range" id="bins" min="1" max="100" step="1" value="5" />
+      </div>
+
+      <div class="slider-group">
+        <label for="perWeek">Collections per week: <span id="perWeekVal">5</span></label>
+        <input type="range" id="perWeek" min="1" max="7" step="1" value="5" />
+        <span class="hint">Frequency is per bin: each bin is collected that many times a week, at the cost shown per bin collection.</span>
+      </div>
+
+      <div class="slider-group">
+        <label for="cost">Cost per collection: $<span id="costVal">25</span></label>
+        <input type="range" id="cost" min="1" max="200" step="1" value="25" />
+        <span class="hint">Labour + truck cost of one collection of one bin.</span>
+      </div>
+    </div>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th scope="col">Annual comparison</th>
+          <th scope="col">Above-ground now</th>
+          <th scope="col">In-ground (Millennium)<span class="tag">Up to 72% lower operational costs*</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Annual collection cost</th>
+          <td class="now" id="costNow">$32,500</td>
+          <td class="new" id="costNew">$9,100</td>
+        </tr>
+        <tr>
+          <th scope="row">Collections per year</th>
+          <td class="now" id="collNow">1,300</td>
+          <td class="new">Up to 72% fewer*</td>
+        </tr>
+        <tr>
+          <th scope="row">Cost reduction</th>
+          <td class="now">&mdash;</td>
+          <td class="new" id="pctCell">72%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="saving-banner">
+      <div class="eyebrow">ILLUSTRATIVE ESTIMATE</div>
+      <div class="saving" id="saving">$23,400</div>
+      <p class="from-to" id="fromTo">Potential annual saving — from ~$32,500/yr to ~$9,100/yr in collection costs.</p>
+    </div>
+
+    <blockquote class="testimonial">
+      <p>&ldquo;We used to empty our garbage cans every couple of days. After switching to Sybertech&rsquo;s in-ground cans, we didn&rsquo;t have to replace the garbage for four months.&rdquo;</p>
+      <cite>What one customer told us. A customer report — individual results vary with site, fill rates and service model, and are not a guarantee.</cite>
+    </blockquote>
+
+    <a class="quote-btn" href="https://www.swrl.com/request-quote" target="_top" rel="noopener">Get a Real Quote &rarr;</a>
+    <p class="note">* Based on the up-to-72% reduction in operational costs published for the Millennium In-Ground system. In-ground collections are shown as &ldquo;up to 72% fewer&rdquo; — we don&rsquo;t set a pickup count for you, because actual pickup frequency depends on site and fill rates. Estimates only — actual savings depend on site, routes and service model.</p>
+  </div>
+  <p class="page-footer">Planning a project? Sybertech Waste Reduction Ltd. supplies in-ground trash and recycling systems across Canada and the USA - contact us at <a href="mailto:sales@swrl.com">sales@swrl.com</a> or toll free at 1-888-888-7975.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var bins = $("bins"), perWeek = $("perWeek"), cost = $("cost");
+  function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function fill(slider) {
+    var pct = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+    slider.style.background = "linear-gradient(to right, #1f6b3a " + pct + "%, #d8d8d8 " + pct + "%)";
+  }
+  function update() {
+    var b = parseInt(bins.value, 10);
+    var p = parseInt(perWeek.value, 10);
+    var c = parseInt(cost.value, 10);
+    $("binsVal").textContent = b;
+    $("perWeekVal").textContent = p;
+    $("costVal").textContent = c;
+    var current = b * p * 52 * c;            /* annual cost, above-ground */
+    var newCost = Math.round(current * 0.28); /* 28% of current = up to 72% reduction */
+    var saving = current - newCost;
+    var collections = b * p * 52;             /* collections per year, above-ground */
+    $("costNow").textContent = fmt(current);
+    $("costNew").textContent = fmt(newCost);
+    $("collNow").textContent = collections.toLocaleString("en-US");
+    $("pctCell").textContent = "72%";
+    $("saving").textContent = fmt(saving);
+    $("fromTo").textContent = "Potential annual saving — from ~" + fmt(current) +
+      "/yr to ~" + fmt(newCost) + "/yr in collection costs.";
+    fill(bins); fill(perWeek); fill(cost);
+  }
+  bins.addEventListener("input", update);
+  perWeek.addEventListener("input", update);
+  cost.addEventListener("input", update);
+  update();
+})();
+</script>
+</body>
+</html>

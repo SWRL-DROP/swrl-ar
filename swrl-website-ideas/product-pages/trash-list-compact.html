@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:#1d2a20;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{border:1px solid #c9d2c7;background:#fff;color:#1d2a20;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.filters button.active{background:#1d2a20;color:#fff;border-color:#1d2a20}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:16px;align-items:center;border:1px solid #dfe5dc;border-radius:10px;background:#fff;padding:12px 16px}
+.row .pic{flex:0 0 120px;display:block}
+.row .pic img{width:120px;height:90px;object-fit:contain;display:block}
+.row .info{flex:1;min-width:0}
+.row .name{font-size:17px;font-weight:700;color:#1d2a20;text-decoration:none}
+.row .name:hover{text-decoration:underline}
+.row .specs{font-size:13.5px;line-height:1.55;color:#3d4a3f;margin-top:4px}
+.row .prodno{font-size:13px;color:#5a6a5c;margin-top:2px}
+.row .btn{flex:0 0 auto;background:#111;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.row .btn:hover{background:#1d2a20}
+@media(max-width:640px){
+  .row{flex-wrap:wrap}
+  .row .pic{flex-basis:96px}
+  .row .pic img{width:96px;height:72px}
+  .row .btn{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="filters"><button type="button" data-filter="all" class="active">All (9)</button><button type="button" data-filter="models" class="">Trash Cans (7)</button><button type="button" data-filter="skirting" class="">Skirting (2)</button></div><div class="list"><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/4000-model---bear-resistant" target="_top"><img src="https://static.wixstatic.com/media/d478b2_a25d0bfa5b9f49179d0c3f0fe2288532~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/Bear%20Cans.png" alt="4000 Model - Bear Resistant" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/4000-model---bear-resistant" target="_top">4000 Model - Bear Resistant</a><div class="specs">Capacity: 300 gal · 8 ft tall × 30&quot; dia. · Buried: 5 ft</div><div class="prodno">Product # 4000-SC / 4000-SF</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/4000-model---bear-resistant" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/3000-model---in-ground-trash-can" target="_top"><img src="https://static.wixstatic.com/media/24bf3b_e7f95c8ae45b4bf0b74e1639112e9859~mv2.jpg/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/allentown%20pic%20edit%202017.png.jpg" alt="3000 Model - In-Ground Trash Can" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/3000-model---in-ground-trash-can" target="_top">3000 Model - In-Ground Trash Can</a><div class="specs">Capacity: 300 gal · 8 ft tall × 30&quot; dia. · Buried: 5 ft</div><div class="prodno">Product # 3001-SCNEW / 3001-SFNEW</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/3000-model---in-ground-trash-can" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/2000-model---in-ground-trash-can" target="_top"><img src="https://static.wixstatic.com/media/d478b2_c9d231a9c159497fae8d78c7c2e033fa~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/11%20_new%20trash%20and%20recycling%20can%202017.png" alt="2000 Model - In-Ground Trash Can" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/2000-model---in-ground-trash-can" target="_top">2000 Model - In-Ground Trash Can</a><div class="specs">Capacity: 187 gal · 5 ft tall × 30&quot; dia. · Buried: 2 ft</div><div class="prodno">Product # 2000-SC / 2000-SF</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/2000-model---in-ground-trash-can" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/1000-model---in-ground-trash-can" target="_top"><img src="https://static.wixstatic.com/media/24bf3b_590b4fb3aef84174bf17ad401c0a60b7~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/Mill%201000%20-%20with%20steel%20skirt%20and%20recycle%20basket%202024.png" alt="1000 Model - In-Ground Trash Can" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/1000-model---in-ground-trash-can" target="_top">1000 Model - In-Ground Trash Can</a><div class="specs">Capacity: 54 gal · 55&quot; tall × 17&quot; dia. · Buried: 19&quot;</div><div class="prodno">Product # 1000-SC / 1000-SF</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/1000-model---in-ground-trash-can" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/500-model---above-ground-trash-can" target="_top"><img src="https://static.wixstatic.com/media/24bf3b_d6142fe7c80e4ce7baf9abb86a00508b~mv2.jpg/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/Mill%20500%20-%20Above%20Ground%20unit%202024%20-%204.jpg" alt="500 Model - Above-Ground Trash Can" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/500-model---above-ground-trash-can" target="_top">500 Model - Above-Ground Trash Can</a><div class="specs">Large capacity</div><div class="prodno">Product # Mill 500 - SC / Mill 500 - SF</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/500-model---above-ground-trash-can" target="_top">View More</a></article><article class="row" data-shape="skirting"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting" target="_top"><img src="https://static.wixstatic.com/media/d478b2_c9661f31d81745a39cd2f014caef0154~mv2.jpg/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/img_0841.jpg" alt="Plastic Molded Skirting" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting" target="_top">Plastic Molded Skirting</a><div class="prodno">Product # 5025 SC / 5025 SF</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/plastic-molded-skirting" target="_top">View More</a></article><article class="row" data-shape="skirting"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------" target="_top"><img src="https://static.wixstatic.com/media/24bf3b_e025a05d239f4a4ca50fdeb8a38a33d3~mv2.jpg/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/North%20Las%20Vegas.jpg" alt="Steel Skirting" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------" target="_top">Steel Skirting</a><div class="prodno">Product # 5023</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/steel-skirting---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/replacement-bags" target="_top"><img src="https://static.wixstatic.com/media/d478b2_fff3c42a037342149477e12c133d1f7b~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/Mill%203000%20bag%20photo.png" alt="Replacement Bags" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/replacement-bags" target="_top">Replacement Bags</a><div class="prodno">Product # 5503 B or 5502 C—Mill 3000 &amp; Mill 4000
+5501 B or 5501 C—Mill 2000
+5500 B—Mill 1000
+5602—Mill 500</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/replacement-bags" target="_top">View More</a></article><article class="row" data-shape="models"><a class="pic" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly" target="_top"><img src="https://static.wixstatic.com/media/d478b2_3c91f444b6494f8bae76fc0b98d6d8a8~mv2.png/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/Platform%20Strap.png" alt="Lifting Platform Assembly" loading="lazy"></a><div class="info"><a class="name" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly" target="_top">Lifting Platform Assembly</a><div class="prodno">Product # 2700—Mill 2000 or 3700—Mill 3000 &amp; Mill 4000</div></div><a class="btn" href="https://www.swrl.com/in-ground-trash-and-recycling-container-products/lifting-platform-assembly" target="_top">View More</a></article></div></div>
+<script>
+(function(){
+  "use strict";
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".row"));
+  function apply(shape){
+    rows.forEach(function(r){
+      r.style.display = (shape === "all" || r.getAttribute("data-shape") === shape) ? "" : "none";
+    });
+    pills.forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-filter") === shape);
+    });
+    sendHeight();
+  }
+  pills.forEach(function(b){
+    b.addEventListener("click", function(){ apply(b.getAttribute("data-filter")); });
+  });
+  /* Auto-resize: same handshake as the product pages — measure the .wrap
+     content div only (never documentElement.scrollHeight: it feeds back on
+     itself and grows ~2px per cycle) and post the height. The Custom Code
+     (Body-end) grows the embed and its section on the published site. */
+  var heightTimer = null;
+  function contentHeight(){
+    var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+    if (wrap) return wrap.scrollHeight || 0;
+    return document.body ? (document.body.scrollHeight || 0) : 0;
+  }
+  function sendHeight(){
+    if(heightTimer) clearTimeout(heightTimer);
+    heightTimer = setTimeout(function(){
+      heightTimer = null;
+      var h = contentHeight();
+      if(h > 0 && window.parent && window.parent.postMessage){
+        window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+      }
+    }, 100);
+  }
+  if(typeof ResizeObserver !== "undefined" && document.body){
+    new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+  }
+  window.addEventListener("resize", sendHeight);
+  window.addEventListener("load", sendHeight);
+  sendHeight();
+})();
+</script>
+</body>
+</html>

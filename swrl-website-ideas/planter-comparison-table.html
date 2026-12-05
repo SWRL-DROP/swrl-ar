@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- WIX PASTE-IN: Planter Comparison Table — Sybertech Millennium Series.
+Paste the whole file into Wix (Add Elements > Embed Code > Embed HTML).
+DATA: the 11-model product array below is copied verbatim from
+planter-calculator-wix-slim.html (the Planter Spacing Calculator) — dimensions,
+reservoir, soil, weights and rock wool are the published specs from each
+product's swrl.com page. To swap a thumbnail for a Wix Media photo instead,
+replace the URL after img: with your Wix Media Manager image URL, keeping the quotes.
+-->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Planter Comparison Table — Sybertech Millennium Planters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#f4f6f1;
+        --surface:#ffffff;
+        --surface-2:#eef3ec;
+        --surface-3:#e6ede3;
+        --ink:#132017;
+        --ink-2:#2c3a30;
+        --muted:#627065;
+        --line:#d9e1d7;
+        --line-strong:#becabe;
+        --green:#166534;
+        --green-bright:#1f8a46;
+        --green-soft:#dcf0de;
+        --radius:18px;
+        --radius-sm:12px;
+        --shadow:0 12px 32px rgba(19,32,23,.08), 0 2px 8px rgba(19,32,23,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1410;
+          --surface:#171e18;
+          --surface-2:#1e2820;
+          --surface-3:#243026;
+          --ink:#eef5ee;
+          --ink-2:#d3ddd3;
+          --muted:#9aab9d;
+          --line:#2a362c;
+          --line-strong:#3a4a3d;
+          --green:#4ade80;
+          --green-bright:#22c55e;
+          --green-soft:#1a2e1e;
+          --shadow:0 12px 32px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height:1.5;
+      }
+      a{color:var(--green)}
+      button{font:inherit}
+      .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+      @media(min-width:720px){.wrap{padding:28px 24px 56px}}
+
+      /* Header */
+      .eyebrow{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+        margin-bottom:10px;
+      }
+      .eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+      .header-top{display:flex;align-items:center;gap:16px}
+      .header-logo{width:84px;height:84px;object-fit:cover;border-radius:18px;flex-shrink:0;display:block}
+      @media(min-width:720px){.header-top{gap:20px}.header-logo{width:104px;height:104px;border-radius:22px}}
+      h1{
+        font-size:clamp(32px,6vw,52px);
+        line-height:.95;letter-spacing:-.03em;font-weight:900;margin:0;max-width:18ch;
+      }
+      h1 span{color:var(--green-bright)}
+      .lede{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:64ch}
+      .lede strong{color:var(--ink-2)}
+
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);
+      }
+      .table-card{margin-top:22px;padding:20px}
+      @media(min-width:720px){.table-card{padding:24px}}
+
+      /* Toolbar: shape filter + unit toggle */
+      .toolbar{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end}
+      .tool-group{display:flex;flex-direction:column;gap:6px}
+      .tool-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+      .seg button{
+        appearance:none;border:0;background:transparent;color:var(--muted);
+        padding:9px 12px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2;
+      }
+      .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid var(--line)}
+      .count-line{color:var(--muted);font-size:13.5px;font-weight:600;margin:14px 0 0}
+
+      /* Table */
+      .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+      table.compare{width:100%;border-collapse:collapse;min-width:960px;font-size:14px}
+      .compare th, .compare td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+      .compare thead th{
+        background:var(--surface-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+        color:var(--muted);white-space:nowrap;
+      }
+      .compare tbody tr:last-child td{border-bottom:0}
+      .compare tbody tr:hover{background:var(--surface-2)}
+      .compare td.num{font-family:"IBM Plex Mono", ui-monospace, monospace;white-space:nowrap}
+      .compare th button{
+        appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
+        display:inline-flex;gap:5px;align-items:center;text-transform:inherit;letter-spacing:inherit;font-weight:800;
+      }
+      .compare th button .arrow{font-size:10px;color:var(--green-bright);min-width:10px;display:inline-block}
+      .model-cell{display:flex;align-items:center;gap:10px;min-width:210px}
+      .model-cell img{
+        width:64px;height:48px;object-fit:contain;background:#ffffff;
+        border:1px solid var(--line);border-radius:8px;flex-shrink:0;padding:2px;
+      }
+      .model-cell a{font-weight:800;color:var(--ink);text-decoration:none;line-height:1.25}
+      .model-cell a:hover{color:var(--green);text-decoration:underline}
+      .best{color:var(--ink-2);font-size:13.5px;line-height:1.5;min-width:250px}
+
+      .actions{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 0}
+      .btn{
+        appearance:none;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;
+        display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2;
+      }
+      .btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+      @media (prefers-color-scheme: dark){.btn-primary{background:#22c55e;color:#0f1410;border-color:#22c55e}}
+      .btn:active{transform:translateY(1px)}
+      .foot{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+      .foot a{font-weight:700}
+      :focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-top">
+          <!-- LOGO: Measuring-tape header logo from Wix Media, URL supplied by Dean 2026-11-03 -->
+          <img class="header-logo" src="https://static.wixstatic.com/media/d478b2_3eec89e9dce24b54a6da45368f683b05~mv2.png" onerror="this.style.display='none'" alt="Olive calculator with a row of small planters above a measuring tape on its display">
+          <div>
+            <div class="eyebrow">Sybertech · Millennium Series</div>
+            <h1>Planter Comparison <span>Table</span></h1>
+          </div>
+        </div>
+        <p class="lede">Every Millennium Series self-watering ground planter, side by side — <strong>dimensions, reservoir, soil, rock wool and weights</strong>, straight from the published specs. Click any column heading to sort, filter by shape, or switch between Imperial and Metric.</p>
+      </header>
+
+      <section class="card table-card" aria-label="Planter comparison table">
+        <div class="toolbar">
+          <div class="tool-group">
+            <span class="tool-label" id="shapeLabel">Shape</span>
+            <div class="seg" role="group" aria-labelledby="shapeLabel">
+              <button type="button" id="filterAll" aria-pressed="true">All</button>
+              <button type="button" id="filterRect" aria-pressed="false">Rectangular</button>
+              <button type="button" id="filterRound" aria-pressed="false">Round</button>
+              <button type="button" id="filterSquare" aria-pressed="false">Square</button>
+            </div>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label" id="unitsLabel">Units</span>
+            <div class="seg" role="group" aria-labelledby="unitsLabel">
+              <button type="button" id="unitImp" aria-pressed="true">Imperial</button>
+              <button type="button" id="unitMetric" aria-pressed="false">Metric</button>
+            </div>
+          </div>
+        </div>
+        <p class="count-line" id="countLine" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-sort="name">Model <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="dims">Dimensions <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="reservoir">Reservoir <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="soil">Soil <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="rockWool">Rock wool <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="empty">Weight empty <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="filled">Weight filled <span class="arrow"></span></button></th>
+                <th scope="col"><button type="button" data-sort="best">Best use <span class="arrow"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.swrl.com/request-quote" target="_top">✉ Get a quote</a>
+        </div>
+        <p class="foot">All dimensions, reservoir and soil figures are the published specs for each Millennium Series model — see the product pages at <a href="https://www.swrl.com/self-watering-planters-and-baskets" target="_blank" rel="noopener">swrl.com/self-watering-planters-and-baskets</a> for more info. Planning a project? Sybertech Waste Reduction Ltd. supplies self-watering reservoir planters across Canada and the USA - contact us at <a href="mailto:sales@swrl.com">sales@swrl.com</a> or toll free at 1-888-888-7975.</p>
+      </section>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var LB_TO_KG = 0.453592;
+
+        /* ---- Millennium Series catalogue — specs as published on swrl.com product pages.
+           Copied verbatim from planter-calculator-wix-slim.html (Planter Spacing Calculator). ---- */
+        var PRODUCTS = [
+{ id:"rect54", group:"rect", name:"54″ Rectangular", dims:"54″L × 26″W × 21″H", dimsMetric:"137 × 66 × 53 cm", lenIn:54, reservoirL:189.80, reservoirGal:50.15, soil:8.6, emptyLb:56, filledLb:645.6, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/54-inch-rectangular", best:"The longest single unit in the line — fewest pieces to buy, place and fill on long streetscape, patio and barrier runs." },
+{ id:"divider48", group:"rect", name:"48″ Divider", dims:"48.7″L × 17.8″W × 22″H", dimsMetric:"124 × 45 × 56 cm", lenIn:48.7, reservoirL:36.79, reservoirGal:9.72, soil:2.40, emptyLb:47.5, filledLb:176.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-divider", best:"Slim divider profile built for medians and for separating lanes, zones and seating areas where width is tight." },
+{ id:"flatend48", group:"rect", name:"48″ Flat End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:79.49, reservoirGal:21.04, soil:3.96, emptyLb:54, filledLb:308.4, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_ed10c09293b74fe6a61b4db6391dcb86~mv2.jpg", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-flat-end", best:"Flat ends butt directly against the next planter, so a run can read as one near-continuous planter wall." },
+{ id:"roundend48", group:"rect", name:"48″ Round End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:74.46, reservoirGal:19.67, soil:3.72, emptyLb:48, filledLb:286.5, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_612b414a8c834ed0942dcff9e28edff7~mv2.jpg", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-round-end", best:"Same 48″ footprint as the Flat End, with rounded ends that soften corners at crossings, gateways and entrances." },
+{ id:"round42", group:"round", name:"42″ Round", dims:"42″ dia. × 30″H", dimsMetric:"107 dia. × 76 cm", lenIn:42, reservoirL:187.30, reservoirGal:49.48, soil:13.9, emptyLb:69, filledLb:759.1, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/42-inch-round", best:"The largest round — a statement planter for entrances and plazas, with soil volume for shrubs and small trees." },
+{ id:"round36", group:"round", name:"36″ Round", dims:"36″ dia. × 24″H", dimsMetric:"91 dia. × 61 cm", lenIn:36, reservoirL:137.60, reservoirGal:36.35, soil:7.50, emptyLb:46, filledLb:498.7, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-round", best:"The workhorse round planter — streetscapes, corners and curb bump-outs." },
+{ id:"bowl36", group:"round", name:"36″ Bowl Planter", dims:"36″ dia. × 23.6″H", dimsMetric:"91 dia. × 60 cm", lenIn:36, reservoirL:52.62, reservoirGal:13.91, soil:5.5, emptyLb:45.5, filledLb:271.5, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_aa48095eafa94b87a3f62a4269f74d52~mv2.jpg", contain:true, shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-bowl-planter", best:"A wide bowl on a raised base — strong presence at entrances and on patios without a tall profile." },
+{ id:"square34", group:"round", name:"34″ Square", dims:"34″L × 34″W × 26″H", dimsMetric:"86 × 86 × 66 cm", lenIn:34, reservoirL:156.00, reservoirGal:41.28, soil:6.40, emptyLb:62, filledLb:533.9, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png", shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/34%22-square", best:"Big square footprint with a large reservoir — boardwalks, plazas and anywhere a substantial single planter is wanted." },
+{ id:"conical33", group:"round", name:"33″ Conical", dims:"33″ dia. × 24″H", dimsMetric:"84 dia. × 61 cm", lenIn:33, reservoirL:49.90, reservoirGal:13.20, soil:3.25, emptyLb:37, filledLb:212, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/33-inch-conical", best:"Classic tapered-pot shape that suits traditional streetscapes, entrances and patios." },
+{ id:"round30", group:"round", name:"30″ Round", dims:"30″ dia. × 20″H", dimsMetric:"76 dia. × 51 cm", lenIn:30, reservoirL:95.56, reservoirGal:25.24, soil:3.82, emptyLb:29, filledLb:315.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/30-inch-round", best:"Compact round for tighter frontages, cafés and residential-style streetscaping." },
+{ id:"square20", group:"round", name:"20″ Square", dims:"20″L × 20″W × 23″H", dimsMetric:"51 × 51 × 58 cm", lenIn:20, reservoirL:28.00, reservoirGal:7.40, soil:1.03, emptyLb:18, filledLb:100.3, rockWool:3, img:"https://static.wixstatic.com/media/d478b2_314bf8745ae04d8ea6a50c752152c4f7~mv2.jpg", contain:true, shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/20-inch-square", best:"Small square accent planter — doorways, steps and filling short gaps in a run." },
+        ];
+
+        var SHAPE_LABELS = { rect:"Rectangular", round:"Round", square:"Square" };
+        var state = { shape:"all", unit:"imp", sortKey:null, sortDir:1 };
+
+        function $(id){ return document.getElementById(id); }
+        function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+        function trimNum(v, dec){
+          var s = v.toFixed(dec);
+          if(s.indexOf(".") !== -1){ s = s.replace(/0+$/,"").replace(/\.$/,""); }
+          return s;
+        }
+        function fmtReservoir(p){
+          var l = p.reservoirL.toFixed(2) + " L";
+          if(state.unit === "metric") return l;
+          return l + " (" + p.reservoirGal.toFixed(2) + " US gal)";
+        }
+        function fmtWeight(lb){
+          if(state.unit === "metric") return (lb * LB_TO_KG).toFixed(1) + " kg";
+          return trimNum(lb, 1) + " lb";
+        }
+        function sortValue(p, key){
+          switch(key){
+            case "name": return p.name;
+            case "dims": return p.lenIn;
+            case "reservoir": return p.reservoirL;
+            case "soil": return p.soil;
+            case "rockWool": return p.rockWool;
+            case "empty": return p.emptyLb;
+            case "filled": return p.filledLb;
+            case "best": return p.best;
+            default: return 0;
+          }
+        }
+        function visibleProducts(){
+          var list = PRODUCTS.filter(function(p){ return state.shape === "all" || p.shape === state.shape; });
+          if(state.sortKey){
+            var key = state.sortKey, dir = state.sortDir;
+            list = list.slice().sort(function(a, b){
+              var va = sortValue(a, key), vb = sortValue(b, key);
+              if(typeof va === "string"){ return va.localeCompare(vb) * dir; }
+              return (va - vb) * dir;
+            });
+          }
+          return list;
+        }
+        function rowHtml(p){
+          return '<tr>' +
+            '<td><div class="model-cell"><img src="' + p.img + '" alt="' + esc(p.name) + ' planter" loading="lazy"><a href="' + p.url + '" target="_top">' + esc(p.name) + '</a></div></td>' +
+            '<td class="num">' + esc(state.unit === "metric" ? p.dimsMetric : p.dims) + '</td>' +
+            '<td class="num">' + fmtReservoir(p) + '</td>' +
+            '<td class="num">' + trimNum(p.soil, 2) + ' cu ft</td>' +
+            '<td class="num">' + p.rockWool + ' pieces</td>' +
+            '<td class="num">' + fmtWeight(p.emptyLb) + '</td>' +
+            '<td class="num">' + fmtWeight(p.filledLb) + '</td>' +
+            '<td class="best">' + esc(p.best) + '</td>' +
+            '</tr>';
+        }
+        function updateSortIndicators(){
+          var btns = document.querySelectorAll("[data-sort]");
+          for(var i = 0; i < btns.length; i++){
+            var b = btns[i], key = b.getAttribute("data-sort");
+            var arrow = b.querySelector(".arrow");
+            var th = b.parentElement;
+            if(key === state.sortKey){
+              if(arrow) arrow.textContent = state.sortDir === 1 ? "▲" : "▼";
+              if(th) th.setAttribute("aria-sort", state.sortDir === 1 ? "ascending" : "descending");
+            } else {
+              if(arrow) arrow.textContent = "";
+              if(th) th.removeAttribute("aria-sort");
+            }
+          }
+        }
+        function render(){
+          var list = visibleProducts();
+          $("tableBody").innerHTML = list.map(rowHtml).join("");
+          var shapeLabel = state.shape === "all" ? "all shapes" : SHAPE_LABELS[state.shape];
+          $("countLine").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " models · " + shapeLabel + " · " + (state.unit === "metric" ? "Metric" : "Imperial") + " units";
+          updateSortIndicators();
+        }
+        function setPressed(id, on){ $(id).setAttribute("aria-pressed", on ? "true" : "false"); }
+        function bindFilter(id, shape){
+          $(id).addEventListener("click", function(){
+            state.shape = shape;
+            ["filterAll","filterRect","filterRound","filterSquare"].forEach(function(fid){ setPressed(fid, fid === id); });
+            render();
+          });
+        }
+        bindFilter("filterAll", "all");
+        bindFilter("filterRect", "rect");
+        bindFilter("filterRound", "round");
+        bindFilter("filterSquare", "square");
+        function bindUnit(id, unit){
+          $(id).addEventListener("click", function(){
+            state.unit = unit;
+            setPressed("unitImp", unit === "imp");
+            setPressed("unitMetric", unit === "metric");
+            render();
+          });
+        }
+        bindUnit("unitImp", "imp");
+        bindUnit("unitMetric", "metric");
+        var sortBtns = document.querySelectorAll("[data-sort]");
+        for(var i = 0; i < sortBtns.length; i++){
+          sortBtns[i].addEventListener("click", function(){
+            var key = this.getAttribute("data-sort");
+            if(state.sortKey === key){ state.sortDir = -state.sortDir; }
+            else { state.sortKey = key; state.sortDir = 1; }
+            render();
+          });
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>

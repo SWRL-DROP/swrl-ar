@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Black",
+  "slug": "black",
+  "hex": "#21252e",
+  "file": "planter-black.jpg",
+  "bytes": 39978
+ },
+ {
+  "name": "Grey",
+  "slug": "grey",
+  "hex": "#929dbd",
+  "file": "planter-grey.jpg",
+  "bytes": 52444
+ },
+ {
+  "name": "Dark Green",
+  "slug": "dark-green",
+  "hex": "#1c3532",
+  "file": "planter-dark-green.jpg",
+  "bytes": 40112
+ },
+ {
+  "name": "Lime Green",
+  "slug": "lime-green",
+  "hex": "#01a14b",
+  "file": "planter-lime-green.jpg",
+  "bytes": 50149
+ },
+ {
+  "name": "Dark Blue",
+  "slug": "dark-blue",
+  "hex": "#0a2c5c",
+  "file": "planter-dark-blue.jpg",
+  "bytes": 40782
+ },
+ {
+  "name": "Recycle Blue",
+  "slug": "recycle-blue",
+  "hex": "#1487d8",
+  "file": "planter-recycle-blue.jpg",
+  "bytes": 51836
+ },
+ {
+  "name": "Teal",
+  "slug": "teal",
+  "hex": "#25bfbd",
+  "file": "planter-teal.jpg",
+  "bytes": 53706
+ },
+ {
+  "name": "Red",
+  "slug": "red",
+  "hex": "#910a1e",
+  "file": "planter-red.jpg",
+  "bytes": 43669
+ },
+ {
+  "name": "Orange",
+  "slug": "orange",
+  "hex": "#e42c0f",
+  "file": "planter-orange.jpg",
+  "bytes": 51192
+ },
+ {
+  "name": "Dark Brown",
+  "slug": "dark-brown",
+  "hex": "#2a2420",
+  "file": "planter-dark-brown.jpg",
+  "bytes": 39600
+ },
+ {
+  "name": "Tan",
+  "slug": "tan",
+  "hex": "#ac6645",
+  "file": "planter-tan.jpg",
+  "bytes": 50651
+ },
+ {
+  "name": "Magenta",
+  "slug": "magenta",
+  "hex": "#b136a0",
+  "file": "planter-magenta.jpg",
+  "bytes": 50156
+ },
+ {
+  "name": "Greystone",
+  "slug": "greystone",
+  "hex": "#b7b6b1",
+  "file": "planter-greystone.jpg",
+  "bytes": 54091
+ },
+ {
+  "name": "Sandstone",
+  "slug": "sandstone",
+  "hex": "#c4b68b",
+  "file": "planter-sandstone.jpg",
+  "bytes": 55094
+ },
+ {
+  "name": "Millstone",
+  "slug": "millstone",
+  "hex": "#94938b",
+  "file": "planter-original.jpg",
+  "bytes": 63989,
+  "note": "Original photo is Millstone \u2014 no tint"
+ },
+ {
+  "name": "Greenstone",
+  "slug": "greenstone",
+  "hex": "#3d8274",
+  "file": "planter-greenstone.jpg",
+  "bytes": 48910
+ },
+ {
+  "name": "Bluestone",
+  "slug": "bluestone",
+  "hex": "#3067a7",
+  "file": "planter-bluestone.jpg",
+  "bytes": 48910
+ }
+]

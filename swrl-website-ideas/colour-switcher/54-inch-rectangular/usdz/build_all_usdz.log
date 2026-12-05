@@ -1,0 +1,155 @@
+=== millstone (base/original, stone texture) ===
+=== textured millstone #736b6d ===
+[millstone] imported 1 mesh object(s): ['Rect54Planter']
+[millstone] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[millstone] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[millstone] materials: ['planter_body']
+[millstone] stone: base colour WHITE + texture stone-textures/stone-millstone.png
+[millstone] exported planter-54in-rectangular-millstone.usdz (2741256 bytes)
+repacked planter-54in-rectangular-millstone.usdz 2741317 bytes
+=== textured greystone #9c9b96 ===
+[greystone] imported 1 mesh object(s): ['Rect54Planter']
+[greystone] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[greystone] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[greystone] materials: ['planter_body']
+[greystone] stone: base colour WHITE + texture stone-textures/stone-greystone.png
+[greystone] exported planter-54in-rectangular-greystone.usdz (2760446 bytes)
+repacked planter-54in-rectangular-greystone.usdz 2760505 bytes
+=== textured sandstone #bf9d80 ===
+[sandstone] imported 1 mesh object(s): ['Rect54Planter']
+[sandstone] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[sandstone] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[sandstone] materials: ['planter_body']
+[sandstone] stone: base colour WHITE + texture stone-textures/stone-sandstone.png
+[sandstone] exported planter-54in-rectangular-sandstone.usdz (2798264 bytes)
+repacked planter-54in-rectangular-sandstone.usdz 2798323 bytes
+=== textured greenstone #3d8274 ===
+[greenstone] imported 1 mesh object(s): ['Rect54Planter']
+[greenstone] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[greenstone] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[greenstone] materials: ['planter_body']
+[greenstone] stone: base colour WHITE + texture stone-textures/stone-greenstone.png
+[greenstone] exported planter-54in-rectangular-greenstone.usdz (2746023 bytes)
+repacked planter-54in-rectangular-greenstone.usdz 2746088 bytes
+=== textured bluestone #3067a7 ===
+[bluestone] imported 1 mesh object(s): ['Rect54Planter']
+[bluestone] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[bluestone] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[bluestone] materials: ['planter_body']
+[bluestone] stone: base colour WHITE + texture stone-textures/stone-bluestone.png
+[bluestone] exported planter-54in-rectangular-bluestone.usdz (2750245 bytes)
+repacked planter-54in-rectangular-bluestone.usdz 2750304 bytes
+=== textured black #21252e ===
+[black] imported 1 mesh object(s): ['Rect54Planter']
+[black] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[black] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[black] materials: ['planter_body']
+[black] stone: base colour WHITE + texture fine-sand-textures/fine-sand-black.png
+[black] exported planter-54in-rectangular-black.usdz (2579631 bytes)
+repacked planter-54in-rectangular-black.usdz 2579688 bytes
+=== textured grey #929dbd ===
+[grey] imported 1 mesh object(s): ['Rect54Planter']
+[grey] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[grey] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[grey] materials: ['planter_body']
+[grey] stone: base colour WHITE + texture fine-sand-textures/fine-sand-grey.png
+[grey] exported planter-54in-rectangular-grey.usdz (2699725 bytes)
+repacked planter-54in-rectangular-grey.usdz 2699904 bytes
+=== textured dark-green #1c3532 ===
+[dark-green] imported 1 mesh object(s): ['Rect54Planter']
+[dark-green] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[dark-green] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[dark-green] materials: ['planter_body']
+[dark-green] stone: base colour WHITE + texture fine-sand-textures/fine-sand-dark-green.png
+[dark-green] exported planter-54in-rectangular-dark-green.usdz (2574081 bytes)
+repacked planter-54in-rectangular-dark-green.usdz 2574168 bytes
+=== textured lime-green #01a14b ===
+[lime-green] imported 1 mesh object(s): ['Rect54Planter']
+[lime-green] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[lime-green] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[lime-green] materials: ['planter_body']
+[lime-green] stone: base colour WHITE + texture fine-sand-textures/fine-sand-lime-green.png
+[lime-green] exported planter-54in-rectangular-lime-green.usdz (2617414 bytes)
+repacked planter-54in-rectangular-lime-green.usdz 2617501 bytes
+=== textured dark-blue #0a2c5c ===
+[dark-blue] imported 1 mesh object(s): ['Rect54Planter']
+[dark-blue] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[dark-blue] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[dark-blue] materials: ['planter_body']
+[dark-blue] stone: base colour WHITE + texture fine-sand-textures/fine-sand-dark-blue.png
+[dark-blue] exported planter-54in-rectangular-dark-blue.usdz (2605367 bytes)
+repacked planter-54in-rectangular-dark-blue.usdz 2605448 bytes
+=== textured recycle-blue #1487d8 ===
+[recycle-blue] imported 1 mesh object(s): ['Rect54Planter']
+[recycle-blue] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[recycle-blue] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[recycle-blue] materials: ['planter_body']
+[recycle-blue] stone: base colour WHITE + texture fine-sand-textures/fine-sand-recycle-blue.png
+[recycle-blue] exported planter-54in-rectangular-recycle-blue.usdz (2680996 bytes)
+repacked planter-54in-rectangular-recycle-blue.usdz 2681095 bytes
+=== textured teal #25bfbd ===
+[teal] imported 1 mesh object(s): ['Rect54Planter']
+[teal] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[teal] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[teal] materials: ['planter_body']
+[teal] stone: base colour WHITE + texture fine-sand-textures/fine-sand-teal.png
+[teal] exported planter-54in-rectangular-teal.usdz (2650918 bytes)
+repacked planter-54in-rectangular-teal.usdz 2651097 bytes
+=== textured red #910a1e ===
+[red] imported 1 mesh object(s): ['Rect54Planter']
+[red] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[red] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[red] materials: ['planter_body']
+[red] stone: base colour WHITE + texture fine-sand-textures/fine-sand-red.png
+[red] exported planter-54in-rectangular-red.usdz (2631187 bytes)
+repacked planter-54in-rectangular-red.usdz 2631232 bytes
+=== textured orange #b92f15 ===
+[orange] imported 1 mesh object(s): ['Rect54Planter']
+[orange] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[orange] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[orange] materials: ['planter_body']
+[orange] stone: base colour WHITE + texture fine-sand-textures/fine-sand-orange.png
+[orange] exported planter-54in-rectangular-orange.usdz (2649201 bytes)
+repacked planter-54in-rectangular-orange.usdz 2649264 bytes
+=== textured dark-brown #563e37 ===
+[dark-brown] imported 1 mesh object(s): ['Rect54Planter']
+[dark-brown] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[dark-brown] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[dark-brown] materials: ['planter_body']
+[dark-brown] stone: base colour WHITE + texture fine-sand-textures/fine-sand-dark-brown.png
+[dark-brown] exported planter-54in-rectangular-dark-brown.usdz (2623969 bytes)
+repacked planter-54in-rectangular-dark-brown.usdz 2624056 bytes
+=== textured tan #ac6645 ===
+[tan] imported 1 mesh object(s): ['Rect54Planter']
+[tan] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[tan] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[tan] materials: ['planter_body']
+[tan] stone: base colour WHITE + texture fine-sand-textures/fine-sand-tan.png
+[tan] exported planter-54in-rectangular-tan.usdz (2680785 bytes)
+repacked planter-54in-rectangular-tan.usdz 2680830 bytes
+=== textured magenta #b136a0 ===
+[magenta] imported 1 mesh object(s): ['Rect54Planter']
+[magenta] pre-scale dims (in): 55.363 x 26.651 x 21.464
+[magenta] post-scale dims (m): 55.3625 x 26.6513 x 21.4638
+[magenta] materials: ['planter_body']
+[magenta] stone: base colour WHITE + texture fine-sand-textures/fine-sand-magenta.png
+[magenta] exported planter-54in-rectangular-magenta.usdz (2678981 bytes)
+repacked planter-54in-rectangular-magenta.usdz 2679046 bytes
+ALL BUILT
+-rw-rw---- 1 root nogroup 2579688 Dec  5 17:25 planter-54in-rectangular-black.usdz
+-rw-rw---- 1 root nogroup 2750304 Dec  5 17:25 planter-54in-rectangular-bluestone.usdz
+-rw-rw---- 1 root nogroup 2605448 Dec  5 17:25 planter-54in-rectangular-dark-blue.usdz
+-rw-rw---- 1 root nogroup 2624056 Dec  5 17:26 planter-54in-rectangular-dark-brown.usdz
+-rw-rw---- 1 root nogroup 2574168 Dec  5 17:25 planter-54in-rectangular-dark-green.usdz
+-rw-rw---- 1 root nogroup 2746088 Dec  5 17:25 planter-54in-rectangular-greenstone.usdz
+-rw-rw---- 1 root nogroup 2699904 Dec  5 17:25 planter-54in-rectangular-grey.usdz
+-rw-rw---- 1 root nogroup 2760505 Dec  5 17:25 planter-54in-rectangular-greystone.usdz
+-rw-rw---- 1 root nogroup 2617501 Dec  5 17:25 planter-54in-rectangular-lime-green.usdz
+-rw-rw---- 1 root nogroup 2679046 Dec  5 17:26 planter-54in-rectangular-magenta.usdz
+-rw-rw---- 1 root nogroup 2741317 Dec  5 17:25 planter-54in-rectangular-millstone.usdz
+-rw-rw---- 1 root nogroup 2649264 Dec  5 17:26 planter-54in-rectangular-orange.usdz
+-rw-rw---- 1 root nogroup 2681095 Dec  5 17:25 planter-54in-rectangular-recycle-blue.usdz
+-rw-rw---- 1 root nogroup 2631232 Dec  5 17:25 planter-54in-rectangular-red.usdz
+-rw-rw---- 1 root nogroup 2798323 Dec  5 17:25 planter-54in-rectangular-sandstone.usdz
+-rw-rw---- 1 root nogroup 2680830 Dec  5 17:26 planter-54in-rectangular-tan.usdz
+-rw-rw---- 1 root nogroup 2651097 Dec  5 17:25 planter-54in-rectangular-teal.usdz

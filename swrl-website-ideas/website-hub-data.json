@@ -1,0 +1,1513 @@
+{
+ "groups": [
+  {
+   "entries": [
+    {
+     "file": "54-inch-rectangular-product-page.html",
+     "name": "54\" Rectangular — product page",
+     "note": "Flagship planter",
+     "path": "your_files/swrl-website-ideas/product-pages/54-inch-rectangular-product-page.html",
+     "size": 62486
+    },
+    {
+     "file": "48-inch-flat-end-product-page.html",
+     "name": "48\" Flat End — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/48-inch-flat-end-product-page.html",
+     "size": 39727
+    },
+    {
+     "file": "48-inch-round-end-product-page.html",
+     "name": "48\" Round End — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/48-inch-round-end-product-page.html",
+     "size": 42528
+    },
+    {
+     "file": "30-inch-round-product-page.html",
+     "name": "30\" Round — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/30-inch-round-product-page.html",
+     "size": 44567
+    },
+    {
+     "file": "36-inch-round-product-page.html",
+     "name": "36\" Round — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/36-inch-round-product-page.html",
+     "size": 54812
+    },
+    {
+     "file": "42-inch-round-product-page.html",
+     "name": "42\" Round — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/42-inch-round-product-page.html",
+     "size": 54019
+    },
+    {
+     "file": "34-inch-square-product-page.html",
+     "name": "34\" Square — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/34-inch-square-product-page.html",
+     "size": 40171
+    },
+    {
+     "file": "33-inch-conical-product-page.html",
+     "name": "33\" Conical — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/33-inch-conical-product-page.html",
+     "size": 39404
+    },
+    {
+     "file": "36-inch-bowl-planter-product-page.html",
+     "name": "36\" Bowl — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/36-inch-bowl-planter-product-page.html",
+     "size": 31142
+    },
+    {
+     "file": "48-inch-divider-product-page.html",
+     "name": "48\" Divider — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/48-inch-divider-product-page.html",
+     "size": 39740
+    },
+    {
+     "file": "20-inch-square-product-page.html",
+     "name": "20\" Square — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/20-inch-square-product-page.html",
+     "size": 30605
+    },
+    {
+     "file": "sconce-product-page.html",
+     "name": "Sconce — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/sconce-product-page.html",
+     "size": 35584
+    },
+    {
+     "file": "20-inch-hanging-basket-product-page.html",
+     "name": "20\" Hanging Basket — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/20-inch-hanging-basket-product-page.html",
+     "size": 43714
+    },
+    {
+     "file": "24-inch-hanging-basket-product-page.html",
+     "name": "24\" Hanging Basket — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/24-inch-hanging-basket-product-page.html",
+     "size": 42231
+    },
+    {
+     "file": "product-page-dynamic.html",
+     "name": "Planter dynamic shell",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out)",
+     "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
+     "size": 225231
+    },
+    {
+     "file": "product-page-dynamic-velo.js",
+     "name": "Planter dynamic Velo",
+     "note": "Page Code for the dynamic planter page; grows + scrolls the embed on 3D Expand (Dec 3, 2026)",
+     "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic-velo.js",
+     "size": 5981
+    },
+    {
+     "file": "product-page-dynamic-velo-wixdata-trial.js",
+     "name": "Planter dynamic Velo — wix-data trial",
+     "note": "TRIAL only: queries the collection directly for the full Media Gallery, so new CMS photos show without a rebuild. Not live; current Velo stays as rollback.",
+     "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic-velo-wixdata-trial.js",
+     "size": 6884
+    }
+   ],
+   "id": "planter-pages",
+   "note": "One static page per planter (fallback) + the dynamic shell that renders whichever product the CMS dataset sends. Paste a static page or the shell into the page's HtmlComponent (#html1); Velo goes in Page Code.",
+   "title": "Product pages — Planters"
+  },
+  {
+   "entries": [
+    {
+     "file": "4000-model-bear-resistant-product-page.html",
+     "name": "4000 Model Bear Resistant — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/4000-model-bear-resistant-product-page.html",
+     "size": 28507
+    },
+    {
+     "file": "3000-model-in-ground-trash-can-product-page.html",
+     "name": "3000 Model — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/3000-model-in-ground-trash-can-product-page.html",
+     "size": 39313
+    },
+    {
+     "file": "2000-model-in-ground-trash-can-product-page.html",
+     "name": "2000 Model — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/2000-model-in-ground-trash-can-product-page.html",
+     "size": 27710
+    },
+    {
+     "file": "1000-model-in-ground-trash-can-product-page.html",
+     "name": "1000 Model — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/1000-model-in-ground-trash-can-product-page.html",
+     "size": 24058
+    },
+    {
+     "file": "500-model-above-ground-trash-can-product-page.html",
+     "name": "500 Model Above-Ground — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/500-model-above-ground-trash-can-product-page.html",
+     "size": 26012
+    },
+    {
+     "file": "plastic-molded-skirting-product-page.html",
+     "name": "Plastic Molded Skirting — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/plastic-molded-skirting-product-page.html",
+     "size": 27283
+    },
+    {
+     "file": "steel-skirting-product-page.html",
+     "name": "Steel Skirting — product page",
+     "note": "Live URL ends in a long run of dashes — use the CSV value verbatim",
+     "path": "your_files/swrl-website-ideas/product-pages/steel-skirting-product-page.html",
+     "size": 25820
+    },
+    {
+     "file": "replacement-bags-product-page.html",
+     "name": "Replacement Bags — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/replacement-bags-product-page.html",
+     "size": 21634
+    },
+    {
+     "file": "lifting-platform-assembly-product-page.html",
+     "name": "Lifting Platform Assembly — product page",
+     "path": "your_files/swrl-website-ideas/product-pages/lifting-platform-assembly-product-page.html",
+     "size": 20731
+    },
+    {
+     "file": "trash-product-page-dynamic.html",
+     "name": "Trash dynamic shell",
+     "note": "Live page — renders the current product from the CMS dataset",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-product-page-dynamic.html",
+     "size": 72128
+    },
+    {
+     "file": "trash-product-page-dynamic-velo.js",
+     "name": "Trash dynamic Velo",
+     "note": "Page Code for the dynamic trash page",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-product-page-dynamic-velo.js",
+     "size": 4057
+    }
+   ],
+   "id": "trash-pages",
+   "note": "One static page per trash item (fallback) + the dynamic shell. Same paste-in setup as the planters.",
+   "title": "Product pages — Trash cans"
+  },
+  {
+   "entries": [
+    {
+     "file": "bulb-eater-page.html",
+     "name": "Bulb Eater — products & downloads",
+     "note": "Full page in the site formatting: intro + video + 6 benefit rows + 3 photos, BE3 + BE3L in the compact list view, Downloads with all 9 PDFs. Paste the whole file into an HtmlComponent on /bulb-eater.",
+     "path": "your_files/swrl-website-ideas/product-pages/bulb-eater-page.html",
+     "size": 15784
+    },
+    {
+     "file": "bulb-eater-page-velo.js",
+     "name": "Bulb Eater — page code (Velo)",
+     "note": "Paste into the Page Code tab of the /bulb-eater page. The page needs no dataset or lightbox; this keeps the embed element ID in one place.",
+     "path": "your_files/swrl-website-ideas/product-pages/bulb-eater-page-velo.js",
+     "size": 1684
+    },
+    {
+     "file": "dog-house-page.html",
+     "name": "Dog House — products & downloads",
+     "note": "4 products in the compact list view + Downloads with the Dog House & Waste Bag Flyer. Paste below the existing top section + video on /dog-house-station-and-waste-bags.",
+     "path": "your_files/swrl-website-ideas/product-pages/dog-house-page.html",
+     "size": 14133
+    },
+    {
+     "file": "dog-house-page-velo.js",
+     "name": "Dog House — page code (Velo)",
+     "note": "Paste into the Page Code tab of the /dog-house-station-and-waste-bags page.",
+     "path": "your_files/swrl-website-ideas/product-pages/dog-house-page-velo.js",
+     "size": 1756
+    },
+    {
+     "file": "request-quote-page-velo.js",
+     "name": "Request a Quote — page code (Velo)",
+     "note": "Paste into the Page Code tab of the /request-quote page. Fills the \"Leave us a message...\" field (#textBox10) from the ?message= parameter sent by the Quote Builder and the Planter Spacing Estimator.",
+     "path": "your_files/swrl-website-ideas/product-pages/request-quote-page-velo.js",
+     "size": 524
+    }
+   ],
+   "id": "other-products",
+   "note": "Bulb Eater page section (products + downloads), pasted below the existing main section on /bulb-eater.",
+   "title": "Product pages — Other products"
+  },
+  {
+   "entries": [
+    {
+     "file": "planters-category-page.html",
+     "name": "Planters category page",
+     "note": "swrl.com/self-watering-planters-and-baskets",
+     "path": "your_files/swrl-website-ideas/product-pages/planters-category-page.html",
+     "size": 47988
+    },
+    {
+     "file": "planters-category-page-velo.js",
+     "name": "Planters category Velo",
+     "path": "your_files/swrl-website-ideas/product-pages/planters-category-page-velo.js",
+     "size": 6526
+    },
+    {
+     "file": "trash-category-page.html",
+     "name": "Trash category page",
+     "note": "swrl.com/in-ground-trash-and-recycling-containers",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-category-page.html",
+     "size": 40546
+    },
+    {
+     "file": "trash-category-page-velo.js",
+     "name": "Trash category Velo",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-category-page-velo.js",
+     "size": 4923
+    }
+   ],
+   "id": "category-pages",
+   "note": "Full original page copy + video beside the text + product list + estimator bar (planters) + downloads. Dataset ID assumed dataset1.",
+   "title": "Category pages"
+  },
+  {
+   "entries": [
+    {
+     "file": "home-page.html",
+     "name": "Home page",
+     "note": "swrl.com — full original copy, verbatim",
+     "path": "your_files/swrl-website-ideas/product-pages/home-page.html",
+     "size": 39583
+    },
+    {
+     "file": "home-page-velo.js",
+     "name": "Home page Velo",
+     "note": "Resize only — no dataset, no lightbox",
+     "path": "your_files/swrl-website-ideas/product-pages/home-page-velo.js",
+     "size": 2298
+    },
+    {
+     "file": "home-product-section.html",
+     "name": "Home product section — Option F",
+     "note": "Home page product section, chosen Nov 16, 2026 — faithful copy of the current section",
+     "path": "your_files/swrl-website-ideas/product-pages/home-product-section.html",
+     "size": 24263
+    },
+    {
+     "file": "about-us-page.html",
+     "name": "About Us page",
+     "note": "New page — no About Us on swrl.com today (/about-us 404s); copy from catalogue Introduction p.2 + live home page",
+     "path": "your_files/swrl-website-ideas/product-pages/about-us-page.html",
+     "size": 18481
+    },
+    {
+     "file": "home-stats-section.html",
+     "name": "Home stats section",
+     "note": "Standalone stats section — 30+ / Up to 72% / Up to 80% with count-up and animated icons; spare, the stats also live inside home-product-section.html",
+     "path": "your_files/swrl-website-ideas/product-pages/home-stats-section.html",
+     "size": 7452
+    },
+    {
+     "file": "home-what-we-do-section.html",
+     "name": "About us section (What we do)",
+     "note": "Redo of the live home page's six \"What we do\" rows, retitled \"About us\" — two-column white-card grid, slide-in on scroll",
+     "path": "your_files/swrl-website-ideas/product-pages/home-what-we-do-section.html",
+     "size": 11996
+    },
+    {
+     "file": "trash-can-colour-picker.html",
+     "name": "Trash Can Colour Picker",
+     "note": "Pick can + skirting colours independently on two cans side by side (17 chart colours each); live canvas re-tint. Defaults: left Recycle Blue/Greystone, right Black/Greystone.",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-can-colour-picker.html",
+     "size": 387727
+    },
+    {
+     "file": "trash-can-colour-picker-4000.html",
+     "name": "4000 Bear Resistant Colour Picker",
+     "note": "4000 Bear Resistant shown twice side by side, each with its own can + skirting pickers (17 chart colours). Steel flap and recycling symbol stay as shown.",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-can-colour-picker-4000.html",
+     "size": 69111
+    },
+    {
+     "file": "quote-builder-banner.html",
+     "name": "Quote Builder Banner",
+     "note": "Deep-green banner + white button linking to the Quote Builder page; paste into an HtmlComponent above the form on the Request a Quote page.",
+     "path": "your_files/quote-builder-banner/quote-builder-banner.html",
+     "size": 3836
+    }
+   ],
+   "id": "home-page",
+   "note": "Hero video, logo + tagline, 6 family blocks with product pictures, 6 showcase sections, 16-photo gallery, estimator bar, Contact Us. No dataset needed.",
+   "title": "Home page"
+  },
+  {
+   "entries": [
+    {
+     "file": "planter-list-compact.html",
+     "name": "Planter list — compact rows",
+     "note": "14 planters; filters All / Rectangular & square / Round / Hanging & wall",
+     "path": "your_files/swrl-website-ideas/product-pages/planter-list-compact.html",
+     "size": 16611
+    },
+    {
+     "file": "trash-list-compact.html",
+     "name": "Trash list — compact rows",
+     "note": "7 trash items; filters All / Trash Cans / Skirting",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-list-compact.html",
+     "size": 12149
+    },
+    {
+     "file": "planter-list-icons-example.html",
+     "name": "Planter list — icons example (draft)",
+     "note": "Draft example: water-drop + soil-mound icons on the Water Storage / Soil Capacity lines; live list unchanged",
+     "path": "your_files/swrl-website-ideas/product-pages/planter-list-icons-example.html",
+     "size": 26412
+    }
+   ],
+   "id": "product-lists",
+   "note": "Compact one-per-row lists (Example C). Just the rows + filter pills, no heading or intro. View More goes to the live product page.",
+   "title": "Product lists"
+  },
+  {
+   "entries": [
+    {
+     "file": "planter-downloads.html",
+     "name": "Planter Downloads section",
+     "note": "4 cards: Installation, PowerPoint, Soil & Water, Color Options",
+     "path": "your_files/swrl-website-ideas/product-pages/planter-downloads.html",
+     "size": 7655
+    },
+    {
+     "file": "trash-downloads.html",
+     "name": "Trash Downloads section",
+     "note": "3 cards: PowerPoint, Installation, Color Options",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-downloads.html",
+     "size": 7378
+    }
+   ],
+   "id": "downloads",
+   "note": "Standalone Downloads sections — paste one onto any page. Box around the cards, transparent behind it, no shadow on the section. Color Options opens the Color Chart lightbox (800ms fallback opens the chart image in a new tab).",
+   "title": "Downloads sections"
+  },
+  {
+   "entries": [
+    {
+     "file": "planter-calculator-wix-slim.html",
+     "name": "Planter Spacing Estimator — Wix slim",
+     "note": "Live at swrl.com/planter-estimator — paste this file",
+     "path": "your_files/bike-lane-planter-calculator/planter-calculator-wix-slim.html",
+     "size": 85643
+    },
+    {
+     "file": "bike-lane-planter-calculator.html",
+     "name": "Planter Spacing Estimator — standalone",
+     "note": "Same tool as a single file (4.4 MB) — not for Wix pasting",
+     "path": "your_files/bike-lane-planter-calculator/bike-lane-planter-calculator.html",
+     "size": 4400853
+    },
+    {
+     "file": "estimator-callout.html",
+     "name": "Estimator callout — standalone",
+     "note": "Idea 3 green callout with measuring-tape strip, on its own",
+     "path": "your_files/swrl-website-ideas/product-pages/estimator-callout.html",
+     "size": 6498
+    },
+    {
+     "file": "planter-project-calculator.html",
+     "name": "Planter Project Calculator",
+     "note": "Draft — no live URL yet",
+     "path": "your_files/swrl-website-ideas/planter-project-calculator.html",
+     "size": 66432
+    },
+    {
+     "file": "streetscape-project-planner.html",
+     "name": "Streetscape Project Planner",
+     "note": "Draft — no live URL yet",
+     "path": "your_files/swrl-website-ideas/streetscape-project-planner.html",
+     "size": 70264
+    },
+    {
+     "file": "planter-comparison-table.html",
+     "name": "Planter Comparison Table",
+     "note": "Draft — sortable, Imperial/Metric toggle",
+     "path": "your_files/swrl-website-ideas/planter-comparison-table.html",
+     "size": 22295
+    },
+    {
+     "file": "watering-labour-savings-calculator.html",
+     "name": "Watering Labour Savings Calculator",
+     "note": "Draft — no live URL yet",
+     "path": "your_files/swrl-website-ideas/watering-labour-savings-calculator.html",
+     "size": 11139
+    },
+    {
+     "file": "trash-comparison-calculator.html",
+     "name": "Trash Comparison Calculator",
+     "note": "Draft — no live URL yet",
+     "path": "your_files/swrl-website-ideas/trash-comparison-calculator.html",
+     "size": 9846
+    },
+    {
+     "file": "collection-savings-estimator.html",
+     "name": "Collection Savings Estimator",
+     "note": "Per-bin math — Dean has not picked per-bin vs per-visit",
+     "path": "your_files/collection-savings-estimator/collection-savings-estimator.html",
+     "size": 6346
+    },
+    {
+     "file": "collection-savings-estimator-per-bin-note.html",
+     "name": "Collection Savings Estimator — per-bin note",
+     "note": "Same estimator with the per-bin note added",
+     "path": "your_files/collection-savings-estimator/collection-savings-estimator-per-bin-note.html",
+     "size": 6516
+    },
+    {
+     "file": "quote-builder.html",
+     "name": "Quote Builder",
+     "note": "Build a quote from all 29 products (Pocket Ashtray excluded Nov 22, 2026) — photo, colour (17 colours on planters) and qty per line; Request a Quote sends the plain-text quote to /request-quote?message=, same as the estimator button. No Velo or dataset needed. Filters are compact icon pills (Option C, incl. All), Nov 23, 2026.",
+     "path": "your_files/swrl-website-ideas/product-pages/quote-builder.html",
+     "size": 29828
+    }
+   ],
+   "id": "estimator-tools",
+   "note": "Wix paste-in tools. The Planter Spacing Estimator is live at swrl.com/planter-estimator.",
+   "title": "Estimator & calculators"
+  },
+  {
+   "entries": [
+    {
+     "file": "site-footer.html",
+     "name": "Site footer",
+     "note": "Bullet logo, PO Box address, toll-free / email / website, Parks Make Life Better!",
+     "path": "your_files/swrl-website-ideas/product-pages/site-footer.html",
+     "size": 6069
+    }
+   ],
+   "id": "footer",
+   "note": "Green bottom bar for every page (#557d5a). Paste at the bottom of each page.",
+   "title": "Site footer"
+  },
+  {
+   "entries": [
+    {
+     "file": "product-page-resize-custom-code.html",
+     "name": "Auto-resize Custom Code v1 — LIVE",
+     "note": "The live one — use this",
+     "path": "your_files/swrl-website-ideas/product-pages/product-page-resize-custom-code.html",
+     "size": 11000
+    },
+    {
+     "file": "product-page-resize-custom-code-v2.html",
+     "name": "Auto-resize Custom Code v2 — DRAFT",
+     "note": "Draft, never delivered, not fully verified — do not use unless asked",
+     "path": "your_files/swrl-website-ideas/product-pages/product-page-resize-custom-code-v2.html",
+     "size": 8189
+    }
+   ],
+   "id": "setup-code",
+   "note": "Wix Custom Code that grows the embeds to fit their content. Apply to each page (or All pages) in Settings → Custom Code, Body-end, then Publish. Custom Code only runs on the published site, never in Preview.",
+   "title": "Setup code"
+  },
+  {
+   "entries": [
+    {
+     "file": "build_product_pages.py",
+     "name": "Build planter product pages",
+     "path": "your_files/swrl-website-ideas/product-pages/build_product_pages.py",
+     "size": 48208
+    },
+    {
+     "file": "build_dynamic_page.py",
+     "name": "Build planter dynamic shell",
+     "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
+     "size": 72176
+    },
+    {
+     "file": "build_trash_pages.py",
+     "name": "Build trash product pages",
+     "path": "your_files/swrl-website-ideas/product-pages/build_trash_pages.py",
+     "size": 24291
+    },
+    {
+     "file": "build_trash_dynamic_page.py",
+     "name": "Build trash dynamic shell",
+     "path": "your_files/swrl-website-ideas/product-pages/build_trash_dynamic_page.py",
+     "size": 33463
+    },
+    {
+     "file": "build_category_pages.py",
+     "name": "Build category pages",
+     "path": "your_files/swrl-website-ideas/product-pages/build_category_pages.py",
+     "size": 59298
+    },
+    {
+     "file": "build_home_page.py",
+     "name": "Build home page",
+     "path": "your_files/swrl-website-ideas/product-pages/build_home_page.py",
+     "size": 29846
+    },
+    {
+     "file": "build_planter_list.py",
+     "name": "Build planter list",
+     "path": "your_files/swrl-website-ideas/product-pages/build_planter_list.py",
+     "size": 6696
+    },
+    {
+     "file": "build_trash_list.py",
+     "name": "Build trash list",
+     "path": "your_files/swrl-website-ideas/product-pages/build_trash_list.py",
+     "size": 6908
+    },
+    {
+     "file": "build_planter_list_data.py",
+     "name": "Extract planter list data",
+     "path": "your_files/swrl-website-ideas/product-pages/build_planter_list_data.py",
+     "size": 3002
+    },
+    {
+     "file": "build_trash_list_data.py",
+     "name": "Extract trash list data",
+     "path": "your_files/swrl-website-ideas/product-pages/build_trash_list_data.py",
+     "size": 2545
+    },
+    {
+     "file": "planter-list-data.json",
+     "name": "Planter list data (JSON)",
+     "path": "your_files/swrl-website-ideas/product-pages/planter-list-data.json",
+     "size": 11067
+    },
+    {
+     "file": "trash-list-data.json",
+     "name": "Trash list data (JSON)",
+     "path": "your_files/swrl-website-ideas/product-pages/trash-list-data.json",
+     "size": 6567
+    },
+    {
+     "file": "Products.csv",
+     "name": "Products.csv — CMS export (source)",
+     "note": "33 rows — the source for all product pages and lists",
+     "path": "user/files/Products.csv",
+     "size": 0
+    },
+    {
+     "file": "build_bulb_eater_page.py",
+     "name": "Bulb Eater page generator",
+     "note": "Rebuilds bulb-eater-page.html (2 products + 9 downloads).",
+     "path": "your_files/swrl-website-ideas/product-pages/build_bulb_eater_page.py",
+     "size": 16094
+    },
+    {
+     "file": "build_dog_house_page.py",
+     "name": "Dog House page generator",
+     "note": "Rebuilds dog-house-page.html (4 products + 1 download).",
+     "path": "your_files/swrl-website-ideas/product-pages/build_dog_house_page.py",
+     "size": 15922
+    },
+    {
+     "file": "build_quote_builder.py",
+     "name": "Quote Builder generator",
+     "note": "Rebuilds quote-builder.html from Products.csv + colours.json. Pocket Ashtray excluded (EXCLUDED set, Nov 22, 2026).",
+     "path": "your_files/swrl-website-ideas/product-pages/build_quote_builder.py",
+     "size": 24514
+    },
+    {
+     "file": "build_trash_colour_picker.py",
+     "name": "Trash Can Colour Picker generator",
+     "note": "Rebuilds both trash-can colour picker pages from the photos + masks in trash-colour-picker/.",
+     "path": "your_files/swrl-website-ideas/product-pages/build_trash_colour_picker.py",
+     "size": 14828
+    },
+    {
+     "file": "retint_42round.py",
+     "name": "42\" Round tint generator",
+     "note": "Rebuilds the 42\" Round colour tints from its main photo (Millstone base, LREF 131.0).",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/retint_42round.py",
+     "size": 6956
+    }
+   ],
+   "id": "generators-data",
+   "note": "The Python scripts that build the pages from Products.csv, plus the extracted data files. Rebuild path: edit the CMS → re-export the CSV → re-run the scripts.",
+   "title": "Generators & data"
+  },
+  {
+   "entries": [
+    {
+     "file": "planter-black.jpg",
+     "name": "54\" Rectangular — Black (tinted preview)",
+     "note": "#21252e",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-black.jpg",
+     "size": 39978
+    },
+    {
+     "file": "planter-grey.jpg",
+     "name": "54\" Rectangular — Grey (tinted preview)",
+     "note": "#929dbd",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-grey.jpg",
+     "size": 52444
+    },
+    {
+     "file": "planter-dark-green.jpg",
+     "name": "54\" Rectangular — Dark Green (tinted preview)",
+     "note": "#1c3532",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-dark-green.jpg",
+     "size": 40112
+    },
+    {
+     "file": "planter-lime-green.jpg",
+     "name": "54\" Rectangular — Lime Green (tinted preview)",
+     "note": "#01a14b",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-lime-green.jpg",
+     "size": 50149
+    },
+    {
+     "file": "planter-dark-blue.jpg",
+     "name": "54\" Rectangular — Dark Blue (tinted preview)",
+     "note": "#0a2c5c",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-dark-blue.jpg",
+     "size": 40782
+    },
+    {
+     "file": "planter-recycle-blue.jpg",
+     "name": "54\" Rectangular — Recycle Blue (tinted preview)",
+     "note": "#1487d8",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-recycle-blue.jpg",
+     "size": 51836
+    },
+    {
+     "file": "planter-teal.jpg",
+     "name": "54\" Rectangular — Teal (tinted preview)",
+     "note": "#25bfbd",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-teal.jpg",
+     "size": 53706
+    },
+    {
+     "file": "planter-red.jpg",
+     "name": "54\" Rectangular — Red (tinted preview)",
+     "note": "#910a1e",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-red.jpg",
+     "size": 43669
+    },
+    {
+     "file": "planter-orange.jpg",
+     "name": "54\" Rectangular — Orange (tinted preview)",
+     "note": "#e42c0f",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-orange.jpg",
+     "size": 51192
+    },
+    {
+     "file": "planter-dark-brown.jpg",
+     "name": "54\" Rectangular — Dark Brown (tinted preview)",
+     "note": "#2a2420",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-dark-brown.jpg",
+     "size": 61644
+    },
+    {
+     "file": "planter-tan.jpg",
+     "name": "54\" Rectangular — Tan (tinted preview)",
+     "note": "#ac6645",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-tan.jpg",
+     "size": 50651
+    },
+    {
+     "file": "planter-magenta.jpg",
+     "name": "54\" Rectangular — Magenta (tinted preview)",
+     "note": "#b136a0",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-magenta.jpg",
+     "size": 50156
+    },
+    {
+     "file": "planter-greystone.jpg",
+     "name": "54\" Rectangular — Greystone (tinted preview)",
+     "note": "#b7b6b1",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-greystone.jpg",
+     "size": 105354
+    },
+    {
+     "file": "planter-sandstone.jpg",
+     "name": "54\" Rectangular — Sandstone (tinted preview)",
+     "note": "#c4b68b",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-sandstone.jpg",
+     "size": 108154
+    },
+    {
+     "file": "planter-greenstone.jpg",
+     "name": "54\" Rectangular — Greenstone (tinted preview)",
+     "note": "#3d8274",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-greenstone.jpg",
+     "size": 112660
+    },
+    {
+     "file": "planter-bluestone.jpg",
+     "name": "54\" Rectangular — Bluestone (tinted preview)",
+     "note": "#3067a7",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-bluestone.jpg",
+     "size": 116863
+    },
+    {
+     "file": "planter-original.jpg",
+     "name": "54\" Rectangular — original photo (as photographed)",
+     "note": "Base photo for the tints",
+     "path": "your_files/swrl-website-ideas/colour-switcher/planter-original.jpg",
+     "size": 63989
+    },
+    {
+     "file": "colours.json",
+     "name": "Colour list (JSON) — the 17 sampled colours",
+     "note": "Names, slugs, hex values and file sizes",
+     "path": "your_files/swrl-website-ideas/colour-switcher/colours.json",
+     "size": 2110
+    },
+    {
+     "file": "colour-tints-54inch.zip",
+     "name": "Tinted photos (ZIP) — 16 colours, for the CMS upload",
+     "note": "All 16 tints in one file — upload to the 54\" product's Media Gallery, then re-export Products.csv",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-54inch.zip",
+     "size": 1016883
+    },
+    {
+     "file": "colour-tints-sconce.zip",
+     "name": "Tinted photos (ZIP) — Sconce, 16 colours, for the CMS upload",
+     "note": "All 16 Sconce tints in one file — upload to the Sconce product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Millstone is the original photo",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-sconce.zip",
+     "size": 4646275
+    },
+    {
+     "file": "colour-tints-hanging-basket-20inch.zip",
+     "name": "Tinted photos (ZIP) — 20\" Hanging Basket, 16 colours, for the CMS upload",
+     "note": "All 16 Hanging Basket tints in one file — upload to the 20\" Hanging Basket product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Sandstone is the original photo",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-hanging-basket-20inch.zip",
+     "size": 225044
+    },
+    {
+     "file": "colour-tints-divider-48inch.zip",
+     "name": "Tinted photos (ZIP) — 48\" Divider, 16 colours, for the CMS upload",
+     "note": "All 16 Divider tints in one file — upload to the 48\" Divider product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Millstone is the original photo. Only the planter body is tinted — the concrete barrier and plants are left as photographed",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-divider-48inch.zip",
+     "size": 800474
+    },
+    {
+     "file": "colour-tints-conical-33inch.zip",
+     "name": "Tinted photos (ZIP) — 33\" Conical, 16 colours, for the CMS upload",
+     "note": "All 16 Conical tints in one file — upload to the 33\" Conical product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Greenstone is the original photo",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-conical-33inch.zip",
+     "size": 662816
+    },
+    {
+     "file": "colour-tints-round-end-48inch.zip",
+     "name": "Tinted photos (ZIP) — 48\" Round End, 16 colours, for the CMS upload",
+     "note": "All 16 Round End tints in one file — upload to the 48\" Round End product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Sandstone is the original photo",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-round-end-48inch.zip",
+     "size": 529826
+    },
+    {
+     "file": "colour-tints-planted-54inch.zip",
+     "name": "Tinted photos (ZIP) — Planted 54\" Rectangular, 16 colours, for the CMS upload",
+     "note": "All 16 planted 54\" tints in one file — upload to the 54\" Rectangular product's Color Options field (planter-<slug>.jpg names, so the page generators detect them), Black is the original photo. Only the planter body is tinted; the planting arrangement is untouched. Full-size 1792x1344, ZIP is 8 MB",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-planted-54inch.zip",
+     "size": 8119453
+    },
+    {
+     "file": "colour-tints-42inch-round.zip",
+     "name": "42\" Round colour tints (ZIP)",
+     "note": "16 tints for the 42\" Round (Millstone base — upload the Millstone original separately as planter-millstone.jpg). Dark Brown #563e37.",
+     "path": "your_files/swrl-website-ideas/product-pages/colour-tints-42inch-round.zip",
+     "size": 1349244
+    },
+    {
+     "file": "planter-20in-square-viewer.html",
+     "name": "20\" Square 3D viewer (paste-in page)",
+     "note": "Interactive 3D viewer for the 20\" Square planter (model-viewer). GLB already uploaded to Wix media — URL is baked into the file. Paste into an HtmlComponent on the product page.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-viewer.html",
+     "size": 961017
+    },
+    {
+     "file": "planter-20in-square-viewer-slim.html",
+     "name": "20\" Square 3D viewer — slim (paste-in page)",
+     "note": "Same interactive 3D viewer, but the model-viewer library loads from Google's CDN instead of being inlined — only 5,503 bytes. Use this one for Wix: the full 961 KB version displays as raw code in Wix's HTML embed. Same GLB URL baked in. Paste into an HtmlComponent on the product page.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-viewer-slim.html",
+     "size": 5503
+    },
+    {
+     "file": "planter-20in-square-viewer-colours.html",
+     "name": "20\" Square 3D viewer — with colour options (paste-in page)",
+     "note": "Slim viewer (CDN library, 14,067 bytes) plus all 17 colour swatches — tapping one recolours the planter live. Stone finishes get a fine sand-size grain (model now has UVs). Corrected Dark Brown #563e37, Millstone #8a8284, Sandstone #cdaa8d. Same GLB URL baked in. Paste into an HtmlComponent on the product page.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-viewer-colours.html",
+     "size": 14067
+    },
+    {
+     "file": "planter-20in-square-viewer-colours-ar.html",
+     "name": "20\" Square 3D viewer — with colour options + AR test (paste-in page)",
+     "note": "AR button file for the 20\" Square (\"View in your space\"). AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-viewer-colours-ar.html",
+     "size": 15058
+    },
+    {
+     "file": "planter-20in-square.glb",
+     "name": "20\" Square 3D model (GLB)",
+     "note": "3D model of the 20\" Square planter, built from Dean's STL (20\" W x 20\" D x 23\" H). Already uploaded to Wix media; this copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square.glb",
+     "size": 554268
+    },
+    {
+     "file": "planter-20in-square-uv.glb",
+     "name": "20\" Square 3D model with UVs (GLB)",
+     "note": "Same 20\" Square model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Uploaded to Wix media — the viewers now point at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-uv.glb",
+     "size": 681952
+    },
+    {
+     "file": "planter-20in-square-cutaway.glb",
+     "name": "20\" Square cutaway 3D model (GLB)",
+     "note": "Cutaway of the 20\" Square planter — shell cut in half (box-projection UVs, so stone finishes show their speckle in Cutaway mode), granular textured soil in the cavity (boolean-cut to the true cavity interior, notched around the filler-tube chute), transparent blue water in the reservoir (filled to 8.6 in, about 6.7 US gal; alpha 0.55 BLEND), tan fibrous rockwool wick in the centre pocket as 3 stacked square blocks with seams. Materials: Shell, Soil, Water, WaterCut, Wick. Bundled in the 20\" Square 3D test page as the Cutaway view.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-cutaway.glb",
+     "size": 842792
+    },
+    {
+     "file": "render-cutaway-labelled.png",
+     "name": "20\" Square cutaway — labelled still (PNG)",
+     "note": "Labelled cutaway render, 1000x1000, white background: Filling Tube, Soil, Water Reservoir, Centre Pocket (Wick Column). Matches Dean's reference cutaway style.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/3d-renders/render-cutaway-labelled.png",
+     "size": 283255
+    },
+    {
+     "file": "planter-20in-square-black.usdz",
+     "name": "20\" Square AR model — Black (USDZ)",
+     "note": "The original iPhone AR file, built first (Dec 2, 2026) and confirmed working from the published Wix page. Per-colour AR: the Wix viewer swaps ios-src to the picked colour's USDZ, so the planter opens in AR in that colour. Host the set on Netlify — Wix Media Manager rejects USDZ files.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-black.usdz",
+     "size": 2007805
+    },
+    {
+     "file": "planter-20in-square-grey.usdz",
+     "name": "20\" Square AR model — Grey (USDZ)",
+     "note": "#929dbd — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Grey swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-grey.usdz",
+     "size": 2007688
+    },
+    {
+     "file": "planter-20in-square-dark-green.usdz",
+     "name": "20\" Square AR model — Dark Green (USDZ)",
+     "note": "#1c3532 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Dark Green swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-dark-green.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-lime-green.usdz",
+     "name": "20\" Square AR model — Lime Green (USDZ)",
+     "note": "#01a14b — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Lime Green swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-lime-green.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-dark-blue.usdz",
+     "name": "20\" Square AR model — Dark Blue (USDZ)",
+     "note": "#0a2c5c — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Dark Blue swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-dark-blue.usdz",
+     "size": 2007688
+    },
+    {
+     "file": "planter-20in-square-recycle-blue.usdz",
+     "name": "20\" Square AR model — Recycle Blue (USDZ)",
+     "note": "#1487d8 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Recycle Blue swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-recycle-blue.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-teal.usdz",
+     "name": "20\" Square AR model — Teal (USDZ)",
+     "note": "#25bfbd — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Teal swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-teal.usdz",
+     "size": 2007688
+    },
+    {
+     "file": "planter-20in-square-red.usdz",
+     "name": "20\" Square AR model — Red (USDZ)",
+     "note": "#910a1e — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Red swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-red.usdz",
+     "size": 2007688
+    },
+    {
+     "file": "planter-20in-square-orange.usdz",
+     "name": "20\" Square AR model — Orange (USDZ)",
+     "note": "#b92f15 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Orange swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-orange.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-dark-brown.usdz",
+     "name": "20\" Square AR model — Dark Brown (USDZ)",
+     "note": "#563e37 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Dark Brown swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-dark-brown.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-tan.usdz",
+     "name": "20\" Square AR model — Tan (USDZ)",
+     "note": "#ac6645 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Tan swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-tan.usdz",
+     "size": 2007688
+    },
+    {
+     "file": "planter-20in-square-magenta.usdz",
+     "name": "20\" Square AR model — Magenta (USDZ)",
+     "note": "#b136a0 — Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Magenta swatch is picked.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-magenta.usdz",
+     "size": 2007816
+    },
+    {
+     "file": "planter-20in-square-greystone.usdz",
+     "name": "20\" Square AR model — Greystone (USDZ)",
+     "note": "#9c9b96 — Stone finish with the speckle texture baked in. Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Greystone swatch is picked. Texture fix (Dec 2, 2026): rebuilt with the texture image stored uncompressed inside the USDZ — the earlier compressed texture was unreadable, which is why this stone showed as flat grey in AR. Needs re-uploading to Netlify to replace the broken file at the same URL (Dean has the 5-file stones-fixed ZIP). MD5 e4c0d48ec03d6f5634d8089e5c1956cb.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-greystone.usdz",
+     "size": 2423310
+    },
+    {
+     "file": "planter-20in-square-sandstone.usdz",
+     "name": "20\" Square AR model — Sandstone (USDZ)",
+     "note": "#bf9d80 — Stone finish with the speckle texture baked in. Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Sandstone swatch is picked. Texture fix (Dec 2, 2026): rebuilt with the texture image stored uncompressed inside the USDZ — the earlier compressed texture was unreadable, which is why this stone showed as flat grey in AR. Needs re-uploading to Netlify to replace the broken file at the same URL (Dean has the 5-file stones-fixed ZIP). MD5 c8165d0466f23026ed68d014f8df0139.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-sandstone.usdz",
+     "size": 2461128
+    },
+    {
+     "file": "planter-20in-square-millstone.usdz",
+     "name": "20\" Square AR model — Millstone (USDZ)",
+     "note": "#736b6d — Stone finish with the speckle texture baked in. Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Millstone swatch is picked. Texture fix (Dec 2, 2026): rebuilt with the texture image stored uncompressed inside the USDZ — the earlier compressed texture was unreadable, which is why this stone showed as flat grey in AR. Needs re-uploading to Netlify to replace the broken file at the same URL (Dean has the 5-file stones-fixed ZIP). MD5 64f31b48da138c1e791c08bdae381680.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-millstone.usdz",
+     "size": 2404122
+    },
+    {
+     "file": "planter-20in-square-greenstone.usdz",
+     "name": "20\" Square AR model — Greenstone (USDZ)",
+     "note": "#3d8274 — Stone finish with the speckle texture baked in. Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Greenstone swatch is picked. Texture fix (Dec 2, 2026): rebuilt with the texture image stored uncompressed inside the USDZ — the earlier compressed texture was unreadable, which is why this stone showed as flat grey in AR. Needs re-uploading to Netlify to replace the broken file at the same URL (Dean has the 5-file stones-fixed ZIP). MD5 5b1df5b5cdef8d4071594d4b96c25376.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-greenstone.usdz",
+     "size": 2408893
+    },
+    {
+     "file": "planter-20in-square-bluestone.usdz",
+     "name": "20\" Square AR model — Bluestone (USDZ)",
+     "note": "#3067a7 — Stone finish with the speckle texture baked in. Per-colour iPhone AR (Quick Look) file for the 20\" Square — the Wix viewer swaps ios-src to this file when the Bluestone swatch is picked. Texture fix (Dec 2, 2026): rebuilt with the texture image stored uncompressed inside the USDZ — the earlier compressed texture was unreadable, which is why this stone showed as flat grey in AR. Needs re-uploading to Netlify to replace the broken file at the same URL (Dean has the 5-file stones-fixed ZIP). MD5 16a6db3843388817f8f5c2f3ba806fc9.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/usdz/planter-20in-square-bluestone.usdz",
+     "size": 2413109
+    },
+    {
+     "file": "planter-20in-square-usdz-colours.zip",
+     "name": "20\" Square AR models — all 17 colours (ZIP)",
+     "note": "All 17 per-colour USDZ files plus an index.html list page (18 files) in one ZIP — unzip and drag the folder onto Netlify (Dean's host, set up Dec 2, 2026); the Wix viewer then points ios-src at the hosted file for whichever swatch is picked. Rebuilt Dec 2, 2026 with the 5 fixed stone USDZ files inside. MD5 9097ea3d593c573d5a65831da7b1ecad.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-usdz-colours.zip",
+     "size": 13721340
+    },
+    {
+     "file": "planter-20in-square-usdz-stones-fixed.zip",
+     "name": "20\" Square AR models — 5 fixed stone finishes (ZIP)",
+     "note": "The 5 fixed stone USDZ files only (Greystone, Sandstone, Millstone, Greenstone, Bluestone), rebuilt Dec 2, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site to replace the broken stone files at the same URLs. MD5 889acc880b1776f12ae0280a40764dd0.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-usdz-stones-fixed.zip",
+     "size": 5495897
+    },
+    {
+     "file": "planter-sconce-uv.glb",
+     "name": "Sconce 3D model with UVs (GLB)",
+     "note": "Same Sconce model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Netlify — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/planter-sconce-uv.glb",
+     "size": 754124
+    },
+    {
+     "file": "planter-sconce-black.usdz",
+     "name": "Sconce AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-black.usdz",
+     "size": 2387539
+    },
+    {
+     "file": "planter-sconce-grey.usdz",
+     "name": "Sconce AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-grey.usdz",
+     "size": 2507755
+    },
+    {
+     "file": "planter-sconce-dark-green.usdz",
+     "name": "Sconce AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-dark-green.usdz",
+     "size": 2382019
+    },
+    {
+     "file": "planter-sconce-lime-green.usdz",
+     "name": "Sconce AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-lime-green.usdz",
+     "size": 2425352
+    },
+    {
+     "file": "planter-sconce-dark-blue.usdz",
+     "name": "Sconce AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-dark-blue.usdz",
+     "size": 2413299
+    },
+    {
+     "file": "planter-sconce-recycle-blue.usdz",
+     "name": "Sconce AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-recycle-blue.usdz",
+     "size": 2488946
+    },
+    {
+     "file": "planter-sconce-teal.usdz",
+     "name": "Sconce AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-teal.usdz",
+     "size": 2458948
+    },
+    {
+     "file": "planter-sconce-red.usdz",
+     "name": "Sconce AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-red.usdz",
+     "size": 2439083
+    },
+    {
+     "file": "planter-sconce-orange.usdz",
+     "name": "Sconce AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-orange.usdz",
+     "size": 2457115
+    },
+    {
+     "file": "planter-sconce-dark-brown.usdz",
+     "name": "Sconce AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-dark-brown.usdz",
+     "size": 2431907
+    },
+    {
+     "file": "planter-sconce-tan.usdz",
+     "name": "Sconce AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-tan.usdz",
+     "size": 2488681
+    },
+    {
+     "file": "planter-sconce-magenta.usdz",
+     "name": "Sconce AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-magenta.usdz",
+     "size": 2486897
+    },
+    {
+     "file": "planter-sconce-greystone.usdz",
+     "name": "Sconce AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-greystone.usdz",
+     "size": 2568356
+    },
+    {
+     "file": "planter-sconce-sandstone.usdz",
+     "name": "Sconce AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-sandstone.usdz",
+     "size": 2606174
+    },
+    {
+     "file": "planter-sconce-millstone.usdz",
+     "name": "Sconce AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-millstone.usdz",
+     "size": 2549168
+    },
+    {
+     "file": "planter-sconce-greenstone.usdz",
+     "name": "Sconce AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-greenstone.usdz",
+     "size": 2553939
+    },
+    {
+     "file": "planter-sconce-bluestone.usdz",
+     "name": "Sconce AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/usdz/planter-sconce-bluestone.usdz",
+     "size": 2558155
+    },
+    {
+     "file": "planter-sconce-usdz-colours.zip",
+     "name": "Sconce AR models — all 17 colours (ZIP)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/sconce/planter-sconce-usdz-colours.zip",
+     "size": 18621731
+    },
+    {
+     "file": "planter-48in-flat-end-uv.glb",
+     "name": "48\" Flat End 3D model with UVs (GLB)",
+     "note": "48\" Flat End model with box-projection UVs added (TEXCOORD_0), UVs spread u -0.49..1.49 with the texture sampler set to Repeat so stone textures don't stretch on the long sides. Test page: 48in-flat-end-planter-3d-test-page.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/planter-48in-flat-end-uv.glb",
+     "size": 737244
+    },
+    {
+     "file": "planter-54in-rectangular-uv.glb",
+     "name": "54\" Rectangular 3D model with UVs (GLB)",
+     "note": "Same 54\" Rectangular model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/planter-54in-rectangular-uv.glb",
+     "size": 879632
+    },
+    {
+     "file": "planter-54in-rectangular-black.usdz",
+     "name": "54\" Rectangular AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-black.usdz",
+     "size": 2579688
+    },
+    {
+     "file": "planter-54in-rectangular-grey.usdz",
+     "name": "54\" Rectangular AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-grey.usdz",
+     "size": 2699904
+    },
+    {
+     "file": "planter-54in-rectangular-dark-green.usdz",
+     "name": "54\" Rectangular AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-dark-green.usdz",
+     "size": 2574168
+    },
+    {
+     "file": "planter-54in-rectangular-lime-green.usdz",
+     "name": "54\" Rectangular AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-lime-green.usdz",
+     "size": 2617501
+    },
+    {
+     "file": "planter-54in-rectangular-dark-blue.usdz",
+     "name": "54\" Rectangular AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-dark-blue.usdz",
+     "size": 2605448
+    },
+    {
+     "file": "planter-54in-rectangular-recycle-blue.usdz",
+     "name": "54\" Rectangular AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-recycle-blue.usdz",
+     "size": 2681095
+    },
+    {
+     "file": "planter-54in-rectangular-teal.usdz",
+     "name": "54\" Rectangular AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-teal.usdz",
+     "size": 2651097
+    },
+    {
+     "file": "planter-54in-rectangular-red.usdz",
+     "name": "54\" Rectangular AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-red.usdz",
+     "size": 2631232
+    },
+    {
+     "file": "planter-54in-rectangular-orange.usdz",
+     "name": "54\" Rectangular AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-orange.usdz",
+     "size": 2649264
+    },
+    {
+     "file": "planter-54in-rectangular-dark-brown.usdz",
+     "name": "54\" Rectangular AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-dark-brown.usdz",
+     "size": 2624056
+    },
+    {
+     "file": "planter-54in-rectangular-tan.usdz",
+     "name": "54\" Rectangular AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-tan.usdz",
+     "size": 2680830
+    },
+    {
+     "file": "planter-54in-rectangular-magenta.usdz",
+     "name": "54\" Rectangular AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-magenta.usdz",
+     "size": 2679046
+    },
+    {
+     "file": "planter-54in-rectangular-greystone.usdz",
+     "name": "54\" Rectangular AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-greystone.usdz",
+     "size": 2760505
+    },
+    {
+     "file": "planter-54in-rectangular-sandstone.usdz",
+     "name": "54\" Rectangular AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-sandstone.usdz",
+     "size": 2798323
+    },
+    {
+     "file": "planter-54in-rectangular-millstone.usdz",
+     "name": "54\" Rectangular AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-millstone.usdz",
+     "size": 2741317
+    },
+    {
+     "file": "planter-54in-rectangular-greenstone.usdz",
+     "name": "54\" Rectangular AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-greenstone.usdz",
+     "size": 2746088
+    },
+    {
+     "file": "planter-54in-rectangular-bluestone.usdz",
+     "name": "54\" Rectangular AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/usdz/planter-54in-rectangular-bluestone.usdz",
+     "size": 2750304
+    },
+    {
+     "file": "planter-54in-rectangular-usdz-colours.zip",
+     "name": "54\" Rectangular AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 09143e950788500be97ae0741e56226d.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/planter-54in-rectangular-usdz-colours.zip",
+     "size": 19242571
+    },
+    {
+     "file": "planter-36in-bowl-uv.glb",
+     "name": "36\" Bowl Planter 3D model with UVs (GLB)",
+     "note": "Same 36\" Bowl Planter model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/planter-36in-bowl-uv.glb",
+     "size": 1321268
+    },
+    {
+     "file": "planter-36in-bowl-black.usdz",
+     "name": "36\" Bowl Planter AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-black.usdz",
+     "size": 4051777
+    },
+    {
+     "file": "planter-36in-bowl-grey.usdz",
+     "name": "36\" Bowl Planter AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-grey.usdz",
+     "size": 4171993
+    },
+    {
+     "file": "planter-36in-bowl-dark-green.usdz",
+     "name": "36\" Bowl Planter AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-dark-green.usdz",
+     "size": 4046257
+    },
+    {
+     "file": "planter-36in-bowl-lime-green.usdz",
+     "name": "36\" Bowl Planter AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-lime-green.usdz",
+     "size": 4089590
+    },
+    {
+     "file": "planter-36in-bowl-dark-blue.usdz",
+     "name": "36\" Bowl Planter AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-dark-blue.usdz",
+     "size": 4077537
+    },
+    {
+     "file": "planter-36in-bowl-recycle-blue.usdz",
+     "name": "36\" Bowl Planter AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-recycle-blue.usdz",
+     "size": 4153184
+    },
+    {
+     "file": "planter-36in-bowl-teal.usdz",
+     "name": "36\" Bowl Planter AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-teal.usdz",
+     "size": 4123186
+    },
+    {
+     "file": "planter-36in-bowl-red.usdz",
+     "name": "36\" Bowl Planter AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-red.usdz",
+     "size": 4103321
+    },
+    {
+     "file": "planter-36in-bowl-orange.usdz",
+     "name": "36\" Bowl Planter AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-orange.usdz",
+     "size": 4121353
+    },
+    {
+     "file": "planter-36in-bowl-dark-brown.usdz",
+     "name": "36\" Bowl Planter AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-dark-brown.usdz",
+     "size": 4096145
+    },
+    {
+     "file": "planter-36in-bowl-tan.usdz",
+     "name": "36\" Bowl Planter AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-tan.usdz",
+     "size": 4152919
+    },
+    {
+     "file": "planter-36in-bowl-magenta.usdz",
+     "name": "36\" Bowl Planter AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-magenta.usdz",
+     "size": 4151135
+    },
+    {
+     "file": "planter-36in-bowl-greystone.usdz",
+     "name": "36\" Bowl Planter AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-greystone.usdz",
+     "size": 4232594
+    },
+    {
+     "file": "planter-36in-bowl-sandstone.usdz",
+     "name": "36\" Bowl Planter AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-sandstone.usdz",
+     "size": 4270412
+    },
+    {
+     "file": "planter-36in-bowl-millstone.usdz",
+     "name": "36\" Bowl Planter AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-millstone.usdz",
+     "size": 4213406
+    },
+    {
+     "file": "planter-36in-bowl-greenstone.usdz",
+     "name": "36\" Bowl Planter AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-greenstone.usdz",
+     "size": 4218177
+    },
+    {
+     "file": "planter-36in-bowl-bluestone.usdz",
+     "name": "36\" Bowl Planter AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/usdz/planter-36in-bowl-bluestone.usdz",
+     "size": 4222393
+    },
+    {
+     "file": "planter-36in-bowl-usdz-colours.zip",
+     "name": "36\" Bowl Planter AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 359e421fa36ebc7093f8b872a7bde68c.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/planter-36in-bowl-usdz-colours.zip",
+     "size": 28009707
+    },
+    {
+     "file": "planter-48in-flat-end-black.usdz",
+     "name": "48\" Flat End AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-black.usdz",
+     "size": 2514911
+    },
+    {
+     "file": "planter-48in-flat-end-grey.usdz",
+     "name": "48\" Flat End AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-grey.usdz",
+     "size": 2635127
+    },
+    {
+     "file": "planter-48in-flat-end-dark-green.usdz",
+     "name": "48\" Flat End AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-dark-green.usdz",
+     "size": 2509391
+    },
+    {
+     "file": "planter-48in-flat-end-lime-green.usdz",
+     "name": "48\" Flat End AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-lime-green.usdz",
+     "size": 2552724
+    },
+    {
+     "file": "planter-48in-flat-end-dark-blue.usdz",
+     "name": "48\" Flat End AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-dark-blue.usdz",
+     "size": 2540671
+    },
+    {
+     "file": "planter-48in-flat-end-recycle-blue.usdz",
+     "name": "48\" Flat End AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-recycle-blue.usdz",
+     "size": 2616318
+    },
+    {
+     "file": "planter-48in-flat-end-teal.usdz",
+     "name": "48\" Flat End AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-teal.usdz",
+     "size": 2586320
+    },
+    {
+     "file": "planter-48in-flat-end-red.usdz",
+     "name": "48\" Flat End AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-red.usdz",
+     "size": 2566455
+    },
+    {
+     "file": "planter-48in-flat-end-orange.usdz",
+     "name": "48\" Flat End AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-orange.usdz",
+     "size": 2584487
+    },
+    {
+     "file": "planter-48in-flat-end-dark-brown.usdz",
+     "name": "48\" Flat End AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-dark-brown.usdz",
+     "size": 2559279
+    },
+    {
+     "file": "planter-48in-flat-end-tan.usdz",
+     "name": "48\" Flat End AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-tan.usdz",
+     "size": 2616053
+    },
+    {
+     "file": "planter-48in-flat-end-magenta.usdz",
+     "name": "48\" Flat End AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-magenta.usdz",
+     "size": 2614269
+    },
+    {
+     "file": "planter-48in-flat-end-greystone.usdz",
+     "name": "48\" Flat End AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-greystone.usdz",
+     "size": 2695728
+    },
+    {
+     "file": "planter-48in-flat-end-sandstone.usdz",
+     "name": "48\" Flat End AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-sandstone.usdz",
+     "size": 2733546
+    },
+    {
+     "file": "planter-48in-flat-end-millstone.usdz",
+     "name": "48\" Flat End AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-millstone.usdz",
+     "size": 2676540
+    },
+    {
+     "file": "planter-48in-flat-end-greenstone.usdz",
+     "name": "48\" Flat End AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-greenstone.usdz",
+     "size": 2681311
+    },
+    {
+     "file": "planter-48in-flat-end-bluestone.usdz",
+     "name": "48\" Flat End AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/usdz/planter-48in-flat-end-bluestone.usdz",
+     "size": 2685527
+    },
+    {
+     "file": "planter-48in-flat-end-usdz-colours.zip",
+     "name": "48\" Flat End AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 a79219954e380847ceb4569f83bf4bd6.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/planter-48in-flat-end-usdz-colours.zip",
+     "size": 18425410
+    },
+    {
+     "file": "trash-can-mill3000.glb",
+     "name": "Mill 3000 in-ground trash can 3D model (GLB)",
+     "note": "Mill 3000 in-ground trash can built from Dean's STL (32.75\" dia x 50.25\" tall above-ground assembly; Mill 2000 shares this same assembly, installed less deep). Split into 3 separately colourable sections by bmesh bisect per Dean's diagram (Dec 2, 2026): Lid z 28.5-50.25\" (hood + collar), Skirt z 3.25-27\" (ribbed body), Can = thin recessed ring z 27-28.5\" + base flange z 0-3.25\" (two meshes, one shared Can material); box-projection UVs (TEXCOORD_0) so stone finishes show their speckle. Decimated for the viewer (62,182 tris total; full-res .blend kept beside it). Bundled in the Mill 3000 3D test page.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000.glb",
+     "size": 1794856
+    },
+    {
+     "file": "render-trash-can-mill3000.png",
+     "name": "Mill 3000 trash can — default still (PNG)",
+     "note": "Default still of the Mill 3000 trash can, all three parts black, 3/4 view, 1000x1000, white background with soft shadow. Rendered from the full-res model.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/3d-renders/render-trash-can-mill3000.png",
+     "size": 127826
+    },
+    {
+     "file": "render-trash-can-mill3000-coloured.png",
+     "name": "Mill 3000 trash can — coloured still, corrected sections (PNG)",
+     "note": "Coloured verification still of the Mill 3000 trash can with Dean's corrected sections: Lid Greenstone #3d8274 (hood + collar), Skirt Orange #e42c0f (ribbed body), Can Recycle Blue #1487d8 (thin ring below the collar + base flange). 3/4 view, 1000x1000, white background. Rendered from the full-res model.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/3d-renders/render-trash-can-mill3000-coloured.png",
+     "size": 163768
+    },
+    {
+     "file": "trash-can-mill3000-viewer-colours-ar.html",
+     "name": "Mill 3000 trash can — Wix viewer with colours + AR (HTML)",
+     "note": "3D viewer + colour pickers + AR for the Mill 3000 trash can. AR file moved to GitHub Pages Dec 5, 2026; the model file stays on Netlify (GitHub Pages sends no CORS header, and the on-page viewer needs it).",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000-viewer-colours-ar.html",
+     "size": 24166
+    },
+    {
+     "file": "trash-can-mill3000.usdz",
+     "name": "Mill 3000 trash can — base AR model, all black (USDZ)",
+     "note": "Base USDZ for the Mill 3000, all 3 materials black, with the 5 stone speckle textures embedded (pre-wired texture prims). Built in Blender from the GLB (scale x0.0254, rename_uvmaps) plus a pxr post-pass (Y-up, STORED entries). The on-demand service (usdz_service.py, same folder) patches this file per request to any Lid/Skirt/Can combo. MD5 d66e6579bc2d41e2163ad4b3dd12b086.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000.usdz",
+     "size": 6700993
+    },
+    {
+     "file": "trash-can-mill3000-greenstone-orange-blue.usdz",
+     "name": "Mill 3000 trash can — AR model, Greenstone/Orange/Blue (USDZ)",
+     "note": "Fixed-combo USDZ generated by the on-demand service: Lid Greenstone #3d8274, Skirt Orange #e42c0f, Can Recycle Blue #1487d8 (Dean's picks). Live on Netlify at https://cheerful-halva-d43426.netlify.app/trash-can-mill3000-greenstone-orange-blue.usdz (verified 200, Dec 3, 2026) — the Wix viewer and the test page both point ios-src at it. MD5 719b675f0394ee7bc21791f74714bb74.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/trash-can/trash-can-mill3000-greenstone-orange-blue.usdz",
+     "size": 6701393
+    }
+   ],
+   "id": "colour-switcher",
+   "note": "Tinted previews for the product-page colour selector. Sample: web artifact colour-switcher-sample. Tints are previews made from the product photo + colour chart, not separate product photos.",
+   "title": "Colour switcher"
+  }
+ ],
+ "note": "Index of every HTML file, page and script built for swrl.com. When a new website file is created, add an entry here and rebuild the hub space. Paths are relative to ~/workspace. Sizes in bytes.",
+ "title": "SWRL Website Hub",
+ "updated": "2026-12-05"
+}

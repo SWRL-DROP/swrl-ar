@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- PLANTER PROJECT CALCULATOR — Wix paste-in (Add Elements > Embed Code > Embed HTML).
+Product data is the same 11-model Millennium Series catalogue as the Planter Spacing Calculator,
+copied verbatim from its published specs on swrl.com. QUOTE: the button links to
+https://www.swrl.com/request-quote?message= (target _top); the message starts with blank lines,
+then a separator line, then the project summary — same pattern as the spacing calculator. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Planter Project Calculator — Sybertech Millennium Planters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#f4f6f1;
+        --surface:#ffffff;
+        --surface-2:#eef3ec;
+        --surface-3:#e6ede3;
+        --ink:#132017;
+        --ink-2:#2c3a30;
+        --muted:#627065;
+        --line:#d9e1d7;
+        --line-strong:#becabe;
+        --green:#166534;
+        --green-bright:#1f8a46;
+        --green-soft:#dcf0de;
+        --green-paint:#2a9d5c;
+        --dark-band:#1d2a20;
+        --ground:#ddd5c2;
+        --ground-2:#cfc4ab;
+        --amber:#92400e;
+        --amber-bg:#fef3c7;
+        --radius:18px;
+        --radius-sm:12px;
+        --shadow:0 12px 32px rgba(19,32,23,.08), 0 2px 8px rgba(19,32,23,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1410;
+          --surface:#171e18;
+          --surface-2:#1e2820;
+          --surface-3:#243026;
+          --ink:#eef5ee;
+          --ink-2:#d3ddd3;
+          --muted:#9aab9d;
+          --line:#2a362c;
+          --line-strong:#3a4a3d;
+          --green:#4ade80;
+          --green-bright:#22c55e;
+          --green-soft:#1a2e1e;
+          --green-paint:#34c06a;
+          --dark-band:#10160f;
+          --ground:#3a352a;
+          --ground-2:#2e2a21;
+          --amber:#fbbf24;
+          --amber-bg:#2a2110;
+          --shadow:0 12px 32px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height:1.5;
+      }
+      a{color:var(--green)}
+      button, input, select{font:inherit}
+      .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+      @media(min-width:720px){.wrap{padding:28px 24px 56px}}
+
+      /* Header */
+      .eyebrow{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+        margin-bottom:10px;
+      }
+      .eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+      .header-top{display:flex;align-items:center;gap:16px}
+      .header-logo{width:84px;height:84px;object-fit:cover;border-radius:18px;flex-shrink:0;display:block}
+      @media(min-width:720px){.header-top{gap:20px}.header-logo{width:104px;height:104px;border-radius:22px}}
+      h1{
+        font-size:clamp(32px,6vw,52px);
+        line-height:.95;letter-spacing:-.03em;font-weight:900;margin:0;max-width:18ch;
+      }
+      h1 span{color:var(--green-bright)}
+      .lede{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:64ch}
+      .lede strong{color:var(--ink-2)}
+
+      /* Presets */
+      .presets{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+      .presets-label{width:100%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .preset{
+        appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+        padding:9px 13px;border-radius:99px;font-size:13.5px;font-weight:600;cursor:pointer;
+      }
+      .preset:hover{border-color:var(--green-bright)}
+      .preset:active{transform:translateY(1px)}
+      .preset b{color:var(--ink)}
+
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);
+      }
+      .card h2{margin:0;font-size:18px;letter-spacing:-.02em}
+      .card h3{margin:0;font-size:14px;letter-spacing:-.01em}
+      .hint{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 0}
+
+      /* ---------- Product selector ---------- */
+      .products{margin-top:22px;padding:20px}
+      @media(min-width:720px){.products{padding:24px}}
+      .prod-group-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+      .prod-group-label:first-of-type{margin-top:14px}
+      .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+      @media(min-width:960px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+      .prod-card{
+        appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--surface);
+        border-radius:14px;padding:0;cursor:pointer;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;
+      }
+      .prod-card:hover{border-color:var(--green-bright)}
+      .prod-card[aria-pressed="true"]{border-color:var(--green-bright);background:var(--green-soft);box-shadow:0 0 0 1px var(--green-bright)}
+      .prod-card .thumb{aspect-ratio:3/2;background:#ffffff;overflow:hidden;flex-shrink:0}
+      .prod-card .thumb img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+      .prod-card .meta{padding:9px 11px 11px}
+      .prod-card b{display:block;font-size:14.5px;line-height:1.25}
+      .prod-card .dims{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+      .prod-card .len{font-size:12px;color:var(--green);font-weight:800;margin-top:3px;font-family:"IBM Plex Mono",monospace}
+
+      .prod-detail{
+        margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+        display:grid;gap:0;overflow:hidden;
+      }
+      @media(min-width:720px){.prod-detail{grid-template-columns:340px 1fr}}
+      .prod-detail .photo{background:#ffffff;min-height:200px}
+      .prod-detail .photo img{width:100%;height:100%;max-height:340px;object-fit:contain;padding:14px;display:block}
+      .prod-detail .info{padding:16px 18px}
+      .prod-detail .info h3{font-size:19px;letter-spacing:-.02em}
+      .prod-detail .best{color:var(--ink-2);font-size:14px;line-height:1.55;margin:6px 0 0;max-width:56ch}
+      .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+      @media(min-width:520px){.spec-grid{grid-template-columns:repeat(3,1fr)}}
+      .spec{background:var(--surface);padding:9px 11px}
+      .spec .k{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .spec .v{font-size:14px;font-weight:800;margin-top:1px}
+      .spec .v small{font-weight:600;color:var(--muted);font-size:12px}
+      .prod-detail .links{margin-top:12px;font-size:13.5px;font-weight:700}
+
+      /* Layout */
+      .grid{display:grid;gap:18px;margin-top:18px}
+      @media(min-width:920px){.grid{grid-template-columns:400px 1fr;align-items:start}}
+
+      .controls{padding:20px}
+      @media(min-width:720px){.controls{padding:24px}}
+      .in-use{
+        display:flex;gap:10px;align-items:center;background:var(--green-soft);border:1px solid var(--line);
+        border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:var(--ink-2);
+      }
+      .in-use img{width:52px;height:40px;object-fit:contain;border-radius:8px;flex-shrink:0;background:#ffffff}
+      .in-use b{color:var(--ink)}
+      .in-use button{margin-left:auto;flex-shrink:0;appearance:none;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
+
+      .field{padding:18px 0;border-top:1px solid var(--line)}
+      .field:first-of-type{border-top:0;padding-top:16px}
+      .field[hidden]{display:none !important}
+      .calc-mode button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+      .calc-mode button[aria-pressed="true"] small{color:rgba(255,255,255,.82)}
+      @media (prefers-color-scheme: dark){.calc-mode button[aria-pressed="true"]{background:#22c55e;color:#0f1410;border-color:#22c55e}.calc-mode button[aria-pressed="true"] small{color:rgba(15,20,16,.75)}}
+      .reverse-note{background:var(--green-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-top:10px}
+      .reverse-note b{color:var(--ink)}
+      .warn-note{background:var(--amber-bg);color:var(--amber);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;font-weight:600;margin-top:10px;display:none}
+      .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+      .field-head label{font-weight:800;font-size:15px;letter-spacing:-.01em}
+      .field-head .sub{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+
+      /* segmented */
+      .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+      .seg button{
+        flex:1;appearance:none;border:0;background:transparent;color:var(--muted);
+        padding:9px 8px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2;
+      }
+      .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12);border:1px solid var(--line)}
+      .seg button small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+      .seg-units{display:grid;grid-template-columns:1fr 1fr}
+      .seg-units button small{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+      @media(min-width:520px){.controls .seg-units{grid-template-columns:repeat(4,1fr)} .controls .seg-units button{padding-left:4px;padding-right:4px;font-size:13px}}
+
+      /* slider + number */
+      .slider-row{display:flex;align-items:center;gap:12px}
+      input[type="range"]{
+        flex:1;appearance:none;-webkit-appearance:none;height:8px;border-radius:99px;
+        background:linear-gradient(to right, var(--green-bright) var(--fill,50%), var(--surface-3) var(--fill,50%));
+        outline-offset:4px;min-width:0;
+      }
+      input[type="range"]::-webkit-slider-thumb{
+        -webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--surface);
+        border:3px solid var(--green-bright);box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:pointer;
+      }
+      input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--green-bright);cursor:pointer}
+      .numbox{display:flex;align-items:center;gap:6px;flex-shrink:0}
+      .numbox input{
+        width:84px;padding:10px 10px;border:1.5px solid var(--line-strong);border-radius:10px;
+        background:var(--surface);color:var(--ink);font-weight:800;font-size:16px;text-align:right;
+        font-family:"IBM Plex Mono", ui-monospace, monospace;
+      }
+      .numbox input:focus{outline:2px solid var(--green-bright);outline-offset:1px;border-color:transparent}
+      .numbox .unit{font-weight:700;color:var(--muted);font-size:14px;min-width:18px}
+      .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:6px;font-family:"IBM Plex Mono",monospace}
+
+      .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .mini label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink-2)}
+      .mini input{
+        width:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);
+        color:var(--ink);font-weight:700;font-family:"IBM Plex Mono",monospace;
+      }
+      .mini input:focus{outline:2px solid var(--green-bright);outline-offset:1px}
+      .mini .u{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+
+      /* Results */
+      .results{overflow:hidden}
+      .result-top{
+        background:var(--dark-band);color:#f2f5f2;padding:22px 20px 18px;position:relative;
+      }
+      @media(min-width:720px){.result-top{padding:26px 24px 20px}}
+      .result-top::after{
+        content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+        background:linear-gradient(90deg,var(--green-bright),var(--green-paint));
+      }
+      .result-label{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#a7b8a9}
+      .big-count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+      .big-count strong{font-size:clamp(48px,9vw,76px);line-height:.95;letter-spacing:-.04em;font-weight:900}
+      .big-count span{font-size:18px;font-weight:700;color:#d7e2d8}
+      .result-sub{color:#b9c7ba;font-size:14px;margin:8px 0 6px;line-height:1.5;max-width:58ch}
+      .verdict{
+        display:inline-flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+        padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;color:#eef5ee;margin-top:8px;max-width:64ch;
+      }
+      .verdict i{width:9px;height:9px;border-radius:50%;background:#4ade80;flex-shrink:0;margin-top:5px}
+      .verdict:has(#verdictText:empty){display:none}
+
+      .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+      @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+      .stat{background:var(--surface);padding:16px}
+      .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+      .stat .v{font-size:22px;font-weight:900;letter-spacing:-.02em;margin-top:3px;font-family:"IBM Plex Mono",monospace}
+      .stat .d{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+      .viz{padding:20px}
+      @media(min-width:720px){.viz{padding:22px 24px}}
+      .viz-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+      .viz-head p{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+
+      /* top-view diagram */
+      .ground{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line-strong);background:var(--ground)}
+      .ground-inner{padding:12px 12px 10px;position:relative}
+      .ground-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+      @media (prefers-color-scheme: dark){.ground-label{color:#b6ad97}}
+      .run-track-wrap{
+        margin-top:10px;border-radius:8px;padding:12px 8px;position:relative;
+        background:var(--ground-2);
+        background-image:radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.4px);background-size:14px 14px;
+      }
+      .lane-track{display:flex;align-items:center;height:40px;gap:0;overflow:hidden}
+      .p-block{
+        background:#14532d;border:1.5px solid #bbf7d0;flex-shrink:1;position:relative;min-width:0;
+        height:20px;align-self:center;border-radius:5px;
+        box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);
+        background-image:radial-gradient(circle at 30% 50%, #4ade80 0 3px, transparent 4px),radial-gradient(circle at 65% 55%, #22c55e 0 3px, transparent 4px),radial-gradient(circle at 50% 40%, #86efac 0 2px, transparent 3px);
+      }
+      .p-block.round{border-radius:99px;height:26px}
+      .p-block.square{border-radius:7px;height:24px}
+      @media (prefers-color-scheme: dark){.p-block{background-color:#166534}}
+      .gap-block{flex-shrink:1;min-width:0}
+      .opening-block{
+        flex-shrink:1;background:repeating-linear-gradient(45deg,#f5c542 0 7px,#222823 7px 14px);border-radius:3px;min-width:6px;
+        height:34px;align-self:center;
+      }
+      .lane-meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--ink-2);font-size:11.5px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+      @media (prefers-color-scheme: dark){.lane-meta{color:#d8d2c0}}
+      .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:600}
+      .legend span{display:inline-flex;align-items:center;gap:6px}
+      .sw{width:16px;height:10px;border-radius:3px;display:inline-block}
+      .sw-planter{width:24px;height:10px}
+      .sw-planter{background:#14532d;border:1.5px solid #86c99a}
+      .sw-ground{background:var(--ground-2);border:1px solid var(--line-strong)}
+      .sw-open{background:repeating-linear-gradient(45deg,#f5c542 0 4px,#222823 4px 8px)}
+      .truncated-note{font-size:12.5px;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:8px 10px;margin-top:12px;font-weight:600;display:none}
+
+      .breakdown{padding:0 20px 20px}
+      @media(min-width:720px){.breakdown{padding:0 24px 24px}}
+      .breakdown h3{margin-bottom:10px}
+      .rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+      .row{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;background:var(--surface);font-size:14px}
+      .row + .row{border-top:1px solid var(--line)}
+      .row span{color:var(--muted)}
+      .row b{font-family:"IBM Plex Mono",monospace;text-align:right}
+      .row.total{background:var(--green-soft);font-weight:800}
+      .row.total span{color:var(--ink-2)}
+
+      .actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 22px}
+      @media(min-width:720px){.actions{padding:0 24px 24px}}
+      .btn{
+        appearance:none;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14.5px;cursor:pointer;
+        display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2;
+      }
+      .btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+      @media (prefers-color-scheme: dark){.btn-primary{background:#22c55e;color:#0f1410;border-color:#22c55e}}
+      .btn-secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong)}
+      .btn:active{transform:translateY(1px)}
+      .copied{font-size:13px;color:var(--green);font-weight:700;align-self:center;display:none}
+
+      .how{margin-top:18px;padding:20px}
+      @media(min-width:720px){.how{padding:22px 24px}}
+      .how-grid{display:grid;gap:14px;margin-top:12px}
+      @media(min-width:720px){.how-grid{grid-template-columns:1fr 1fr}}
+      @media(min-width:1020px){.how-grid{grid-template-columns:repeat(4,1fr)}}
+      .how-item{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface-2)}
+      .how-item b{display:block;font-size:14px;margin-bottom:4px}
+      .how-item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+      .how-item code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:6px;color:var(--ink)}
+      .foot{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6}
+      .foot a{font-weight:700}
+      :focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+    </style>
+    <style>
+      /* Extra rules for this calculator (on top of the shared spacing-calculator styles) */
+      .model-row{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--surface-2)}
+      .model-row .row-top{display:flex;gap:12px;align-items:flex-start}
+      .model-row img.thumb{width:96px;height:72px;object-fit:contain;background:#ffffff;border:1px solid var(--line);border-radius:10px;padding:4px;flex-shrink:0}
+      .model-row .row-info{flex:1;min-width:0}
+      .model-row .row-info label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink-2)}
+      .model-row select{width:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
+      .model-row select:focus{outline:2px solid var(--green-bright);outline-offset:1px}
+      .model-row .row-specs{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.5}
+      .model-row .row-specs b{color:var(--green)}
+      .model-row .qty-wrap{display:flex;gap:10px;margin-top:12px;align-items:flex-end}
+      .model-row .qty-wrap .mini{flex:1}
+      .model-row .per-unit{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;color:var(--ink-2);padding:10px 0}
+      .link-btn{appearance:none;background:none;border:0;color:var(--green);font-weight:700;cursor:pointer;padding:10px 0 0;font-size:13.5px;text-align:left}
+      .link-btn:hover{text-decoration:underline}
+      .remove-btn{appearance:none;background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;padding:0;font-size:12.5px}
+      .remove-btn:hover{color:#b91c1c}
+      .refill{margin:0 20px 20px;border:1px solid var(--line);background:var(--green-soft);border-radius:12px;padding:14px 16px}
+      @media(min-width:720px){.refill{margin:0 24px 24px}}
+      .refill h3{margin:0 0 6px;font-size:15px}
+      .refill p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+      .refill .refill-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+      .refill .big-days{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+      .mini select{width:100%;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700}
+      .mini select:focus{outline:2px solid var(--green-bright);outline-offset:1px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-top">
+          <!-- LOGO: Measuring-tape header logo from Wix Media, URL supplied by Dean 2026-11-03 -->
+          <img class="header-logo" src="https://static.wixstatic.com/media/d478b2_3eec89e9dce24b54a6da45368f683b05~mv2.png" onerror="this.style.display='none'" alt="Olive calculator with a row of small planters above a measuring tape on its display">
+          <div>
+            <div class="eyebrow">Sybertech · Millennium Series</div>
+            <h1>Planter Project <span>Calculator</span></h1>
+          </div>
+        </div>
+        <p class="lede">Planning a streetscape, patio, entrance or parklet? Pick your Millennium self-watering planters and quantities and get the <strong>real project totals</strong> — water reservoir, soil, rock wool and filled weight — plus an estimate of how long between refills. Or flip to reverse: enter the length of your space and find <strong>how many planters fit</strong>.</p>
+
+        <div class="presets" aria-label="Quick scenarios">
+          <span class="presets-label">Try a scenario</span>
+          <button class="preset" type="button" data-preset="patio"><b>Patio set</b> · 6 × 48″ Flat End</button>
+          <button class="preset" type="button" data-preset="streetscape"><b>Streetscape run</b> · 20 × 54″ Rect</button>
+          <button class="preset" type="button" data-preset="entrance"><b>Entrance pair</b> · 2 × 42″ Round</button>
+          <button class="preset" type="button" data-preset="mixed"><b>Mixed order</b> · 12 × 54″ Rect + 8 × 36″ Round</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- CONTROLS -->
+        <section class="card controls" aria-label="Calculator settings">
+          <h2>1 · Your project</h2>
+          <p class="hint">Pick a planter, set a quantity — add a second model for a mixed order. Totals update instantly.</p>
+
+          <div class="field" style="border-top:0">
+            <div class="field-head"><label>What do you want to solve for?</label><span class="sub">Calculator mode</span></div>
+            <div class="seg calc-mode" role="group" aria-label="Calculation mode">
+              <button type="button" id="modeTotals" aria-pressed="true">Project totals<small>I know the models and quantities</small></button>
+              <button type="button" id="modeReverse" aria-pressed="false">How many fit my space?<small>I know the length — find the count</small></button>
+            </div>
+            <p class="hint" id="modeHint">Totals mode: enter quantities and get reservoir, soil, rock wool and filled weight.</p>
+          </div>
+
+          <div id="totalsFields">
+            <div class="model-row" id="modelRow1">
+              <div class="row-top">
+                <!-- PHOTO SLOT: Model 1 photo (set automatically from the selected product) --><img class="thumb" id="rowPhoto1" src="https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png" alt="54 inch Rectangular self-watering planter">
+                <div class="row-info">
+                  <label for="modelSelect1">Model 1</label>
+                  <select id="modelSelect1"></select>
+                  <div class="row-specs" id="rowSpecs1"></div>
+                </div>
+              </div>
+              <div class="qty-wrap">
+                <div class="mini">
+                  <label for="qtyInput1">Quantity</label>
+                  <input type="number" id="qtyInput1" value="10" min="0" max="999" step="1" inputmode="numeric">
+                </div>
+                <div class="mini">
+                  <label>Per planter</label>
+                  <div class="per-unit" id="rowPerUnit1"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-row" id="modelRow2" hidden>
+              <div class="row-top">
+                <!-- PHOTO SLOT: Model 2 photo (set automatically from the selected product) --><img class="thumb" id="rowPhoto2" src="https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png" alt="36 inch Round self-watering planter">
+                <div class="row-info">
+                  <label for="modelSelect2">Model 2</label>
+                  <select id="modelSelect2"></select>
+                  <div class="row-specs" id="rowSpecs2"></div>
+                </div>
+              </div>
+              <div class="qty-wrap">
+                <div class="mini">
+                  <label for="qtyInput2">Quantity</label>
+                  <input type="number" id="qtyInput2" value="8" min="0" max="999" step="1" inputmode="numeric">
+                </div>
+                <div class="mini">
+                  <label>Per planter</label>
+                  <div class="per-unit" id="rowPerUnit2"></div>
+                </div>
+              </div>
+              <div style="text-align:right;margin-top:8px"><button class="remove-btn" type="button" id="removeRow2Btn">Remove second model ✕</button></div>
+            </div>
+
+            <button class="link-btn" type="button" id="addModelBtn">+ Add another model (mixed order)</button>
+          </div>
+
+          <div id="reverseFields" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="revLengthInput">Length of your space</label>
+                <span class="sub">One continuous run</span>
+              </div>
+              <div class="seg seg-units" role="group" aria-label="Distance units">
+                <button type="button" id="revUnitM" aria-pressed="true">Metres<small>m</small></button>
+                <button type="button" id="revUnitFt" aria-pressed="false">Feet<small>ft</small></button>
+              </div>
+              <div class="slider-row" style="margin-top:12px">
+                <input type="range" id="revLengthRange" min="5" max="500" step="1" value="30" aria-label="Length of space slider">
+                <div class="numbox">
+                  <input type="number" id="revLengthInput" value="30" min="0" step="any" inputmode="decimal">
+                  <span class="unit" id="revLengthUnitLabel">m</span>
+                </div>
+              </div>
+              <div class="ticks"><span data-rev-tick-min>5 m</span><span data-rev-tick-max>500 m</span></div>
+            </div>
+            <div class="field">
+              <div class="two-col">
+                <div class="mini">
+                  <label for="revGapInput">Gap between planters</label>
+                  <input type="number" id="revGapInput" value="1" min="0" step="0.25" inputmode="decimal">
+                  <div class="u" data-rev-gap-unit>metres, edge to edge</div>
+                </div>
+                <div class="mini">
+                  <label for="revModelSelect">Model</label>
+                  <select id="revModelSelect"></select>
+                </div>
+              </div>
+              <p class="hint" id="revHint"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="dailyInput">Water use per planter per day</label>
+              <span class="sub">Your assumption</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="dailyRange" min="0.5" max="20" step="0.5" value="3" aria-label="Water use per day slider">
+              <div class="numbox">
+                <input type="number" id="dailyInput" value="3" min="0.5" max="50" step="0.5" inputmode="decimal">
+                <span class="unit">L/day</span>
+              </div>
+            </div>
+            <div class="ticks"><span>0.5 L</span><span>20 L</span></div>
+            <p class="hint">How much water you expect each planter to use in a day. The refill estimate is worked out from the reservoir size and this number — it is an estimate, not a promise. Hot, sunny and windy sites use more water; shaded or cool sites use less.</p>
+          </div>
+        </section>
+
+        <!-- RESULTS -->
+        <section class="card results" aria-label="Results">
+          <div class="result-top">
+            <div class="result-label" id="resultLabel">Total planters</div>
+            <div class="big-count" aria-live="polite">
+              <strong id="bigCount">—</strong>
+              <span id="bigCountLabel">planters total</span>
+            </div>
+            <p class="result-sub" id="resultSub"></p>
+            <div class="verdict"><i></i><span id="verdictText"></span></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="k">Total reservoir</div><div class="v" id="statRes">—</div><div class="d" id="statResD">Water storage, all planters</div></div>
+            <div class="stat"><div class="k">Total soil</div><div class="v" id="statSoil">—</div><div class="d">Soil to fill every planter</div></div>
+            <div class="stat"><div class="k">Total rock wool</div><div class="v" id="statRock">—</div><div class="d" id="statRockD">Filter-column pieces</div></div>
+            <div class="stat"><div class="k">Total filled weight</div><div class="v" id="statWeight">—</div><div class="d" id="statWeightD">Planters + soil + water</div></div>
+          </div>
+
+          <div class="refill" id="refillBox">
+            <h3>How often to refill — estimate</h3>
+            <p><span class="big-days" id="refillText">—</span></p>
+            <p class="refill-note" id="refillNote">Estimate only, based on the water-use figure you entered. Actual use depends on plants, sun, wind and temperature. Sybertech's published guidance: some planters go up to a month between reservoir fills.</p>
+          </div>
+
+          <div class="breakdown">
+            <h3>Breakdown</h3>
+            <div class="rows" id="breakdownRows"></div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" id="quoteBtn" href="https://www.swrl.com/request-quote" target="_top">✉ Request a quote for this project</a>
+            <button class="btn btn-secondary" type="button" id="copyBtn">Copy summary</button>
+            <span class="copied" id="copiedMsg">Copied ✓</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="card how" aria-label="How the totals work">
+        <h2>How the totals work</h2>
+        <div class="how-grid">
+          <div class="how-item">
+            <b>Project totals</b>
+            <p>Every figure is the published spec for that model × your quantity. Reservoir in litres (and US gallons), soil in cubic feet, rock wool in pieces, filled weight in pounds and kilograms.</p>
+          </div>
+          <div class="how-item">
+            <b>Refill estimate</b>
+            <p>Days between fills = <code>reservoir litres ÷ litres used per day</code>, capped at a month — the published guidance is that some planters go up to a month between fills. Shown as a range because real water use varies with plants and weather.</p>
+          </div>
+          <div class="how-item">
+            <b>How many fit my space?</b>
+            <p>Count = <code>⌊ (length + gap) ÷ (planter + gap) ⌋</code>. Planters are placed at your gap until the next one wouldn't fit; whatever is left over is shown in the breakdown.</p>
+          </div>
+          <div class="how-item">
+            <b>Mixed orders</b>
+            <p>Add a second model for a mixed order — totals add up across both models, and the refill estimate uses the smallest reservoir, so the most frequent refill sets the schedule.</p>
+          </div>
+        </div>
+        <p class="foot">All dimensions, reservoir and soil figures are the published specs for each Millennium Series model — see the product pages at <a href="https://www.swrl.com/self-watering-planters-and-baskets" target="_blank" rel="noopener">swrl.com/self-watering-planters-and-baskets</a> for more info. Planning a project? Sybertech Waste Reduction Ltd. supplies self-watering reservoir planters across Canada and the USA - contact us at <a href="mailto:sales@swrl.com">sales@swrl.com</a> or toll free at 1-888-888-7975.</p>
+      </section>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var M_TO_FT = 3.28084;
+        var IN_TO_M = 0.0254;
+        var LB_TO_KG = 0.45359237;
+
+        var PRODUCTS = [
+          
+/* PHOTO SLOT: 54″ Rectangular (rect54) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"rect54", group:"rect", name:"54″ Rectangular", dims:"54″L × 26″W × 21″H", dimsMetric:"137 × 66 × 53 cm", lenIn:54, reservoirL:189.80, reservoirGal:50.15, soil:8.6, emptyLb:56, filledLb:645.6, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/54-inch-rectangular", best:"The longest single unit in the line — fewest pieces to buy, place and fill on long streetscape, patio and barrier runs." },
+          
+/* PHOTO SLOT: 48″ Divider (divider48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"divider48", group:"rect", name:"48″ Divider", dims:"48.7″L × 17.8″W × 22″H", dimsMetric:"124 × 45 × 56 cm", lenIn:48.7, reservoirL:36.79, reservoirGal:9.72, soil:2.40, emptyLb:47.5, filledLb:176.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_609801859f3342b8928c35608007f08e~mv2.png", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-divider", best:"Slim divider profile built for medians and for separating lanes, zones and seating areas where width is tight." },
+          
+/* PHOTO SLOT: 48″ Flat End (flatend48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"flatend48", group:"rect", name:"48″ Flat End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:79.49, reservoirGal:21.04, soil:3.96, emptyLb:54, filledLb:308.4, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_ed10c09293b74fe6a61b4db6391dcb86~mv2.jpg", contain:true, shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-flat-end", best:"Flat ends butt directly against the next planter, so a run can read as one near-continuous planter wall." },
+          
+/* PHOTO SLOT: 48″ Round End (roundend48) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"roundend48", group:"rect", name:"48″ Round End", dims:"48″L × 20″W × 23″H", dimsMetric:"122 × 51 × 58 cm", lenIn:48, reservoirL:74.46, reservoirGal:19.67, soil:3.72, emptyLb:48, filledLb:286.5, rockWool:9, img:"https://static.wixstatic.com/media/d478b2_612b414a8c834ed0942dcff9e28edff7~mv2.jpg", shape:"rect", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/48-inch-round-end", best:"Same 48″ footprint as the Flat End, with rounded ends that soften corners at crossings, gateways and entrances." },
+          
+/* PHOTO SLOT: 42″ Round (round42) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round42", group:"round", name:"42″ Round", dims:"42″ dia. × 30″H", dimsMetric:"107 dia. × 76 cm", lenIn:42, reservoirL:187.30, reservoirGal:49.48, soil:13.9, emptyLb:69, filledLb:759.1, rockWool:18, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/42-inch-round", best:"The largest round — a statement planter for entrances and plazas, with soil volume for shrubs and small trees." },
+          
+/* PHOTO SLOT: 36″ Round (round36) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round36", group:"round", name:"36″ Round", dims:"36″ dia. × 24″H", dimsMetric:"91 dia. × 61 cm", lenIn:36, reservoirL:137.60, reservoirGal:36.35, soil:7.50, emptyLb:46, filledLb:498.7, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-round", best:"The workhorse round planter — streetscapes, corners and curb bump-outs." },
+          
+/* PHOTO SLOT: 36″ Bowl Planter (bowl36) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"bowl36", group:"round", name:"36″ Bowl Planter", dims:"36″ dia. × 23.6″H", dimsMetric:"91 dia. × 60 cm", lenIn:36, reservoirL:52.62, reservoirGal:13.91, soil:5.5, emptyLb:45.5, filledLb:271.5, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_aa48095eafa94b87a3f62a4269f74d52~mv2.jpg", contain:true, shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/36-inch-bowl-planter", best:"A wide bowl on a raised base — strong presence at entrances and on patios without a tall profile." },
+          
+/* PHOTO SLOT: 34″ Square (square34) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"square34", group:"round", name:"34″ Square", dims:"34″L × 34″W × 26″H", dimsMetric:"86 × 86 × 66 cm", lenIn:34, reservoirL:156.00, reservoirGal:41.28, soil:6.40, emptyLb:62, filledLb:533.9, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_0dd7da00daa24b30bfaaa3fa5de676dd~mv2.png", shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/34%22-square", best:"Big square footprint with a large reservoir — boardwalks, plazas and anywhere a substantial single planter is wanted." },
+          
+/* PHOTO SLOT: 33″ Conical (conical33) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"conical33", group:"round", name:"33″ Conical", dims:"33″ dia. × 24″H", dimsMetric:"84 dia. × 61 cm", lenIn:33, reservoirL:49.90, reservoirGal:13.20, soil:3.25, emptyLb:37, filledLb:212, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_92bf5682236844efa7829f519d4da2ae~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/33-inch-conical", best:"Classic tapered-pot shape that suits traditional streetscapes, entrances and patios." },
+          
+/* PHOTO SLOT: 30″ Round (round30) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"round30", group:"round", name:"30″ Round", dims:"30″ dia. × 20″H", dimsMetric:"76 dia. × 51 cm", lenIn:30, reservoirL:95.56, reservoirGal:25.24, soil:3.82, emptyLb:29, filledLb:315.6, rockWool:12, img:"https://static.wixstatic.com/media/d478b2_cfebdcaad48b417ca9f64335aec13308~mv2.png", shape:"round", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/30-inch-round", best:"Compact round for tighter frontages, cafés and residential-style streetscaping." },
+          
+/* PHOTO SLOT: 20″ Square (square20) -- Photo pre-filled from the product's swrl.com page -- to use a Wix Media photo instead, replace the URL after img: with your Wix URL, keeping the quotes. */
+{ id:"square20", group:"round", name:"20″ Square", dims:"20″L × 20″W × 23″H", dimsMetric:"51 × 51 × 58 cm", lenIn:20, reservoirL:28.00, reservoirGal:7.40, soil:1.03, emptyLb:18, filledLb:100.3, rockWool:3, img:"https://static.wixstatic.com/media/d478b2_314bf8745ae04d8ea6a50c752152c4f7~mv2.jpg", contain:true, shape:"square", url:"https://www.swrl.com/self-watering-planters-and-baskets-products/20-inch-square", best:"Small square accent planter — doorways, steps and filling short gaps in a run." },
+          
+          
+          
+        ];
+
+        var state = {
+          mode: "totals",
+          rows: [
+            { productId: "rect54", qty: 10, active: true },
+            { productId: "round36", qty: 8, active: false }
+          ],
+          dailyL: 3,
+          revUnit: "m",
+          revLengthM: 30,
+          revGapM: 1,
+          revProductId: "rect54"
+        };
+
+        function productById(id){
+          for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id === id) return PRODUCTS[i];
+          return PRODUCTS[0];
+        }
+
+        function $(id){ return document.getElementById(id); }
+        var els = {
+          bigCount: $("bigCount"), bigCountLabel: $("bigCountLabel"), resultSub: $("resultSub"),
+          resultLabel: $("resultLabel"), verdictText: $("verdictText"),
+          statRes: $("statRes"), statResD: $("statResD"),
+          statSoil: $("statSoil"), statRock: $("statRock"), statRockD: $("statRockD"),
+          statWeight: $("statWeight"), statWeightD: $("statWeightD"),
+          refillText: $("refillText"), refillNote: $("refillNote"),
+          breakdownRows: $("breakdownRows"), quoteBtn: $("quoteBtn"),
+          copyBtn: $("copyBtn"), copiedMsg: $("copiedMsg"), modeHint: $("modeHint"),
+          revHint: $("revHint")
+        };
+
+        function fmtNum(v, d){
+          return v.toLocaleString("en-CA",{minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+        }
+        function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+        function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+        function toDisplay(m){ return state.revUnit === "m" ? m : m * M_TO_FT; }
+        function fromDisplay(v){ return state.revUnit === "m" ? v : v / M_TO_FT; }
+        function fmtLen(m, digits){
+          var v = toDisplay(m);
+          var d = (digits != null) ? digits : (v >= 100 ? 0 : (v >= 10 ? 1 : 2));
+          return v.toLocaleString("en-CA",{minimumFractionDigits:d, maximumFractionDigits:d}) + " " + state.revUnit;
+        }
+
+        /* ---------- model dropdowns ---------- */
+        function fillSelect(sel, selectedId){
+          sel.innerHTML = "";
+          PRODUCTS.forEach(function(p){
+            var o = document.createElement("option");
+            o.value = p.id;
+            o.textContent = p.name + " — " + p.dims;
+            if(p.id === selectedId) o.selected = true;
+            sel.appendChild(o);
+          });
+        }
+        function syncRow(rowNo){
+          var r = state.rows[rowNo - 1];
+          var p = productById(r.productId);
+          var photo = $("rowPhoto" + rowNo), specs = $("rowSpecs" + rowNo), perUnit = $("rowPerUnit" + rowNo);
+          photo.src = p.img;
+          photo.alt = p.name + " — Millennium Series self-watering planter";
+          specs.innerHTML = "<b>" + esc(p.dims) + "</b> · " + esc(p.dimsMetric) +
+            "<br>Reservoir " + fmtNum(p.reservoirL, p.reservoirL % 1 ? 2 : 0) + " L (" + p.reservoirGal + " US gal) · Soil " + p.soil + " ft³ · Rock wool " + p.rockWool + " pieces";
+          perUnit.textContent = fmtNum(p.reservoirL, p.reservoirL % 1 ? 2 : 0) + " L · " + p.soil + " ft³ · " + fmtNum(p.filledLb, p.filledLb % 1 ? 1 : 0) + " lb filled";
+        }
+        function syncModelRows(){
+          fillSelect($("modelSelect1"), state.rows[0].productId);
+          fillSelect($("modelSelect2"), state.rows[1].productId);
+          fillSelect($("revModelSelect"), state.revProductId);
+          syncRow(1); syncRow(2);
+          $("modelRow2").hidden = !state.rows[1].active;
+          $("addModelBtn").style.display = state.rows[1].active ? "none" : "";
+        }
+        function syncMode(){
+          var isReverse = state.mode === "reverse";
+          $("modeTotals").setAttribute("aria-pressed", isReverse ? "false" : "true");
+          $("modeReverse").setAttribute("aria-pressed", isReverse ? "true" : "false");
+          $("totalsFields").hidden = isReverse;
+          $("reverseFields").hidden = !isReverse;
+          if(els.modeHint){
+            els.modeHint.textContent = isReverse
+              ? "Reverse mode: set the length of your space, the gap and the model — the calculator finds how many planters fit."
+              : "Totals mode: enter quantities and get reservoir, soil, rock wool and filled weight.";
+          }
+        }
+        function paintRange(r){
+          var pct = (r.value - r.min) / (r.max - r.min) * 100;
+          r.style.setProperty("--fill", pct + "%");
+        }
+        function syncReverseControls(){
+          $("revUnitM").setAttribute("aria-pressed", state.revUnit === "m" ? "true" : "false");
+          $("revUnitFt").setAttribute("aria-pressed", state.revUnit === "ft" ? "true" : "false");
+          var range = $("revLengthRange");
+          if(state.revUnit === "m"){ range.min = 5; range.max = 500; range.step = 1; }
+          else { range.min = 15; range.max = 1650; range.step = 5; }
+          range.value = clamp(toDisplay(state.revLengthM), parseFloat(range.min), parseFloat(range.max));
+          $("revLengthInput").value = Math.round(toDisplay(state.revLengthM) * 10) / 10;
+          $("revLengthUnitLabel").textContent = state.revUnit;
+          $("revGapInput").value = Math.round(toDisplay(state.revGapM) * 100) / 100;
+          document.querySelector("[data-rev-gap-unit]").textContent = state.revUnit === "m" ? "metres, edge to edge" : "feet, edge to edge";
+          document.querySelector("[data-rev-tick-min]").textContent = state.revUnit === "m" ? "5 m" : "15 ft";
+          document.querySelector("[data-rev-tick-max]").textContent = state.revUnit === "m" ? "500 m" : "1,650 ft";
+          paintRange(range); paintRange($("dailyRange"));
+        }
+
+        /* ---------- refill estimate ---------- */
+        function refillEstimate(p, dailyL){
+          if(!(dailyL > 0)) return { text: "—", days: null };
+          var days = p.reservoirL / dailyL;
+          if(days >= 30) return { text: "up to about a month", days: days };
+          var lo = Math.max(1, Math.round(days * 0.75));
+          var hi = Math.min(30, Math.round(days * 1.25));
+          if(lo === hi) return { text: "about " + lo + (lo === 1 ? " day" : " days"), days: days };
+          return { text: "about " + lo + "–" + hi + " days", days: days };
+        }
+
+        /* ---------- core math ---------- */
+        function calcTotals(){
+          var lines = [];
+          var t = { n:0, resL:0, resGal:0, soil:0, rock:0, filledLb:0 };
+          state.rows.forEach(function(r){
+            if(!r.active) return;
+            var p = productById(r.productId);
+            var q = Math.max(0, Math.round(r.qty) || 0);
+            if(q === 0) return;
+            lines.push({ p:p, q:q });
+            t.n += q;
+            t.resL += q * p.reservoirL;
+            t.resGal += q * p.reservoirGal;
+            t.soil += q * p.soil;
+            t.rock += q * p.rockWool;
+            t.filledLb += q * p.filledLb;
+          });
+          t.filledKg = t.filledLb * LB_TO_KG;
+          return { lines:lines, t:t };
+        }
+        function calcReverse(){
+          var p = productById(state.revProductId);
+          var P = p.lenIn * IN_TO_M;
+          var L = state.revLengthM, G = state.revGapM;
+          var n = 0, leftover = L;
+          if(L >= P){
+            n = Math.floor((L + G) / (P + G) + 1e-9);
+            var occ = n * P + (n - 1) * G;
+            leftover = Math.max(0, L - occ);
+          }
+          return {
+            p:p, P:P, n:n, leftover:leftover,
+            resL: n * p.reservoirL, resGal: n * p.reservoirGal,
+            soil: n * p.soil, rock: n * p.rockWool,
+            filledLb: n * p.filledLb, filledKg: n * p.filledLb * LB_TO_KG
+          };
+        }
+
+        /* ---------- main update ---------- */
+        var lastSummary = "";
+        function update(){
+          var dailyL = state.dailyL;
+
+          if(state.mode === "reverse"){
+            var r = calcReverse();
+            var p = r.p;
+            var est = refillEstimate(p, dailyL);
+
+            if(els.resultLabel) els.resultLabel.textContent = "Planters that fit";
+            els.bigCount.textContent = fmtNum(r.n);
+            els.bigCountLabel.textContent = r.n === 1 ? "planter fits" : "planters fit";
+            els.resultSub.textContent = r.n > 0
+              ? "In " + fmtLen(state.revLengthM) + " of space at a " + fmtLen(state.revGapM) + " gap, using the " + p.name + " (" + p.dims + ")."
+              : "No " + p.name + " fits in " + fmtLen(state.revLengthM) + " — pick a smaller planter, shrink the gap, or lengthen the space.";
+            els.verdictText.textContent = r.n > 0
+              ? fmtNum(r.n) + " planters at a " + fmtLen(state.revGapM) + " gap, with " + fmtLen(r.leftover, 2) + " left over at the end."
+              : "The space is shorter than one planter — a smaller model or a longer run is needed.";
+            if(els.revHint){
+              els.revHint.textContent = r.n > 0
+                ? "That's " + fmtNum(r.n) + " × " + p.name + " at " + fmtLen(state.revGapM) + " gaps. Leftover at the end: " + fmtLen(r.leftover, 2) + "."
+                : "";
+            }
+
+            els.statRes.textContent = fmtNum(r.resL) + " L";
+            els.statResD.textContent = fmtNum(r.resGal, 1) + " US gal total";
+            els.statSoil.textContent = fmtNum(r.soil, 1) + " ft³";
+            els.statRock.textContent = fmtNum(r.rock) + " pcs";
+            els.statRockD.textContent = p.rockWool + " pieces per planter";
+            els.statWeight.textContent = fmtNum(r.filledLb) + " lb";
+            els.statWeightD.textContent = "≈ " + fmtNum(r.filledKg) + " kg filled";
+
+            els.refillText.textContent = est.text + " between fills";
+            els.refillNote.textContent = "Estimate only, at " + dailyL + " L used per planter per day (your assumption). Actual use depends on plants, sun, wind and temperature. Sybertech's published guidance: some planters go up to a month between reservoir fills.";
+
+            var rows = [];
+            rows.push(["Model", p.name + " — " + p.dims]);
+            rows.push(["Length of space", fmtLen(state.revLengthM)]);
+            rows.push(["Gap between planters", fmtLen(state.revGapM)]);
+            rows.push(["Planter footprint", p.lenIn + "″ (" + r.P.toFixed(2) + " m)"]);
+            if(r.n > 0){
+              rows.push(["Planters that fit", fmtNum(r.n)]);
+              rows.push(["Leftover at the end", fmtLen(r.leftover, 2)]);
+              rows.push(["Total reservoir capacity", fmtNum(r.n) + " × " + fmtNum(p.reservoirL, p.reservoirL % 1 ? 2 : 0) + " L = " + fmtNum(r.resL) + " L"]);
+              rows.push(["Total soil capacity", fmtNum(r.n) + " × " + p.soil + " ft³ = " + fmtNum(r.soil, 1) + " ft³"]);
+              rows.push(["Total rock wool", fmtNum(r.n) + " × " + p.rockWool + " pieces = " + fmtNum(r.rock) + " pieces"]);
+              rows.push(["Total weight, filled", "≈ " + fmtNum(r.filledLb) + " lb (" + fmtNum(r.filledKg) + " kg)"]);
+              rows.push(["Refill estimate (at " + dailyL + " L/day)", est.text + " between fills"]);
+            }
+            rows.push(["Suggested spares (damage cover)", "+ " + Math.max(1, Math.ceil(r.n * 0.03))]);
+            var html = rows.map(function(row){ return '<div class="row"><span>' + row[0] + '</span><b>' + row[1] + '</b></div>'; }).join("");
+            if(r.n > 0) html += '<div class="row total"><span>Total planters that fit</span><b>' + fmtNum(r.n) + '</b></div>';
+            els.breakdownRows.innerHTML = html;
+
+            var lines = [
+              "Planter Calculation — How many fit my space?",
+              "Planter: " + p.name + " (" + p.dims + ")",
+              "Length of space: " + fmtLen(state.revLengthM),
+              "Gap between planters: " + fmtLen(state.revGapM),
+              "PLANTERS THAT FIT: " + r.n,
+              "Total reservoir capacity: " + fmtNum(r.resL) + " L (" + fmtNum(r.resGal, 1) + " US gal)",
+              "Total soil: " + fmtNum(r.soil, 1) + " ft³",
+              "Total rock wool: " + fmtNum(r.rock) + " pieces (" + p.rockWool + " per planter)",
+              "Total filled weight: " + fmtNum(r.filledLb) + " lb (" + fmtNum(r.filledKg) + " kg)",
+              "Refill estimate (at " + dailyL + " L/planter/day): " + est.text + " between fills (estimate only)",
+              "Product page: " + p.url
+            ];
+            lastSummary = lines.join("\n");
+            els.quoteBtn.href = "https://www.swrl.com/request-quote?message=" + encodeURIComponent("\n\n\n----------------------------------------\n" + lastSummary);
+            els.quoteBtn.textContent = "✉ Request a quote — " + fmtNum(r.n) + " planters";
+            return;
+          }
+
+          // ----- TOTALS mode -----
+          var c = calcTotals();
+          var t = c.t;
+
+          if(els.resultLabel) els.resultLabel.textContent = "Total planters";
+          els.bigCount.textContent = fmtNum(t.n);
+          els.bigCountLabel.textContent = t.n === 1 ? "planter total" : "planters total";
+          els.resultSub.textContent = c.lines.length > 0
+            ? c.lines.map(function(l){ return fmtNum(l.q) + " × " + l.p.name; }).join(" + ") + "."
+            : "Pick a model and enter a quantity to see your project totals.";
+          els.verdictText.textContent = t.n > 0
+            ? "That's " + fmtNum(t.resL) + " litres of water storage and " + fmtNum(t.soil, 1) + " ft³ of soil for the whole project."
+            : "No planters entered yet.";
+
+          els.statRes.textContent = fmtNum(t.resL) + " L";
+          els.statResD.textContent = fmtNum(t.resGal, 1) + " US gal total";
+          els.statSoil.textContent = fmtNum(t.soil, 1) + " ft³";
+          els.statRock.textContent = fmtNum(t.rock) + " pcs";
+          els.statRockD.textContent = c.lines.length > 0 ? c.lines.map(function(l){ return l.p.rockWool + " per " + l.p.name; }).join(" · ") : "Filter-column pieces";
+          els.statWeight.textContent = fmtNum(t.filledLb) + " lb";
+          els.statWeightD.textContent = "≈ " + fmtNum(t.filledKg) + " kg filled";
+
+          var minDays = null, minEst = null;
+          c.lines.forEach(function(l){
+            var e = refillEstimate(l.p, dailyL);
+            if(e.days != null && (minDays == null || e.days < minDays)){ minDays = e.days; minEst = e; }
+          });
+          els.refillText.textContent = minEst ? minEst.text + " between fills" : "—";
+          els.refillNote.textContent = "Estimate only, at " + dailyL + " L used per planter per day (your assumption). " +
+            (c.lines.length > 1 ? "With a mixed order the smallest reservoir sets the schedule — refill the whole project when the smallest one runs low. " : "") +
+            "Actual use depends on plants, sun, wind and temperature. Sybertech's published guidance: some planters go up to a month between reservoir fills.";
+
+          var rows = [];
+          c.lines.forEach(function(l){
+            var e = refillEstimate(l.p, dailyL);
+            rows.push([fmtNum(l.q) + " × " + l.p.name, l.p.dims]);
+            rows.push(["Reservoir — " + l.p.name, fmtNum(l.q) + " × " + fmtNum(l.p.reservoirL, l.p.reservoirL % 1 ? 2 : 0) + " L = " + fmtNum(l.q * l.p.reservoirL) + " L"]);
+            rows.push(["Soil — " + l.p.name, fmtNum(l.q) + " × " + l.p.soil + " ft³ = " + fmtNum(l.q * l.p.soil, 1) + " ft³"]);
+            rows.push(["Rock wool — " + l.p.name, fmtNum(l.q) + " × " + l.p.rockWool + " = " + fmtNum(l.q * l.p.rockWool) + " pieces"]);
+            rows.push(["Refill — " + l.p.name, e.text + " between fills (at " + dailyL + " L/day)"]);
+          });
+          if(c.lines.length > 1){
+            rows.push(["TOTAL reservoir capacity", fmtNum(t.resL) + " L (" + fmtNum(t.resGal, 1) + " US gal)"]);
+            rows.push(["TOTAL soil capacity", fmtNum(t.soil, 1) + " ft³"]);
+            rows.push(["TOTAL rock wool", fmtNum(t.rock) + " pieces"]);
+            rows.push(["TOTAL weight, filled", "≈ " + fmtNum(t.filledLb) + " lb (" + fmtNum(t.filledKg) + " kg)"]);
+          } else if(c.lines.length === 1){
+            var l0 = c.lines[0];
+            rows.push(["Total weight, filled", "≈ " + fmtNum(t.filledLb) + " lb (" + fmtNum(t.filledKg) + " kg)"]);
+          }
+          rows.push(["Suggested spares (damage cover)", "+ " + Math.max(1, Math.ceil(t.n * 0.03))]);
+          var html = rows.map(function(row){ return '<div class="row"><span>' + row[0] + '</span><b>' + row[1] + '</b></div>'; }).join("");
+          if(t.n > 0){
+            html += '<div class="row total"><span>Total to order (incl. spares)</span><b>' + fmtNum(t.n + Math.max(1, Math.ceil(t.n * 0.03))) + '</b></div>';
+            html += '<div class="row"><span>Total planters for the project itself</span><b>' + fmtNum(t.n) + '</b></div>';
+          }
+          els.breakdownRows.innerHTML = html;
+
+          var lines = ["Planter Project — Totals"];
+          c.lines.forEach(function(l){
+            lines.push(fmtNum(l.q) + " × " + l.p.name + " (" + l.p.dims + ")");
+          });
+          lines.push("TOTAL PLANTERS: " + t.n);
+          lines.push("Total reservoir capacity: " + fmtNum(t.resL) + " L (" + fmtNum(t.resGal, 1) + " US gal)");
+          lines.push("Total soil: " + fmtNum(t.soil, 1) + " ft³");
+          lines.push("Total rock wool: " + fmtNum(t.rock) + " pieces");
+          lines.push("Total filled weight: " + fmtNum(t.filledLb) + " lb (" + fmtNum(t.filledKg) + " kg)");
+          lines.push("Refill estimate (at " + dailyL + " L/planter/day): " + (minEst ? minEst.text : "—") + " between fills (estimate only)");
+          c.lines.forEach(function(l){ lines.push("Product page (" + l.p.name + "): " + l.p.url); });
+          lastSummary = lines.join("\n");
+          els.quoteBtn.href = "https://www.swrl.com/request-quote?message=" + encodeURIComponent("\n\n\n----------------------------------------\n" + lastSummary);
+          els.quoteBtn.textContent = "✉ Request a quote — " + fmtNum(t.n) + " planters";
+        }
+
+        /* ---------- events ---------- */
+        $("modeTotals").addEventListener("click", function(){ if(state.mode !== "totals"){ state.mode = "totals"; syncMode(); update(); } });
+        $("modeReverse").addEventListener("click", function(){ if(state.mode !== "reverse"){ state.mode = "reverse"; syncMode(); update(); } });
+
+        $("modelSelect1").addEventListener("change", function(){ state.rows[0].productId = $("modelSelect1").value; syncRow(1); update(); });
+        $("modelSelect2").addEventListener("change", function(){ state.rows[1].productId = $("modelSelect2").value; syncRow(2); update(); });
+        $("revModelSelect").addEventListener("change", function(){ state.revProductId = $("revModelSelect").value; update(); });
+
+        $("qtyInput1").addEventListener("input", function(){
+          var v = parseInt($("qtyInput1").value, 10);
+          state.rows[0].qty = isNaN(v) ? 0 : clamp(v, 0, 999);
+          update();
+        });
+        $("qtyInput2").addEventListener("input", function(){
+          var v = parseInt($("qtyInput2").value, 10);
+          state.rows[1].qty = isNaN(v) ? 0 : clamp(v, 0, 999);
+          update();
+        });
+
+        $("addModelBtn").addEventListener("click", function(){
+          state.rows[1].active = true;
+          syncModelRows(); update();
+          $("modelRow2").scrollIntoView({behavior:"smooth", block:"nearest"});
+        });
+        $("removeRow2Btn").addEventListener("click", function(){
+          state.rows[1].active = false;
+          syncModelRows(); update();
+        });
+
+        $("dailyRange").addEventListener("input", function(){
+          state.dailyL = clamp(parseFloat($("dailyRange").value) || 3, 0.5, 50);
+          $("dailyInput").value = state.dailyL;
+          paintRange($("dailyRange")); update();
+        });
+        $("dailyInput").addEventListener("input", function(){
+          var v = parseFloat($("dailyInput").value);
+          if(isNaN(v) || v <= 0) return;
+          state.dailyL = clamp(v, 0.5, 50);
+          $("dailyRange").value = clamp(state.dailyL, parseFloat($("dailyRange").min), parseFloat($("dailyRange").max));
+          paintRange($("dailyRange")); update();
+        });
+
+        $("revLengthRange").addEventListener("input", function(){
+          state.revLengthM = clamp(fromDisplay(parseFloat($("revLengthRange").value) || 0), 1, 20000);
+          $("revLengthInput").value = Math.round(toDisplay(state.revLengthM) * 10) / 10;
+          paintRange($("revLengthRange")); update();
+        });
+        $("revLengthInput").addEventListener("input", function(){
+          var v = parseFloat($("revLengthInput").value);
+          if(isNaN(v) || v <= 0) return;
+          state.revLengthM = clamp(fromDisplay(v), 1, 20000);
+          $("revLengthRange").value = clamp(toDisplay(state.revLengthM), parseFloat($("revLengthRange").min), parseFloat($("revLengthRange").max));
+          paintRange($("revLengthRange")); update();
+        });
+        $("revGapInput").addEventListener("input", function(){
+          var v = parseFloat($("revGapInput").value);
+          if(isNaN(v) || v < 0) return;
+          state.revGapM = clamp(fromDisplay(v), 0, 30);
+          update();
+        });
+        $("revUnitM").addEventListener("click", function(){ if(state.revUnit !== "m"){ state.revUnit = "m"; syncReverseControls(); update(); } });
+        $("revUnitFt").addEventListener("click", function(){ if(state.revUnit !== "ft"){ state.revUnit = "ft"; syncReverseControls(); update(); } });
+
+        document.querySelectorAll("[data-preset]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var pr = btn.getAttribute("data-preset");
+            state.mode = "totals"; state.rows[1].active = false;
+            if(pr === "patio"){ state.rows[0].productId = "flatend48"; state.rows[0].qty = 6; }
+            if(pr === "streetscape"){ state.rows[0].productId = "rect54"; state.rows[0].qty = 20; }
+            if(pr === "entrance"){ state.rows[0].productId = "round42"; state.rows[0].qty = 2; }
+            if(pr === "mixed"){ state.rows[0].productId = "rect54"; state.rows[0].qty = 12; state.rows[1].productId = "round36"; state.rows[1].qty = 8; state.rows[1].active = true; }
+            $("qtyInput1").value = state.rows[0].qty;
+            $("qtyInput2").value = state.rows[1].qty;
+            syncMode(); syncModelRows(); update();
+            document.querySelector(".results").scrollIntoView({behavior:"smooth", block:"nearest"});
+          });
+        });
+
+        els.copyBtn.addEventListener("click", function(){
+          function done(){
+            els.copiedMsg.style.display = "inline";
+            setTimeout(function(){ els.copiedMsg.style.display = "none"; }, 2200);
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(lastSummary).then(done).catch(function(){ fallback(); });
+          } else { fallback(); }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = lastSummary; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch(e){}
+            document.body.removeChild(ta); done();
+          }
+        });
+
+        var resizeTimer = null;
+        window.addEventListener("resize", function(){
+          if(resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(update, 120);
+        });
+
+        syncMode();
+        syncModelRows();
+        syncReverseControls();
+        $("dailyRange").value = state.dailyL;
+        $("dailyInput").value = state.dailyL;
+        paintRange($("dailyRange"));
+        update();
+      })();
+    </script>
+  </body>
+</html>

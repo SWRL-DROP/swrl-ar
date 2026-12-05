@@ -1,0 +1,323 @@
+<!doctype html>
+<!-- HOME PAGE — Sybertech Waste Reduction Ltd.
+Paste this WHOLE file into the new home page's HtmlComponent (#html1) via
+Edit Code. Sections top to bottom: video hero, logo + tagline, six family
+overview blocks, six product showcase sections, showcase gallery, estimator
+bar, Contact Us (details + images; NO form in the embed — the form stays as
+Dean's native Wix form element on the page). All copy is verbatim from the
+live home page; the family blocks are fixed site copy, not CMS products, so
+this page needs no dataset. No downloads section.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Sybertech Waste Reduction Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--surface:#ffffff;--surface-2:#eef3ec;--ink:#132017;--ink-2:#2c3a30;--muted:#627065;--line:#d9e1d7;--line-strong:#becabe;--green:#166534;--green-bright:#1f8a46;--green-soft:#dcf0de;--dark-band:#1d2a20;--navy:#0f2a44;--gold:#d9a441;--radius:18px;--radius-sm:12px;--shadow:0 12px 32px rgba(19,32,23,.08),0 2px 8px rgba(19,32,23,.06)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:var(--green)} button{font:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:720px){.wrap{padding:28px 24px 56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--green-bright);border-radius:99px;display:inline-block}
+h1{font-size:clamp(30px,5.5vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;max-width:20ch}
+h1 span{color:var(--green-bright);white-space:nowrap} /* keep "Self-Watering Planter" on one line - never split after "Self-" */
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.pitch{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.pitch strong{color:var(--ink-2)}
+.prodno{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+section.card{margin-top:18px;padding:20px}
+@media(min-width:720px){section.card{padding:24px}}
+/* gallery */
+.gallery{margin-top:20px;padding:16px}
+@media(min-width:720px){.gallery{padding:20px}}
+.main-photo{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:260px;display:flex;align-items:center;justify-content:center}
+.main-photo img{max-width:100%;max-height:460px;width:auto;height:auto;object-fit:contain;display:block;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-arrow.prev{left:10px} .nav-arrow.next{right:10px}
+.thumbs-wrap{position:relative;margin-top:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 34px;scrollbar-width:thin;scroll-behavior:smooth}
+.thumb{flex:0 0 auto;width:72px;height:54px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:3px;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--green-bright);box-shadow:0 0 0 1px var(--green-bright)}
+.thumb-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.thumb-nav.prev{left:0} .thumb-nav.next{right:0}
+/* bullets */
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:7px 0;line-height:1.55}
+ul.tight li::marker{color:var(--green-bright)}
+/* spec table */
+.spec-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;font-size:14.5px}
+.spec-table th{background:var(--navy);color:#fff;text-align:left;padding:12px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.spec-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.spec-table td:first-child{font-weight:800;width:38%}
+.spec-table tr:nth-child(even) td{background:var(--surface-2)}
+.spec-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* applications */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.btn{appearance:none;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.top-quote{margin-top:16px}
+/* calculator callout */
+/* Idea 3 (white instead of yellow): deep-green card, white button, white tape ticks */
+.calc-callout{background:var(--green);border-color:var(--green);color:#fff}
+.calc-callout h2{color:#fff}
+.calc-callout p{margin:6px 0 0;line-height:1.6;color:#cfe0d2}
+.tape-strip{margin:18px -20px -20px;border-radius:0 0 18px 18px;background:var(--green);background-image:linear-gradient(90deg,rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:60px 22px,12px 12px;background-repeat:repeat-x;background-position:0 0,0 0}
+.tape-planters{display:flex;justify-content:space-evenly;align-items:flex-end;height:64px;padding-bottom:4px}
+.tape-planter{height:36px;width:auto;flex:0 0 auto;display:block}
+.btn-estimator{background:#fff;color:#1d2a20;border-color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* related */
+.related-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.related-grid{grid-template-columns:repeat(3,1fr)}}
+.rel-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-decoration:none;color:var(--ink);display:block}
+.rel-card:hover{border-color:var(--green-bright)}
+.rel-card .pic{background:#fff;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.rel-card .pic img{max-width:100%;max-height:100%;object-fit:contain;padding:8px}
+.rel-card .body{padding:12px 14px}
+.rel-card b{display:block;font-size:15px}
+.rel-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+/* downloads */
+.dl-grid{display:grid;gap:12px;margin-top:4px}
+@media(min-width:640px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
+.dl-card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 14px;text-decoration:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+.dl-card:hover{border-color:var(--green-bright)}
+.dl-icon{flex:0 0 64px;width:64px;height:64px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line)}
+.dl-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.dl-pdf{background:#d32f2f;color:#fff;font-weight:900;font-size:15px;letter-spacing:.02em;border-color:#d32f2f}
+.dl-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dl-body b{text-decoration:underline;font-size:15px;line-height:1.35}
+.dl-click{font-size:13.5px;font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;gap:8px}
+.dl-arrow{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d2a20;color:#fff;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:800;line-height:1}
+/* product selector */
+/* product selector — sits beside the Request a Quote button */
+.top-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 2px}
+.top-actions .prod-switch{margin-left:auto}
+.prod-switch{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.prod-switch label{font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.prod-switch select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-width:280px}
+@media(max-width:640px){.top-actions{flex-direction:column;align-items:stretch;gap:10px}.top-actions .prod-switch{margin-left:0}.prod-switch{justify-content:flex-start}.prod-switch select{flex:1;max-width:none}}
+/* color selector — side panel beside the gallery (Dean's pick, Nov 15):
+   34px square swatches in a 5-column grid, names underneath */
+.gal-side{display:flex;gap:16px;align-items:stretch;margin-top:20px}
+.gal-side .gallery{flex:1;min-width:0;margin-top:0}
+.gal-side .color-section{flex:0 0 350px;margin-top:0}
+/* Swatch geometry (Nov 15 overlap fix — Dean's screenshot): the panel is
+   350px so each 5-column slot is ~65px, and names are 11px with no side
+   padding on the buttons, so the longest single-word names (Greenstone,
+   Sandstone, Greystone, Bluestone, Magenta) fit their own column instead
+   of spilling into the next name. Two-word names wrap inside the button.
+   The grid is minmax(0,1fr) so a long name can never force its column
+   wider than its cell. Names wrap ONLY at spaces — never mid-word: an
+   anywhere wrap was tried and it shattered names letter by letter in a
+   squeezed panel (Nov 15). Instead the panel is a size container, and when
+   the embed is squeezed narrower than the designed 350px the grid drops
+   columns (5 -> 4 -> 3 -> 2 -> 1) so every cell stays wide enough for the
+   longest name.
+   NESTED-GRID BUG (found by Claude, Nov 15): the shell's #swatchRows
+   container used to carry the swatch-grid class itself, so the two group
+   blocks became columns 1 and 2 of the outer 5-column grid and each group
+   was squeezed into ~1/5 of the panel — that was the side-by-side groups
+   and the crushed names in every screenshot. The container is now a plain
+   div; only the grids INSIDE the groups carry swatch-grid. The static
+   pages never had this bug (their container is .swatch-groups). */
+.color-section{container-type:inline-size}
+@container (max-width:340px){.swatch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:262px){.swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:200px){.swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:130px){.swatch-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+.color-line{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+.color-line strong{font-weight:800}
+.swatch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+.sw-group{margin-top:14px}
+.sw-group:first-child{margin-top:0}
+.sw-group h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:4px 0;min-height:44px;min-width:0;max-width:100%}
+.sw-chip{width:34px;height:34px;border-radius:6px;border:2px solid var(--line-strong);display:block;background:#fff;flex:0 0 34px}
+.swatch[aria-pressed="true"] .sw-chip{border-color:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-bright)}
+.sw-name{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25;min-width:0;max-width:100%}
+@media(max-width:720px){.gal-side{flex-direction:column}.gal-side .color-section{flex:1 1 auto}}
+:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+/* home page additions */
+.wrap{max-width:1100px}
+.video-hero{position:relative;width:100%;aspect-ratio:1920/700;border-radius:var(--radius);overflow:hidden;background:#000;margin:0 0 18px;box-shadow:var(--shadow)}
+.video-hero video{width:100%;height:100%;object-fit:cover;display:block}
+.brand{text-align:center;margin:6px 0 18px}
+.brand img{max-width:548px;width:100%;height:auto;object-fit:contain}
+.tagline{font-size:20px;font-weight:800;color:var(--ink);margin:10px 0 0}
+.fam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:900px){.fam-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.fam-grid{grid-template-columns:1fr}}
+.fam-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden}
+.fam-photo{margin:-18px -18px 14px;aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fam-photo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.fam-card img.fam-icon{width:86px;height:86px;object-fit:contain;display:block;margin-bottom:10px}
+.fam-card h3{font-size:17px;margin:0 0 8px;color:var(--ink)}
+.fam-card p{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0 0 12px}
+.fam-card a{font-weight:800;color:var(--green);text-decoration:none}
+.fam-card a:hover{text-decoration:underline}
+/* showcase sections: photo + text side by side, stacked on mobile */
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:28px}
+@media(max-width:720px){.showcase{grid-template-columns:1fr}}
+.show-media{display:flex;gap:12px;align-items:stretch}
+.show-media .show-photo{flex:1 1 60%;min-width:0;border-radius:var(--radius-sm);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.show-media .show-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.show-media video{flex:1 1 40%;min-width:0;width:100%;border-radius:var(--radius-sm);background:#000;object-fit:cover;display:block}
+.show-media.single .show-photo{flex:1 1 100%}
+.show-text h2{font-size:22px;margin:0 0 10px;color:var(--ink)}
+.show-text h2 a{color:var(--ink);text-decoration:none}
+.show-text h2 a:hover{color:var(--green);text-decoration:underline}
+.show-text p{font-size:15px;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
+.show-text a.more{font-weight:800;color:var(--green);text-decoration:none}
+.show-text a.more:hover{text-decoration:underline}
+/* showcase gallery */
+.gallery{margin-top:28px}
+.gallery p{font-size:15px;line-height:1.65;color:var(--ink-2);margin:0 0 14px}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.gal-grid{grid-template-columns:1fr}}
+.gal-grid .gal-photo{aspect-ratio:3/2;border-radius:var(--radius-sm);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gal-grid .gal-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* stats row — count-up numbers, same as the About Us page */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.stat{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:16px 14px;text-align:left}
+.stat b{display:block;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--green);line-height:1.05}.stat b .upto{display:inline;font-size:15px;font-weight:400;color:var(--green)}.stat b .num{display:inline;font-size:inherit;font-weight:inherit;color:inherit;line-height:inherit}
+.stat span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.4}
+.ic{flex:0 0 56px;width:56px;height:56px}.ic svg{display:block;width:100%;height:100%}
+.stat span.nowrap{display:inline;white-space:nowrap}
+.txt{flex:1;min-width:0}
+@keyframes ic-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes ic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ic-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.anim-cal{animation:ic-rock 2.4s ease-in-out infinite}
+.anim-coin{animation:ic-pulse 2.4s ease-in-out infinite}
+.anim-drop{animation:ic-bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.anim-cal,.anim-coin,.anim-drop{animation:none}}
+/* contact us */
+.contact{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.contact h2{font-size:22px;margin:0 0 14px;color:var(--ink)}
+.contact-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+@media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
+.contact-details p{font-size:15px;line-height:1.65;color:var(--ink-2);margin:0 0 8px}
+.contact-details a{color:var(--green);font-weight:700;text-decoration:none}
+.contact-details a:hover{text-decoration:underline}
+.contact-imgs{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.contact-imgs img.parks{max-width:260px;width:100%;height:auto;object-fit:contain;display:block}
+.contact-imgs img.bullet{width:86px;height:86px;object-fit:contain;display:block}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="video-hero"><video autoplay muted loop playsinline preload="metadata" src="https://video.wixstatic.com/video/d478b2_00d4d96960bc484d90b5cdfcee0c9d51/720p/mp4/file.mp4"></video></div>
+
+  <div class="brand">
+    <img src="https://static.wixstatic.com/media/d478b2_4f2a4634e37242e8b1198ea801372599~mv2.png/v1/fit/w_548,h_126,al_c,q_80,enc_avif,quality_auto/d478b2_4f2a4634e37242e8b1198ea801372599~mv2.png" alt="Sybertech Waste Reduction Ltd.">
+    <p class="tagline">Working Together for a Cleaner &amp; Safer Environment</p>
+  </div>
+
+  <div class="stats"><div class="stat"><div class="ic anim-cal"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><path d="M10 22a8 8 0 0 1 8-8h28a8 8 0 0 1 8 8v4H10z" fill="#f59e0b"/><rect x="20" y="8" width="4" height="10" rx="2" fill="#374151"/><rect x="40" y="8" width="4" height="10" rx="2" fill="#374151"/><text x="32" y="45" text-anchor="middle" font-size="17" font-weight="800" fill="#166534" font-family="Archivo,Arial,sans-serif">30</text></svg></div><div class="txt"><b data-target="30" data-suffix="+">0+</b><span>Years in business</span></div></div><div class="stat"><div class="ic anim-coin"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#16a34a"/><circle cx="32" cy="32" r="22" fill="none" stroke="#15803d" stroke-width="2"/><text x="32" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Archivo,Arial,sans-serif">$</text></svg></div><div class="txt"><b data-target="72" data-suffix="%"><span class="upto">Up to </span><span class="num">0%</span></b><span>Lower collection costs with <span class="nowrap">in-ground trash</span></span></div></div><div class="stat"><div class="ic anim-drop"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs><path d="M32 8C32 8 14 28 14 40a18 18 0 0 0 36 0C50 28 32 8 32 8Z" fill="url(#dropGrad)"/><ellipse cx="25" cy="40" rx="5" ry="8" fill="#fff" opacity=".65"/></svg></div><div class="txt"><b data-target="80" data-suffix="%"><span class="upto">Up to </span><span class="num">0%</span></b><span>Less water with self-watering planters</span></div></div></div>
+
+  <div class="fam-grid">
+    <article class="fam-card"><img class="fam-icon" src="https://static.wixstatic.com/media/d478b2_2692a3b1b0d54e26977cc991519f13b4~mv2.png/v1/fit/w_86,h_86,al_c,q_80,enc_avif,quality_auto/d478b2_2692a3b1b0d54e26977cc991519f13b4~mv2.png" alt="" loading="lazy"><h3>Hazardous waste removal</h3><p>For over 30 years, Sybertech has established itself as a trusted industry leader with roots in Vancouver, BC, initially specializing in hazardous waste removal.</p><a href="https://www.swrl.com/hazardous-waste" target="_top">Learn More &rarr;</a></article>
+      <article class="fam-card"><div class="fam-photo"><img src="https://static.wixstatic.com/media/24bf3b_e7f95c8ae45b4bf0b74e1639112e9859~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/allentown%20pic%20edit%202017.png.jpg" alt="In-Ground Trash Cans &amp; Recycling Containers" loading="lazy"></div><h3>In-Ground Trash Cans &amp; Recycling Containers</h3><p>Evolving over time, we now also manufacture many of our flagship products, including the Millennium Series In-Ground Trash Cans &amp; Recycling Containers. The large, underground capacity of our in-ground system reduces operational costs by up to 72%.</p><a href="https://www.swrl.com/in-ground-trash-and-recycling-containers" target="_top">Learn More &rarr;</a></article>
+      <article class="fam-card"><div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_4bd55cbfd69a4bb58e32aa17c16a8753~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/rectangular_lg_edited.png" alt="Self-Watering Reservoir Planters" loading="lazy"></div><h3>Self-Watering Reservoir Planters</h3><p>Our Self-Watering Reservoir Planters are commercial grade planters that will add lush plant growth to any space while significantly reducing the amount of watering frequencies required.</p><a href="https://www.swrl.com/self-watering-planters-and-baskets" target="_top">Learn More &rarr;</a></article>
+      <article class="fam-card"><div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_8febf45afda34b9f8962f961fcab191d~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1%20-%20BE3%20with%20Chute%20high%20res.png" alt="Bulb Eater 3 / 3L" loading="lazy"></div><h3>Bulb Eater 3 / 3L</h3><p>As the Canadian representative for Aircycle / Terracycle, we proudly offer cutting-edge technologies like the Bulb Eater® 3 and Bulb Eater® 3L with Intelli Technology, promoting responsible waste management.</p><a href="https://www.swrl.com/bulb-eater" target="_top">Learn More &rarr;</a></article>
+      <article class="fam-card"><div class="fam-photo"><img src="https://static.wixstatic.com/media/d478b2_2f0e2f7d6c92480ab23ad356a531f290~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1902_np_61%20(2).png" alt="Dog House Stations and Waste Bags" loading="lazy"></div><h3>Dog House Stations and Waste Bags</h3><p>Our innovative solutions extend to Dog House Stations and Waste Bags which contribute to clean, healthy parks and community spaces.</p><a href="https://www.swrl.com/dog-house-station-and-waste-bags" target="_top">Learn More &rarr;</a></article>
+      <article class="fam-card"><img class="fam-icon" src="https://static.wixstatic.com/media/d478b2_3908382f47824a819af817385e7912b9~mv2.png/v1/fit/w_86,h_86,al_c,q_80,enc_avif,quality_auto/d478b2_3908382f47824a819af817385e7912b9~mv2.png" alt="" loading="lazy"><h3>Request Quote</h3><p>Sybertech is committed to bringing new and innovative products and services to the public and government to reduce expensive operational costs and provide a cleaner, safer environment.</p><a href="https://www.swrl.com/request-quote" target="_top">Request Quote &rarr;</a></article>
+  </div>
+
+  <section class="showcase"><div class="show-media"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_162e864cf2764dcfadb85dab694bc691~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/cans%20by%20playground%202017.jpg" alt="In-Ground Trash, Recycling &amp; Bear Resistant Containers" loading="lazy"></div><video autoplay muted loop playsinline preload="metadata" src="https://video.wixstatic.com/video/d478b2_f4bb6aadb18542189203ece0cde0d9d1/480p/mp4/file.mp4"></video></div><div class="show-text"><h2>In-Ground Trash, Recycling &amp; Bear Resistant Containers</h2><p>The Millennium Series In-Ground Trash Can &amp; Recycling Container system consists of impermeable cylinders of plastic planted into the ground. Above ground, these look like regular trash cans. Inside the cylinder is a single, large, thick plastic bag supported in a lifting harness. Each unit has a capacity far greater then a regular trash can—3-4 cubic yards of self-compacting trash. Due to this capacity, less frequent emptying is required, as well as solving a number of other trash related issues.</p><a class="more" href="https://www.swrl.com/in-ground-trash-and-recycling-containers" target="_top">Read More &rarr;</a></div></section>
+      <section class="showcase"><div class="show-media"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_26e4b1b925234e1991b40a2c2d0533a8~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/conical%20and%20rectangular%20planters.jpg" alt="Self-Watering Reservoir Planters &amp; Hanging Baskets" loading="lazy"></div><video autoplay muted loop playsinline preload="metadata" src="https://video.wixstatic.com/video/d478b2_b55f27ff326643a983511b880024932c/480p/mp4/file.mp4"></video></div><div class="show-text"><h2>Self-Watering Reservoir Planters &amp; Hanging Baskets</h2><p>The Millennium Series Self-Watering Reservoir planters have a built-in water reservoir. The soil is separated by perforated filter columns which are made to accommodate the included rockwool cubes. The rockwool acts as a filter and a wicking system to deliver the right amount of water to the root zone. Sybertech Planters are designed to hold a significant amount of water to reduce the frequency of watering times required. Some of our Planters can go up to a month (or more!) without watering, depending on the weather and season. The overflow drain in the reservoir ensures perfect saturation every time, even during heavy rain showers.</p><a class="more" href="https://www.swrl.com/self-watering-planters-and-baskets" target="_top">Read More &rarr;</a></div></section>
+      <section class="showcase"><div class="show-media single"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_8febf45afda34b9f8962f961fcab191d~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1%20-%20BE3%20with%20Chute%20high%20res.png" alt="Bulb Eater" loading="lazy"></div></div><div class="show-text"><h2>Bulb Eater</h2><p>The Bulb Eater 3 system not only crushes spent fluorescent lamps of any length, u-tubes, and CFL's into 100% recyclable material, but it also captures over 99.99% of the vapors released! The system, which is mounted to a 55-gallon drum, can hold up to 1350 4' fluorescent lamps. A five-stage filtering process removes hazardous particulates and vapors. A recent study showed non-detectable levels of emitted mercury vapor even after crushing 1700 lamps. A digital control panel gives the operator added security by monitoring various aspects of the machine to better ensure operator safety.</p><a class="more" href="https://www.swrl.com/bulb-eater" target="_top">Read More &rarr;</a></div></section>
+      <section class="showcase"><div class="show-media single"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_2f0e2f7d6c92480ab23ad356a531f290~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/1902_np_61%20(2).png" alt="Dog House Stations &amp; Waste Bags" loading="lazy"></div></div><div class="show-text"><h2>Dog House Stations &amp; Waste Bags</h2><p>The Dog House Stations are made with powder-coated aluminum and are a 2-piece construction unit made for use with a padlock. There are two Dog House Station designs available: Front-Pull and Bottom Pull. Our Waste Bags are made in North America from 100% recyclable material and customizable printing is available. Ideal for dog parks, community trails, recreation and sports fields, beaches, hotels, university campuses and much more!</p><a class="more" href="https://www.swrl.com/dog-house-station-and-waste-bags" target="_top">Read More &rarr;</a></div></section>
+      <section class="showcase"><div class="show-media single"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_cb6662262e4244e6b86d1648f0eb20cf~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_cb6662262e4244e6b86d1648f0eb20cf~mv2.png" alt="Get-a-Grip Stainless Steel Stair Treads" loading="lazy"></div></div><div class="show-text"><h2><a href="https://www.swrl.com/geta-grip-stair-treads" target="_top">Get-a-Grip Stainless Steel Stair Treads</a></h2></div></section>
+      <section class="showcase"><div class="show-media single"><div class="show-photo"><img src="https://static.wixstatic.com/media/d478b2_21adb78666d846b0a984093ce9fffec0~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/EZ%20Reacher_edited.png" alt="E-Z Reacher" loading="lazy"></div></div><div class="show-text"><h2><a href="https://www.swrl.com/e-z-reacher" target="_top">E-Z Reacher</a></h2></div></section>
+
+  <section class="gallery"><p>The showcase below provides a glimpse into the diverse landscapes where our products seamlessly integrate, enhancing functionality and aesthetics. Whether it's contributing to the safety of bike lanes, helping to keep parks clean, or fostering growth in community gardens, our products prove adaptable and purposeful across a spectrum of environments and applications.</p><div class="gal-grid"><div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_d57b0adabe384cac9b4ca2e6eab007d5~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_d57b0adabe384cac9b4ca2e6eab007d5~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/d478b2_abdb21c420d24e1fb2f65389aa275e69~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_abdb21c420d24e1fb2f65389aa275e69~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_53d0cda29ae84f38b91ca508628b4cb8~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_53d0cda29ae84f38b91ca508628b4cb8~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/d478b2_a25d0bfa5b9f49179d0c3f0fe2288532~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_a25d0bfa5b9f49179d0c3f0fe2288532~mv2.png" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/d478b2_daa24f0ac4dd44168d33c50d15e993f0~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_daa24f0ac4dd44168d33c50d15e993f0~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_f39c82787edc4c398d7b30069d11a187~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_f39c82787edc4c398d7b30069d11a187~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_ab3de69f690a4dfa8a2caf3053d12061~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_ab3de69f690a4dfa8a2caf3053d12061~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_b16072d336834e4c9632789869563124~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_b16072d336834e4c9632789869563124~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_4286009ab0ab4445ad1b64775f044972~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_a76158d7857e4bb2886c2b129f3a46cd~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_3823857ed6e346d8afd5be4e1eac33c0~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_3823857ed6e346d8afd5be4e1eac33c0~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_9e6a16f62abc424dbbfe249efc03b6bd~mv2.jpeg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_9e6a16f62abc424dbbfe249efc03b6bd~mv2.jpeg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_b4aff424a57443f9b899528874f0bdee~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_b4aff424a57443f9b899528874f0bdee~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/d478b2_e8826dae1ab2491c9fd4c89070fdd240~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/d478b2_e8826dae1ab2491c9fd4c89070fdd240~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_6f29becd89274ecf8a8317ff9c63451a~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_6f29becd89274ecf8a8317ff9c63451a~mv2.jpg" alt="" loading="lazy"></div>
+        <div class="gal-photo"><img src="https://static.wixstatic.com/media/24bf3b_acaee2b5b22b478195fe1657a4266904~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/24bf3b_acaee2b5b22b478195fe1657a4266904~mv2.jpg" alt="" loading="lazy"></div></div></section>
+
+  <section class="card calc-callout" aria-label="Plan your project"><h2>Plan how many you need</h2><p>Work out the count and spacing for your project.</p><p><a class="btn btn-primary btn-estimator" href="https://www.swrl.com/planter-estimator" target="_top">Open the Planter Spacing Estimator &rarr;</a></p><div class="tape-strip" aria-hidden="true"><div class="tape-planters"><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg><svg class="tape-planter" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><path d="M32 24C26 12 20 10 18 16c4 6 10 8 14 8Z" fill="#7cc79a"/><path d="M32 24c-2-16 2-20 8-16 0 8-4 16-8 16Z" fill="#57b878"/><path d="M32 24c6-12 12-14 14-8-4 6-10 8-14 8Z" fill="#3a9e5f"/><path d="M12 24h40l-4 22H16Z" fill="#f4f6f1"/><rect x="10" y="22" width="44" height="5" rx="2" fill="#ffffff"/></svg></div></div></section>
+
+  <section class="contact"><h2>Contact Us</h2><div class="contact-grid"><div class="contact-details"><p>PO Box #3009 - 33191 First Ave., Mission, British Columbia Canada V2V 1G0</p><p>Toll Free: 1-888-888-7975</p><p><a href="mailto:info@swrl.com">info@swrl.com</a></p><p><a href="http://www.swrl.com" target="_top">www.swrl.com</a></p></div><div class="contact-imgs"><img class="parks" src="https://static.wixstatic.com/media/d478b2_9232547432ba4ff7bccb99bb95c320c1~mv2.png/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/Parks-Logo_Large-with-transparent-bkgrd-1024x985.png" alt="Parks logo" loading="lazy"><img class="bullet" src="https://static.wixstatic.com/media/d478b2_6d94e4b487624fdc8d998141e78dc7c4~mv2.png/v1/fit/w_86,h_86,al_c,q_80,enc_avif,quality_auto/SWRL%20Bullet(3).png" alt="" loading="lazy"></div></div></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var heightTimer = null;
+function contentHeight(){
+  var wrap = document.querySelector ? document.querySelector(".wrap") : null;
+  if (wrap) return wrap.scrollHeight || 0;
+  return document.body ? (document.body.scrollHeight || 0) : 0;
+}
+function sendHeight(){
+  if(heightTimer) clearTimeout(heightTimer);
+  heightTimer = setTimeout(function(){
+    heightTimer = null;
+    var h = contentHeight();
+    if(h > 0 && window.parent && window.parent.postMessage){
+      window.parent.postMessage({type:"resize", height: Math.ceil(h) + 2}, "*");
+    }
+  }, 100);
+}
+if(typeof ResizeObserver !== "undefined" && document.body){
+  new ResizeObserver(function(){ sendHeight(); }).observe(document.body);
+}
+window.addEventListener("resize", sendHeight);
+window.addEventListener("load", sendHeight);
+
+// Stats count-up: each stat number animates 0 -> target over ~1.6s on load.
+(function(){
+  var stats = document.querySelectorAll(".stat b");
+  stats.forEach(function(el){
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var num = el.querySelector(".num") || el;
+    if (isNaN(target)) return;
+    var start = null;
+    var dur = 1600;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      num.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    num.textContent = "0" + suffix;
+    requestAnimationFrame(step);
+  });
+})();
+
+if(window.parent && window.parent.postMessage){ window.parent.postMessage("ready", "*"); }
+sendHeight();
+if(typeof window!=="undefined"){ window.__test = { sendHeight:sendHeight }; }
+})();
+</script>
+</body>
+</html>

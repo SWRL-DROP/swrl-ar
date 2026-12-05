@@ -1,0 +1,191 @@
+<!-- PRODUCT PAGE AUTO-RESIZE v2 — Wix Custom Code (Body-end)
+REPLACES product-page-resize-custom-code.html (v1). Use this one instead.
+SETUP (in the Wix dashboard):
+  1. Dashboard > Settings > Custom Code — open the existing resize code
+     and REPLACE its contents with this whole file (or delete it and add
+     this as a new code block).
+  2. Placement: Body - end.
+  3. Apply to: the "Self Watering Planters Products (Title)" dynamic
+     page (the PRIMARY product page, not the copy). If Wix will not let
+     you pick that page, use All pages — the script only reacts to
+     messages from this product-page embed, so it ignores every other page.
+  4. Publish. Then judge it on the LIVE product page, never in Preview
+     (Custom Code does not run in Preview at all).
+
+WHAT CHANGED vs v1 (and why the primary page stayed short):
+  v1 silently did nothing whenever any link in the chain broke, so there
+  was no way to tell which link it was. v2 fixes the three ways it can
+  break, and logs every step to the browser console under [swrl-resize]:
+  - TIMING: if a resize message arrives before Wix has put the embed's
+    iframe into the page, v1 dropped it and never tried again. v2 keeps
+    the height and retries every 500ms for ~10 seconds until the iframe
+    appears, then grows it.
+  - MATCHING: v1 only found the iframe by matching event.source. v2
+    tries that first, then falls back to the Wix HtmlComponent iframe
+    (served from *.filesusr.com), then to the tallest iframe that is
+    not a Google Maps embed (the footer map is an iframe too).
+  - WIX RESETTING THE HEIGHT: Wix's own layout can set the iframe /
+    section heights back after we set them. v2 sets heights with
+    !important and re-checks 400ms and 1500ms after growing — if the
+    iframe was reset, it grows it again.
+  If it STILL does not work, open the live product page, press F12,
+  open the Console tab and screenshot the [swrl-resize] lines — they say
+  exactly which link broke:
+    "listener attached" only ......... code is running, but the embed
+      never reported a height (shell / Velo side — send the screenshot).
+    "resize message received" but "no iframe found yet" ... the embed
+      is not in the page DOM (wrong page selected in Custom Code, or
+      the embed is missing on this page).
+    "grew iframe to N" but the page is still short ... Wix is holding
+      the section short some other way (send the screenshot).
+
+  No changes needed to product-page-dynamic.html or the Velo snippet for
+  this — the embed already posts {type:"resize", height} whenever its
+  content height changes.
+-->
+<script>
+(function () {
+  var LOG = "[swrl-resize]";
+  function log() {
+    try { console.log.apply(console, [LOG].concat([].slice.call(arguments))); } catch (e) {}
+  }
+
+  var lastHeight = 0;      // latest height the embed reported
+  var currentIframe = null; // the embed iframe, once found
+  var appliedHeight = 0;    // height we last set on it
+  var retryTimer = null;
+  var retryCount = 0;
+
+  // True while the element is still part of the live page. Wix re-renders
+  // the section when the visitor moves to another product, which replaces
+  // the iframe — a cached reference to the old one must not be trusted.
+  function inPage(el) {
+    try { return !!(el && document.contains(el)); } catch (e) { return true; }
+  }
+
+  // Find the product embed's iframe.
+  // 1) Exact: the frame that sent the message.
+  // 2) Wix HtmlComponent iframes are served from *.filesusr.com.
+  // 3) Tallest iframe that is not a Google Maps embed (footer map).
+  function findIframe(source) {
+    var frames = document.querySelectorAll("iframe");
+    var i, f, src;
+    if (source) {
+      for (i = 0; i < frames.length; i++) {
+        try { if (frames[i].contentWindow === source) return frames[i]; } catch (e) {}
+      }
+    }
+    for (i = 0; i < frames.length; i++) {
+      f = frames[i];
+      try { src = f.getAttribute("src") || ""; } catch (e) { src = ""; }
+      if (/filesusr\.com|htmlcomponent/i.test(src)) return f;
+    }
+    var best = null, bestH = 0;
+    for (i = 0; i < frames.length; i++) {
+      f = frames[i];
+      try { src = f.getAttribute("src") || ""; } catch (e) { src = ""; }
+      if (/google\.com\/maps|maps\.googleapis/i.test(src)) continue;
+      var r;
+      try { r = f.getBoundingClientRect(); } catch (e) { continue; }
+      if (r.height > bestH) { bestH = r.height; best = f; }
+    }
+    return best;
+  }
+
+  function grow(iframe, h) {
+    try {
+      iframe.style.setProperty("height", h + "px", "important");
+      iframe.style.setProperty("min-height", h + "px", "important");
+      // The iframe's bottom edge, measured once (its top does not move
+      // when the wrappers below it grow).
+      var fr = iframe.getBoundingClientRect();
+      // Walk up from the iframe, growing every wrapper, until the section.
+      // Each ancestor is made tall enough to contain the iframe bottom,
+      // plus 24px of breathing room. Stop at the <section> — the page
+      // container above it grows on its own.
+      var el = iframe.parentElement;
+      var guard = 0;
+      while (el && guard < 12) {
+        guard++;
+        var er = el.getBoundingClientRect();
+        var need = Math.ceil(fr.bottom - er.top) + 24;
+        el.style.setProperty("height", need + "px", "important");
+        el.style.setProperty("min-height", need + "px", "important");
+        if (el.tagName === "SECTION" || (el.id && el.id.toLowerCase().indexOf("section") === 0)) {
+          log("grew section", el.tagName, el.id || "(no id)", "to", need);
+          break;
+        }
+        el = el.parentElement;
+      }
+      appliedHeight = h;
+      log("grew iframe to", h);
+    } catch (e) {
+      log("grow failed", e);
+    }
+  }
+
+  // Wix's layout can reset the iframe height after we set it. If it did,
+  // grow it again. Checked twice, shortly after the first grow.
+  function reapplyIfReset(h) {
+    if (!currentIframe || !inPage(currentIframe) || appliedHeight !== h) return;
+    var r;
+    try { r = currentIframe.getBoundingClientRect(); } catch (e) { return; }
+    if (Math.abs(r.height - h) > 2) {
+      log("iframe was reset to", r.height, "— re-applying", h);
+      grow(currentIframe, h);
+    }
+  }
+
+  // A resize message arrived but the iframe was not in the DOM yet.
+  // Keep the height and retry until it appears (up to ~10 seconds).
+  // Search fresh each time — a cached iframe may belong to the previous
+  // product after Wix re-renders the section; only fall back to the
+  // cache if it is still part of the live page.
+  function applyPending() {
+    if (!lastHeight) return;
+    var iframe = findIframe(null);
+    if (!iframe && currentIframe && inPage(currentIframe)) iframe = currentIframe;
+    if (iframe) {
+      currentIframe = iframe;
+      log("iframe appeared late — growing to", lastHeight);
+      grow(iframe, lastHeight);
+      setTimeout(function () { reapplyIfReset(lastHeight); }, 400);
+      setTimeout(function () { reapplyIfReset(lastHeight); }, 1500);
+      return;
+    }
+    retryCount++;
+    if (retryCount <= 20) {
+      retryTimer = setTimeout(applyPending, 500);
+    } else {
+      log("iframe never appeared after 10s — is the embed on this page, and is this code applied to it?");
+    }
+  }
+
+  function onResizeMessage(h, source) {
+    lastHeight = h;
+    retryCount = 0;
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    var iframe = findIframe(source);
+    if (iframe) {
+      currentIframe = iframe;
+      grow(iframe, h);
+      setTimeout(function () { reapplyIfReset(h); }, 400);
+      setTimeout(function () { reapplyIfReset(h); }, 1500);
+    } else {
+      log("resize message received (height", h + ") but no iframe found yet — will retry");
+      applyPending();
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.type !== "resize") return;
+    var h = Number(data.height);
+    if (!(h > 100) || h > 20000) return;
+    log("resize message received, height =", h);
+    onResizeMessage(h, event.source);
+  });
+
+  log("listener attached — waiting for the product embed to report its height");
+})();
+</script>

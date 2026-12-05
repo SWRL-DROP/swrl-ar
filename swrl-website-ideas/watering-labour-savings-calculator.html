@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Estimate your watering labour savings — Sybertech Millennium Self-Watering Planters</title>
+<!-- WIX PASTE-IN: Paste this whole file into Add Elements > Embed Code > Embed HTML on the page you want it on.
+     Set the Embed HTML frame to full width. Set its height to about 860px to start so nothing is clipped
+     on mobile (where the two panels stack); you can trim it after previewing on desktop if there is blank space.
+     The "Get a Real Quote" button links to https://www.swrl.com/request-quote and uses target="_top"
+     so it breaks out of the Embed HTML frame to the full form page. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: transparent; color: #1a1a1a; }
+  .savings-wrap { background: #2f7d5c; padding: 18px; border-radius: 24px; }
+  .savings-card {
+    background: #f8f1dc; border-radius: 18px; overflow: hidden;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 0;
+  }
+  .savings-left { padding: 34px 34px 30px; }
+  .savings-left h2 { margin: 0 0 10px; font-size: 30px; line-height: 1.15; color: #111; letter-spacing: -0.3px; }
+  .savings-left .sub { margin: 0 0 28px; font-size: 15px; line-height: 1.55; color: #4a4a42; max-width: 520px; }
+  .slider-group { margin: 0 0 26px; }
+  .slider-group:last-child { margin-bottom: 6px; }
+  .slider-group label { display: block; font-size: 15px; font-weight: 700; color: #111; margin-bottom: 12px; }
+  .slider-group .hint { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; color: #4a4a42; margin-top: 8px; }
+  .slider-group input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px;
+    background: #d8d8d8; outline: none; cursor: pointer;
+  }
+  .slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: #5a5a5a; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: grab;
+  }
+  .slider-group input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #5a5a5a; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: grab;
+  }
+  .number-group { margin: 0 0 26px; }
+  .number-group label { display: block; font-size: 15px; font-weight: 700; color: #111; margin-bottom: 12px; }
+  .number-group .hint { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; color: #4a4a42; margin-top: 8px; }
+  .number-group input[type="number"] {
+    width: 180px; max-width: 100%; font-size: 16px; padding: 10px 12px;
+    border: 2px solid #c9c9c0; border-radius: 10px; background: #fff; color: #111; outline: none;
+  }
+  .number-group input[type="number"]:focus { border-color: #2f7d5c; }
+  .savings-right { background: #2f7d5c; color: #fff; padding: 32px 30px 28px; display: flex; flex-direction: column; }
+  .savings-right .eyebrow { font-size: 11px; letter-spacing: 2.5px; color: #c6f16d; font-weight: 700; margin-bottom: 18px; }
+  .savings-right .result-label { font-size: 16px; line-height: 1.45; color: #e8e8e8; margin-bottom: 8px; }
+  .savings-right .saving { font-size: 52px; line-height: 1.05; font-weight: 800; color: #c6f16d; margin: 0 0 14px; letter-spacing: -1px; }
+  .savings-right .from-to { font-size: 15px; line-height: 1.5; color: #e8e8e8; margin: 0 0 8px; }
+  .savings-right .detail { font-size: 15px; line-height: 1.5; color: #e8e8e8; margin: 0 0 8px; }
+  .savings-right .water-line { font-size: 15px; line-height: 1.5; color: #c6f16d; margin: 0 0 22px; }
+  .quote-btn {
+    display: inline-block; align-self: flex-start; background: #c6f16d; color: #0e2f24;
+    font-size: 16px; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 999px;
+  }
+  .quote-btn:hover { background: #d8fa8a; }
+  .savings-right .note { margin: 22px 0 0; font-size: 12.5px; line-height: 1.6; color: #c8c8c0; }
+  .page-footer { margin: 18px 4px 0; font-size: 13px; line-height: 1.6; color: #e8e8e8; }
+  .page-footer a { color: #c6f16d; }
+  @media (max-width: 700px) {
+    .savings-wrap { padding: 12px; border-radius: 20px; }
+    .savings-card { grid-template-columns: 1fr; }
+    .savings-left { padding: 26px 22px 22px; }
+    .savings-left h2 { font-size: 26px; }
+    .savings-right { padding: 26px 22px 24px; }
+    .savings-right .saving { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="savings-wrap">
+  <div class="savings-card">
+    <div class="savings-left">
+      <h2>Estimate your watering labour savings</h2>
+      <p class="sub">A planning estimator — not a quote. Drag the sliders to your current watering routine and see what a self-watering reservoir could mean. We&rsquo;ll confirm real numbers on a quote.</p>
+
+      <div class="slider-group">
+        <label for="planters">Planters in your program: <span id="plantersVal">25</span></label>
+        <input type="range" id="planters" min="1" max="200" step="1" value="25" />
+      </div>
+
+      <div class="slider-group">
+        <label for="perWeek">Watering visits per week now: <span id="perWeekVal">3</span></label>
+        <input type="range" id="perWeek" min="1" max="7" step="1" value="3" />
+        <span class="hint">Frequency is per planter: each planter is watered that many times a week.</span>
+      </div>
+
+      <div class="slider-group">
+        <label for="cost">Cost per watering visit, per planter: $<span id="costVal">5</span></label>
+        <input type="range" id="cost" min="0.5" max="20" step="0.5" value="5" />
+        <span class="hint">Crew + truck time to water one planter on one visit. If your crew charges per round, divide the round cost by the number of planters.</span>
+      </div>
+
+      <div class="slider-group">
+        <label for="weeks">Weeks watered per year: <span id="weeksVal">52</span></label>
+        <input type="range" id="weeks" min="1" max="52" step="1" value="52" />
+      </div>
+
+      <div class="slider-group">
+        <label for="refills">Refill visits per month with self-watering planters: <span id="refillsVal">1</span></label>
+        <input type="range" id="refills" min="0.5" max="4" step="0.5" value="1" />
+        <span class="hint">Default of 1 a month follows the published guidance that some planters go a month in between filling the reservoir. Adjust it to your planting and climate.</span>
+      </div>
+
+      <div class="number-group">
+        <label for="waterSpend">Annual water spend (optional): $</label>
+        <input type="number" id="waterSpend" min="0" step="100" placeholder="e.g. 2000" />
+        <span class="hint">Leave blank if you don&rsquo;t know it. If entered, we&rsquo;ll also show the water saving at the published up-to-80% figure.</span>
+      </div>
+    </div>
+
+    <div class="savings-right">
+      <div class="eyebrow">ILLUSTRATIVE ESTIMATE</div>
+      <div class="result-label">Potential annual watering labour saving</div>
+      <div class="saving" id="saving">$18,000</div>
+      <p class="from-to" id="fromTo">From ~$19,500/yr to ~$1,500/yr in watering labour.</p>
+      <p class="detail" id="visitsLine">144 watering visits avoided per planter, per year (3,600 across all 25 planters).</p>
+      <p class="detail" id="pctLine">A 92.3% reduction in watering visits.</p>
+      <p class="water-line" id="waterLine" style="display:none;"></p>
+      <a class="quote-btn" href="https://www.swrl.com/request-quote" target="_top" rel="noopener">Get a Real Quote &rarr;</a>
+      <p class="note">Estimates only — not a guarantee. The refill schedule is your input, defaulting to 1 visit a month per the published guidance. The up-to-80% water figure is the manufacturer&rsquo;s published figure. Actual savings depend on planting, climate, routes and service model.</p>
+    </div>
+  </div>
+  <p class="page-footer">All dimensions, reservoir and soil figures are the published specs for each Millennium Series model &mdash; see the product pages at <a href="https://www.swrl.com/self-watering-planters-and-baskets" target="_top" rel="noopener">swrl.com/self-watering-planters-and-baskets</a> for more info. Planning a project? Sybertech Waste Reduction Ltd. supplies self-watering reservoir planters across Canada and the USA - contact us at <a href="mailto:sales@swrl.com">sales@swrl.com</a> or toll free at 1-888-888-7975.</p>
+</div>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var planters = $("planters"), perWeek = $("perWeek"), cost = $("cost"),
+      weeks = $("weeks"), refills = $("refills"), waterSpend = $("waterSpend");
+  function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function fmtMoney(v) {
+    var n = parseFloat(v);
+    return (Math.round(n * 100) / 100).toString();
+  }
+  function fill(slider) {
+    var pct = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+    slider.style.background = "linear-gradient(to right, #1f6b3a " + pct + "%, #d8d8d8 " + pct + "%)";
+  }
+  function update() {
+    var p = parseInt(planters.value, 10);
+    var w = parseInt(perWeek.value, 10);
+    var c = parseFloat(cost.value);
+    var wk = parseInt(weeks.value, 10);
+    var r = parseFloat(refills.value);
+    $("plantersVal").textContent = p;
+    $("perWeekVal").textContent = w;
+    $("costVal").textContent = fmtMoney(c);
+    $("weeksVal").textContent = wk;
+    $("refillsVal").textContent = fmtMoney(r);
+    var visitsNow = w * wk;          /* watering visits per planter per year, now */
+    var visitsNew = r * 12;          /* refill visits per planter per year, with reservoirs */
+    var current = p * visitsNow * c;
+    var newCost = p * visitsNew * c;
+    var saving = current - newCost;
+    var avoidedPer = visitsNow - visitsNew;
+    var avoidedTotal = avoidedPer * p;
+    var pct = current > 0 ? (saving / current * 100) : 0;
+    $("saving").textContent = fmt(saving);
+    $("fromTo").textContent = "From ~" + fmt(current) + "/yr to ~" + fmt(newCost) + "/yr in watering labour.";
+    $("visitsLine").textContent = Math.round(avoidedPer).toLocaleString("en-US") +
+      " watering visits avoided per planter, per year (" +
+      Math.round(avoidedTotal).toLocaleString("en-US") + " across all " + p + " planters).";
+    $("pctLine").textContent = "A " + (Math.round(pct * 10) / 10) + "% reduction in watering visits.";
+    var ws = parseFloat(waterSpend.value);
+    var waterLine = $("waterLine");
+    if (!isNaN(ws) && ws > 0) {
+      waterLine.style.display = "";
+      waterLine.textContent = "Plus up to " + fmt(ws * 0.80) + "/yr in water savings, at the published up-to-80% reduction in water usage.";
+    } else {
+      waterLine.style.display = "none";
+      waterLine.textContent = "";
+    }
+    fill(planters); fill(perWeek); fill(cost); fill(weeks); fill(refills);
+  }
+  [planters, perWeek, cost, weeks, refills].forEach(function (el) {
+    el.addEventListener("input", update);
+  });
+  waterSpend.addEventListener("input", update);
+  update();
+})();
+</script>
+</body>
+</html>

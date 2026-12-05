@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 226400
+     "size": 227037
     },
     {
      "file": "product-page-dynamic-velo.js",
@@ -514,7 +514,7 @@
      "file": "build_dynamic_page.py",
      "name": "Build planter dynamic shell",
      "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
-     "size": 73345
+     "size": 73982
     },
     {
      "file": "build_trash_pages.py",
@@ -1458,6 +1458,122 @@
      "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 a79219954e380847ceb4569f83bf4bd6.",
      "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/planter-48in-flat-end-usdz-colours.zip",
      "size": 18425410
+    },
+    {
+     "file": "planter-42in-round-uv.glb",
+     "name": "42\" Round 3D model with UVs (GLB)",
+     "note": "Same 42\" Round model with box-projection UVs added (TEXCOORD_0) so stone-finish textures can map onto it. Hosted on Wix — the dynamic page AR card points at this file's URL. This copy is the backup.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/planter-42in-round-uv.glb",
+     "size": 811324
+    },
+    {
+     "file": "planter-42in-round-black.usdz",
+     "name": "42\" Round AR model — Black (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-black.usdz",
+     "size": 2509927
+    },
+    {
+     "file": "planter-42in-round-grey.usdz",
+     "name": "42\" Round AR model — Grey (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-grey.usdz",
+     "size": 2630143
+    },
+    {
+     "file": "planter-42in-round-dark-green.usdz",
+     "name": "42\" Round AR model — Dark Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-dark-green.usdz",
+     "size": 2504407
+    },
+    {
+     "file": "planter-42in-round-lime-green.usdz",
+     "name": "42\" Round AR model — Lime Green (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-lime-green.usdz",
+     "size": 2547740
+    },
+    {
+     "file": "planter-42in-round-dark-blue.usdz",
+     "name": "42\" Round AR model — Dark Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-dark-blue.usdz",
+     "size": 2535687
+    },
+    {
+     "file": "planter-42in-round-recycle-blue.usdz",
+     "name": "42\" Round AR model — Recycle Blue (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-recycle-blue.usdz",
+     "size": 2611334
+    },
+    {
+     "file": "planter-42in-round-teal.usdz",
+     "name": "42\" Round AR model — Teal (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-teal.usdz",
+     "size": 2581336
+    },
+    {
+     "file": "planter-42in-round-red.usdz",
+     "name": "42\" Round AR model — Red (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-red.usdz",
+     "size": 2561471
+    },
+    {
+     "file": "planter-42in-round-orange.usdz",
+     "name": "42\" Round AR model — Orange (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-orange.usdz",
+     "size": 2579503
+    },
+    {
+     "file": "planter-42in-round-dark-brown.usdz",
+     "name": "42\" Round AR model — Dark Brown (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-dark-brown.usdz",
+     "size": 2554295
+    },
+    {
+     "file": "planter-42in-round-tan.usdz",
+     "name": "42\" Round AR model — Tan (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-tan.usdz",
+     "size": 2611069
+    },
+    {
+     "file": "planter-42in-round-magenta.usdz",
+     "name": "42\" Round AR model — Magenta (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-magenta.usdz",
+     "size": 2609285
+    },
+    {
+     "file": "planter-42in-round-greystone.usdz",
+     "name": "42\" Round AR model — Greystone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-greystone.usdz",
+     "size": 2690744
+    },
+    {
+     "file": "planter-42in-round-sandstone.usdz",
+     "name": "42\" Round AR model — Sandstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-sandstone.usdz",
+     "size": 2728562
+    },
+    {
+     "file": "planter-42in-round-millstone.usdz",
+     "name": "42\" Round AR model — Millstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-millstone.usdz",
+     "size": 2671556
+    },
+    {
+     "file": "planter-42in-round-greenstone.usdz",
+     "name": "42\" Round AR model — Greenstone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-greenstone.usdz",
+     "size": 2676327
+    },
+    {
+     "file": "planter-42in-round-bluestone.usdz",
+     "name": "42\" Round AR model — Bluestone (USDZ)",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/usdz/planter-42in-round-bluestone.usdz",
+     "size": 2680543
+    },
+    {
+     "file": "planter-42in-round-usdz-colours.zip",
+     "name": "42\" Round AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 d5f41c7fba1796dfff468f77ca29802b.",
+     "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/planter-42in-round-usdz-colours.zip",
+     "size": 18671513
     },
     {
      "file": "trash-can-mill3000.glb",

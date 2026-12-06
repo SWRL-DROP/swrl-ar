@@ -78,6 +78,13 @@ __CSS__
 </style>
 </head>
 <body>
+<div class="gal-overlay" id="galOverlay" style="display:none" role="dialog" aria-label="Photo viewer">
+  <button class="gal-ov-close" type="button" id="galOvClose" aria-label="Close">&#10005;</button>
+  <button class="gal-ov-arrow prev" type="button" id="galOvPrev" aria-label="Previous photo">&#8249;</button>
+  <img id="galOvImg" src="" alt="">
+  <button class="gal-ov-arrow next" type="button" id="galOvNext" aria-label="Next photo">&#8250;</button>
+  <div class="gal-ov-count" id="galOvCount"></div>
+</div>
 <div class="wrap">
   <div id="loading" style="padding:40px 0;text-align:center;color:var(--muted);font-weight:700">Loading product…</div>
   <div id="pageBody" style="display:none">
@@ -92,13 +99,15 @@ __CSS__
       <div class="main-photo">
         <button class="nav-arrow prev" type="button" id="galPrev" aria-label="Previous photo">‹</button>
         <img id="galMain" src="" alt="">
-        <button class="nav-arrow next" type="button" id="galNext" aria-label="Next photo">›</button>
+        <button class="nav-arrow next" type="button" id="galNext" aria-label="Next photo">&#8250;</button>
+        <button class="gal-expand" type="button" id="galExpandBtn" aria-label="View photo full screen">&#10548; Full screen</button>
       </div>
       <div class="thumbs-wrap">
         <button class="thumb-nav prev" type="button" id="thumbPrev" aria-label="Scroll photos left">‹</button>
         <div class="thumbs" id="galThumbs" role="group" aria-label="Choose a photo"></div>
-        <button class="thumb-nav next" type="button" id="thumbNext" aria-label="Scroll photos right">›</button>
+        <button class="thumb-nav next" type="button" id="thumbNext" aria-label="Scroll photos right">&#8250;</button>
       </div>
+      <p class="gal-hint">Double-click the photo to view it full screen</p>
     </section>
 
     <section class="card color-section" id="colorSection" aria-label="Choose a color" style="display:none">
@@ -924,6 +933,7 @@ AR_CSS = r"""<style>
 .ar-section h2{margin:0}
 .ar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 .ar-head h2{flex:1;min-width:0}
+.ar-phone-note{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;align-self:center}
 .ar-expand{flex:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
 .ar-expand:hover{border-color:var(--ink)}
 /* Expanded view: the whole AR card moves to just above the gallery, full
@@ -946,13 +956,47 @@ AR_CSS = r"""<style>
 .ar-button:active{transform:translateX(-50%) scale(.97)}
 </style>"""
 
+BARRIER_CSS = r"""<style>
+/* Barrier rows inside the AR card (48" Divider only, Dec 6, 2026, Dean):
+   the Divider's AR viewer IS the barrier viewer, so the barrier dropdown
+   lives in the AR card instead of a separate section. */
+.barrier-intro{margin:0 0 12px;color:var(--ink-2)}
+.barrier-select-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.barrier-select-row label{font-weight:700}
+.barrier-select-row select{font:inherit;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+.barrier-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+</style>"""
+
+LIGHTBOX_CSS = r"""<style>
+/* Gallery full-screen overlay (Dec 6, 2026, Dean): double-click the main
+   photo (or the Full screen button) opens the current photo large, with
+   arrows to move through the gallery and Escape / backdrop tap / X to
+   close. The overlay is absolutely positioned at the gallery: a fixed box
+   inside the Wix iframe does not track the phone screen (retired Dec 3),
+   so it anchors where the viewer is looking instead of fixing to the
+   iframe. */
+.gal-overlay{position:absolute;left:0;width:100%;min-height:640px;background:rgba(15,20,15,.96);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 60px;box-sizing:border-box}
+.gal-overlay img{max-width:100%;max-height:600px;width:auto;height:auto;object-fit:contain;display:block}
+.gal-ov-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gal-ov-arrow.prev{left:12px}
+.gal-ov-arrow.next{right:12px}
+.gal-ov-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gal-ov-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:13px;font-weight:700}
+.gal-expand{position:absolute;right:10px;bottom:10px;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
+.gal-expand:hover{border-color:var(--ink)}
+.gal-hint{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center}
+</style>"""
+
 AR_HTML = r"""    <section class="card ar-section" id="arSection" aria-label="See it in 3D and View In your space" style="display:none">
-      <div class="ar-head"><h2>See it in 3D &amp; View In your space</h2><button type="button" class="ar-expand" id="arExpandBtn">Expand</button></div>
-      <model-viewer id="arViewer" class="ar-viewer" camera-controls auto-rotate auto-rotate-delay="500" shadow-intensity="0.6" ar ar-modes="webxr scene-viewer quick-look" exposure="1.05" alt="3D model of this planter">
+      <div class="ar-head"><h2 id="arTitle">See it in 3D &amp; View In your space</h2><span class="ar-phone-note">(on phone)</span><button type="button" class="ar-expand" id="arExpandBtn">Expand</button></div>
+      <p class="barrier-intro" id="barrierIntro" style="display:none">The 48&quot; Divider sits on standard concrete road barriers. Pick a barrier to see the fit &mdash; and view it in your space in AR.</p>
+      <div class="barrier-select-row" id="barrierSelectRow" style="display:none"><label for="barrierSelect">Barrier</label><select id="barrierSelect" aria-label="Choose a barrier"></select></div>
+      <model-viewer id="arViewer" class="ar-viewer" camera-controls auto-rotate auto-rotate-delay="500" shadow-intensity="0.6" ar ar-modes="scene-viewer webxr quick-look" exposure="1.05" alt="3D model of this planter">
         <button slot="ar-button" class="ar-button" type="button">View in your space</button>
       </model-viewer>
       <p class="ar-color-line">Colour: <strong id="arColorName">Black</strong></p>
       <div id="arSwatches"></div>
+      <p class="barrier-note" id="barrierNote" style="display:none">AR shows the planter in Millstone. Other colours are available on request.</p>
     </section>
 
 """
@@ -967,12 +1011,12 @@ AR_JS = r"""/* ---- 3D + AR (compact picker) ----
    #736b6d on the model, #94938b on the chart). */
 var AR_MODELS = {
   '20" Square': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_9701198e4a124e638d5c4377a001dbb5.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_6020def40ab045a9a6544c04b3783372.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-20in-square-',
     cameraTarget: '0m 11.5m 0m',
     cameraOrbit: '38deg 68deg 60m',
     defaultColor: 'black',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   'Sconce': {
     glb: 'https://static.wixstatic.com/3d/d478b2_2d31b046389d4983b20bfbc2e5d4984e.glb',
@@ -980,7 +1024,7 @@ var AR_MODELS = {
     cameraTarget: '0m 8.35m 0m',
     cameraOrbit: '38deg 68deg 80m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '54" Rectangular': {
     glb: 'https://static.wixstatic.com/3d/d478b2_9f601d44b0b04d4783ab40d8ab20905b.glb',
@@ -988,7 +1032,7 @@ var AR_MODELS = {
     cameraTarget: '0m 10.73m 0m',
     cameraOrbit: '38deg 68deg 170m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '36" Bowl Planter': {
     glb: 'https://static.wixstatic.com/3d/d478b2_6eee8f1a79d24da9aadb96bf31270114.glb',
@@ -996,15 +1040,15 @@ var AR_MODELS = {
     cameraTarget: '0m 11.8m 0m',
     cameraOrbit: '38deg 68deg 110m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '48" Flat End': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_f806aca9c8684e05a376cf1e7412420c.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_f9620b16350e448bb56b1cf4905aa43d.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-flat-end-',
     cameraTarget: '0m 11.5m 0m',
     cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'black',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '42" Round': {
     glb: 'https://static.wixstatic.com/3d/d478b2_b1c8eb67a94c42e7a77832f1c2b3cb88.glb',
@@ -1012,23 +1056,23 @@ var AR_MODELS = {
     cameraTarget: '0m 15m 0m',
     cameraOrbit: '38deg 68deg 130m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '48" Round End': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_f6db3ba39102453eb5d1fc8cc44e7d0b.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_bbf7399a04d2422a8b42eadd46194f57.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-round-end-',
     cameraTarget: '0m 11.5m 0m',
     cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'sandstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '34" Square': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_60fee9b5125846b6ab8ea35b07ed2a09.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_8c17abb7b162421f99b8f94e1cb1bd3b.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-34in-square-',
     cameraTarget: '0m 13m 0m',
     cameraOrbit: '38deg 68deg 105m',
     defaultColor: 'sandstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '33" Conical': {
     glb: 'https://static.wixstatic.com/3d/d478b2_b6b15a693d334dbab917761131763671.glb',
@@ -1036,15 +1080,15 @@ var AR_MODELS = {
     cameraTarget: '0m 11.7m 0m',
     cameraOrbit: '38deg 68deg 105m',
     defaultColor: 'greenstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '24" Hanging Basket': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_807f7b6316754752939d9775e93a32ba.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_ae1cb23f46834c619b2136a7cac14fee.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-24in-',
     cameraTarget: '0m 6.6m 0m',
     cameraOrbit: '38deg 68deg 70m',
     defaultColor: 'sandstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '48" Divider': {
     glb: 'https://static.wixstatic.com/3d/d478b2_3173c8dca8ef4f198d43bcd7eb5a1709.glb',
@@ -1052,7 +1096,7 @@ var AR_MODELS = {
     cameraTarget: '0m 11m 0m',
     cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '30" Round': {
     glb: 'https://static.wixstatic.com/3d/d478b2_c06ea221bce54d1dac9b78c4ad2d7524.glb',
@@ -1060,7 +1104,7 @@ var AR_MODELS = {
     cameraTarget: '0m 10m 0m',
     cameraOrbit: '38deg 68deg 90m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '36" Round': {
     glb: 'https://static.wixstatic.com/3d/d478b2_c06d91d5ecb241f2a9a52f314aec84be.glb',
@@ -1068,9 +1112,16 @@ var AR_MODELS = {
     cameraTarget: '0m 12m 0m',
     cameraOrbit: '38deg 68deg 110m',
     defaultColor: 'millstone',
-    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#1c3532', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#bf9d80', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
+  },
+  '20" Hanging Basket': {
+    glb: 'https://static.wixstatic.com/3d/d478b2_2aeef259e96546c8bd8f82a75b4eed00.glb',
+    usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-20in-',
+    cameraTarget: '0m 4.75m 0m',
+    cameraOrbit: '38deg 68deg 60m',
+    defaultColor: 'sandstone',
+    hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   }
-  /* Next up: 20" Hanging Basket - needs its Wix GLB URL. */
 };
 var AR_STONE = {greystone:1, sandstone:1, millstone:1, greenstone:1, bluestone:1};
 var arModel = null, arViewer = null, arOriginalBase = null, arPendingPick = null;
@@ -1207,6 +1258,10 @@ function arPaintModel(slug){
    no model is set up (no-op). */
 function arPaint(slug){
   if(!arModel || !arViewer) return;
+  /* Divider barrier mode: the AR viewer IS the barrier viewer, so a
+     colour pick tints the barrier GLB's planter_body and never touches
+     the per-colour Divider USDZ (barrier AR is always Millstone). */
+  if(barrierMode){ barrierPaint(slug); return; }
   var row = $('arSwatches');
   if(row){ var bs = row.querySelectorAll('.ar-swatch'); for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-slug')===slug ? 'true' : 'false'); }
   var cn = $('arColorName'); if(cn) cn.textContent = arNameFor(slug);
@@ -1246,6 +1301,14 @@ function buildARSection(p){
   var model = AR_MODELS[p.title] || null;
   if(!model){ sec.style.display = 'none'; arModel = null; arViewer = null; syncGalRight(); return; }
   arModel = model;
+  /* Barrier mode resets on every product: the rows/h2/FOV from a Divider
+     visit must not leak into the next product's AR card. */
+  barrierMode = false;
+  var _bRow = $('barrierSelectRow'); if(_bRow) _bRow.style.display = 'none';
+  var _bIntro = $('barrierIntro'); if(_bIntro) _bIntro.style.display = 'none';
+  var _bNote = $('barrierNote'); if(_bNote) _bNote.style.display = 'none';
+  var _arT = $('arTitle'); if(_arT) _arT.textContent = 'See it in 3D & View In your space';
+  var _mv0 = $('arViewer'); if(_mv0) _mv0.removeAttribute('field-of-view');
   currentColorTitle = p.title + " Self-Watering Planter";
   var mv = $('arViewer');
   arViewer = mv;
@@ -1290,12 +1353,15 @@ function buildARSection(p){
     mv.addEventListener('load', function(){
       var mats = (mv.model && mv.model.materials) || [];
       if(mats.length && mats[0].pbrMetallicRoughness) arOriginalBase = mats[0].pbrMetallicRoughness.baseColorFactor.slice();
-      if(arPendingPick){ var pk = arPendingPick; arPendingPick = null; arPaintModel(pk); }
+      if(arPendingPick){ var pk = arPendingPick; arPendingPick = null; if(barrierMode) barrierPaint(pk); else arPaintModel(pk); }
     });
     mv.addEventListener('pointerdown', function(){ if(mv.hasAttribute('auto-rotate')) mv.removeAttribute('auto-rotate'); });
   }
   /* Start colour: the model's own colour. (The old page picker is hidden for
      AR products now, so there is no page colour to follow.) */
+  /* The Divider's AR viewer IS the barrier viewer (Dec 6, 2026, Dean):
+     no standalone non-barrier card, a barrier is always shown. */
+  if(p.title === '48" Divider') setupBarrierMode();
   var start = model.defaultColor || 'black';
   sec.style.display = '';
   arLoadViewer();
@@ -1340,6 +1406,137 @@ function closeAR(){
   if(typeof sendHeight === 'function') sendHeight();
 }
 function arEsc(e){ if(e.key === 'Escape') closeAR(); }
+"""
+
+BARRIER_JS = r"""/* ---- Divider barrier mode (Dec 6, 2026, Dean) ----
+   The 48" Divider's AR viewer IS the barrier viewer: one pre-baked GLB
+   per barrier (planter seated on the barrier), switched by a dropdown in
+   the AR card; the planter colour is a runtime tint of the GLB material
+   named 'planter_body' (the barrier's 'concrete' material is never
+   touched). AR is wired to the Millstone base USDZ per barrier from
+   swrl-ar-barriers - per-colour barrier USDZ do not exist yet, so iOS AR
+   always shows Millstone for now. A barrier is always shown (default
+   Median 810); there is no standalone non-barrier AR card for the
+   Divider. Other products never enter barrier mode. */
+var BARRIERS = [
+  {slug:'median-810', name:'Median 810', code:'CMB'},
+  {slug:'pier-810', name:'Pier 810', code:'CPB'},
+  {slug:'roadside-686', name:'Roadside 686', code:'CTB-3'},
+  {slug:'roadside-690', name:'Roadside 690', code:'CRB'},
+  {slug:'drainage-690', name:'Drainage 690', code:'CDB'},
+  {slug:'jersey', name:'Jersey', code:''}
+];
+var BARRIER_GLB_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/barrier-test-';
+var BARRIER_USDZ_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/divider-';
+var barrierMode = false, barrierColor = 'millstone', barrierCurrent = 'median-810', barrierListenersOn = false;
+function barrierName(b){ return b.name + (b.code ? ' (' + b.code + ')' : ''); }
+function barrierPaint(slug){
+  barrierColor = slug;
+  var row = $('arSwatches');
+  if(row){ var bs = row.querySelectorAll('.ar-swatch'); for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-slug')===slug ? 'true' : 'false'); }
+  var cn = $('arColorName'); if(cn) cn.textContent = arNameFor(slug);
+  if(!arViewer || !arViewer.model){ arPendingPick = slug; return; }
+  var mats = arViewer.model.materials || [];
+  for(var i=0;i<mats.length;i++){
+    if(mats[i].name === 'planter_body'){
+      mats[i].pbrMetallicRoughness.setBaseColorFactor(hexToLinear(arHexFor(slug)));
+    }
+  }
+}
+function selectBarrier(slug){
+  var b = null;
+  for(var i=0;i<BARRIERS.length;i++) if(BARRIERS[i].slug===slug) b = BARRIERS[i];
+  if(!b || !arViewer) return;
+  barrierCurrent = slug;
+  var sel = $('barrierSelect'); if(sel) sel.value = slug;
+  arViewer.setAttribute('src', BARRIER_GLB_BASE + slug + '.glb');
+  arViewer.setAttribute('ios-src', BARRIER_USDZ_BASE + slug + '-millstone.usdz');
+  arViewer.setAttribute('alt', '48" Divider planter seated on a ' + barrierName(b) + ' barrier');
+  /* Colour is re-applied on the viewer's load event (see below), so the
+     picked colour survives a barrier change. */
+}
+function setupBarrierMode(){
+  barrierMode = true;
+  var mv = arViewer; if(!mv) return;
+  var intro = $('barrierIntro'); if(intro) intro.style.display = '';
+  var srow = $('barrierSelectRow'); if(srow) srow.style.display = '';
+  var note = $('barrierNote'); if(note) note.style.display = '';
+  var t = $('arTitle'); if(t) t.textContent = 'See it on a barrier';
+  var sel = $('barrierSelect');
+  if(sel && !sel.options.length){
+    for(var i=0;i<BARRIERS.length;i++){
+      var o = document.createElement('option');
+      o.value = BARRIERS[i].slug; o.textContent = barrierName(BARRIERS[i]);
+      sel.appendChild(o);
+    }
+    sel.addEventListener('change', function(){ selectBarrier(sel.value); });
+  }
+  if(sel) sel.value = barrierCurrent;
+  /* Barrier camera: the test page's framing (no camera-target, FOV 32deg,
+     orbit in inches) - the barrier + planter is a much bigger model than
+     the planter alone, so the Divider's metre framing does not fit. */
+  mv.removeAttribute('camera-target');
+  mv.setAttribute('camera-orbit', '55deg 60deg auto');
+  mv.setAttribute('field-of-view', '32deg');
+  mv.setAttribute('min-camera-orbit', 'auto auto 60in');
+  mv.setAttribute('max-camera-orbit', 'auto auto 600in');
+  selectBarrier(barrierCurrent);
+  if(!barrierListenersOn){
+    barrierListenersOn = true;
+    mv.addEventListener('load', function(){ barrierPaint(barrierColor); });
+  }
+}
+"""
+
+LIGHTBOX_JS = r"""/* ---- Gallery full-screen overlay (Dec 6, 2026, Dean) ----
+   Double-click the main photo (or the Full screen button) opens the
+   current photo large, with arrows to move through the gallery and
+   Escape / backdrop tap / X to close. The overlay is absolutely
+   positioned at the gallery: a fixed box inside the Wix iframe does not
+   track the phone screen (retired Dec 3), so it anchors where the viewer
+   is looking instead. showSlide keeps the overlay in sync (patched in
+   main), so keyboard arrows navigate it too. */
+var galOverlayOpen = false;
+function galOverlaySync(){
+  if(!galOverlayOpen) return;
+  var t = slides[current];
+  if(!t) return;
+  var img = $('galOvImg'); if(img){ img.src = t.full; img.alt = t.alt; }
+  var c = $('galOvCount'); if(c) c.textContent = (current+1) + ' / ' + slides.length;
+}
+function galOverlayShow(i){
+  if(!slides.length) return;
+  current = (i+slides.length)%slides.length;
+  var ov = $('galOverlay'); if(!ov) return;
+  var sec = document.querySelector('section.gallery');
+  var top = 0;
+  if(sec){ var r = sec.getBoundingClientRect(); top = Math.max(0, (r.top + (window.scrollY||0)) - 8); }
+  ov.style.top = top + 'px';
+  ov.style.display = 'flex';
+  galOverlayOpen = true;
+  galOverlaySync();
+  document.addEventListener('keydown', galOvEsc);
+}
+function galOverlayHide(){
+  var ov = $('galOverlay'); if(!ov) return;
+  ov.style.display = 'none';
+  galOverlayOpen = false;
+  document.removeEventListener('keydown', galOvEsc);
+}
+function galOvEsc(e){ if(e.key === 'Escape') galOverlayHide(); }
+function galOverlayNav(d){ showSlide(current+d); galOverlaySync(); }
+var _galMain = $('galMain');
+if(_galMain){ _galMain.addEventListener('dblclick', function(){ galOverlayShow(current); }); }
+var _galExp = $('galExpandBtn');
+if(_galExp){ _galExp.addEventListener('click', function(){ galOverlayShow(current); }); }
+var _galOvClose = $('galOvClose');
+if(_galOvClose){ _galOvClose.addEventListener('click', function(){ galOverlayHide(); }); }
+var _galOvPrev = $('galOvPrev');
+if(_galOvPrev){ _galOvPrev.addEventListener('click', function(){ galOverlayNav(-1); }); }
+var _galOvNext = $('galOvNext');
+if(_galOvNext){ _galOvNext.addEventListener('click', function(){ galOverlayNav(1); }); }
+var _galOv = $('galOverlay');
+if(_galOv){ _galOv.addEventListener('click', function(e){ if(e.target === _galOv) galOverlayHide(); }); }
 """
 
 
@@ -1398,7 +1595,7 @@ def main():
         "__BASE_JSON__", json.dumps(BASE_COLOR_BY_TITLE))
     # 3D + AR section (compact picker) - ported from the approved mockup
     # (Dec 3, 2026). Shows only for products with a model in AR_MODELS.
-    shell = replace_once(shell, "</style>\n</head>", "</style>\n" + AR_CSS + "\n</head>", "main style close")
+    shell = replace_once(shell, "</style>\n</head>", "</style>\n" + AR_CSS + BARRIER_CSS + LIGHTBOX_CSS + "\n</head>", "main style close")
     shell = replace_once(shell,
         '    <section class="card color-section" id="colorSection" aria-label="Choose a color" style="display:none">',
         '    <div class="gal-right" id="galRight">\n' + AR_HTML +
@@ -1417,7 +1614,8 @@ def main():
         '  if(present.length < 2){ sec.style.display="none"; currentColors=null; resetQuote(); syncGalRight(); return; }',
         "colorSection early return 2")
     shell = replace_once(shell, "  colorUI(base);\n}", "  colorUI(base);\n  syncGalRight();\n}", "colorSection success path")
-    shell = replace_once(shell, "function renderProduct(p){", AR_JS + "function renderProduct(p){", "renderProduct def")
+    shell = replace_once(shell, "function renderProduct(p){", AR_JS + BARRIER_JS + LIGHTBOX_JS + "function renderProduct(p){", "renderProduct def")
+    shell = replace_once(shell, "  main.src = t.full; main.alt = t.alt;", "  main.src = t.full; main.alt = t.alt;\n  if(typeof galOverlaySync === \"function\") galOverlaySync();", "showSlide syncs overlay")
     shell = replace_once(shell,
         "  colorUI(slug);\n  var isBase = slug === currentBaseSlug;",
         "  colorUI(slug);\n  arPaint(slug);\n  var isBase = slug === currentBaseSlug;",

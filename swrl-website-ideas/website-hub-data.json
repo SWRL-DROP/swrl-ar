@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only — its USDZ set is not on GitHub Pages yet); 36\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only — its USDZ set is not on GitHub Pages yet); 36\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026; Matte finish + new sandstone #a48a70 / dark green #2e4744 pushed live Dec 6, 2026 (169 USDZ); 6 GLB URLs updated; \"(on phone)\" note added to the AR card",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 231536
+     "size": 243036
     },
     {
      "file": "product-page-dynamic-velo.js",
@@ -514,7 +514,7 @@
      "file": "build_dynamic_page.py",
      "name": "Build planter dynamic shell",
      "path": "your_files/swrl-website-ideas/product-pages/build_dynamic_page.py",
-     "size": 78481
+     "size": 90275
     },
     {
      "file": "build_trash_pages.py",
@@ -985,9 +985,9 @@
     {
      "file": "planter-20in-square-usdz-colours.zip",
      "name": "20\" Square AR models — all 17 colours (ZIP)",
-     "note": "All 17 per-colour USDZ files plus an index.html list page (18 files) in one ZIP — unzip and drag the folder onto Netlify (Dean's host, set up Dec 2, 2026); the Wix viewer then points ios-src at the hosted file for whichever swatch is picked. Rebuilt Dec 2, 2026 with the 5 fixed stone USDZ files inside. MD5 9097ea3d593c573d5a65831da7b1ecad.",
+     "note": "All 17 per-colour USDZ files plus an index.html list page (18 files) in one ZIP — unzip and drag the folder onto Netlify (Dean's host, set up Dec 2, 2026); the Wix viewer then points ios-src at the hosted file for whichever swatch is picked. Rebuilt Dec 2, 2026 with the 5 fixed stone USDZ files inside. MD5 1b2067b2e9d93d8f0f8bcb6c625ad084. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/20-inch-square/planter-20in-square-usdz-colours.zip",
-     "size": 13721340
+     "size": 20655406
     },
     {
      "file": "planter-20in-square-usdz-stones-fixed.zip",
@@ -1109,7 +1109,8 @@
      "file": "planter-sconce-usdz-colours.zip",
      "name": "Sconce AR models — all 17 colours (ZIP)",
      "path": "your_files/swrl-website-ideas/colour-switcher/sconce/planter-sconce-usdz-colours.zip",
-     "size": 18621731
+     "size": 21990532,
+     "note": " Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744."
     },
     {
      "file": "planter-48in-flat-end-uv.glb",
@@ -1230,9 +1231,9 @@
     {
      "file": "planter-54in-rectangular-usdz-colours.zip",
      "name": "54\" Rectangular AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 09143e950788500be97ae0741e56226d.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 99142795cdf17f7063c4cd318198cc61. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/54-inch-rectangular/planter-54in-rectangular-usdz-colours.zip",
-     "size": 19242571
+     "size": 22576442
     },
     {
      "file": "planter-36in-bowl-uv.glb",
@@ -1346,9 +1347,9 @@
     {
      "file": "planter-36in-bowl-usdz-colours.zip",
      "name": "36\" Bowl Planter AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 359e421fa36ebc7093f8b872a7bde68c.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 8050ccbf893e557578adcdaf9d989f37. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-bowl/planter-36in-bowl-usdz-colours.zip",
-     "size": 28009707
+     "size": 31263641
     },
     {
      "file": "planter-48in-flat-end-black.usdz",
@@ -1455,9 +1456,9 @@
     {
      "file": "planter-48in-flat-end-usdz-colours.zip",
      "name": "48\" Flat End AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 a79219954e380847ceb4569f83bf4bd6.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — drop onto the existing Netlify site. MD5 25116072910accbf3d4e9891deb47d77. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/48-inch-flat-end/planter-48in-flat-end-usdz-colours.zip",
-     "size": 18425410
+     "size": 21821321
     },
     {
      "file": "planter-42in-round-uv.glb",
@@ -1571,9 +1572,9 @@
     {
      "file": "planter-42in-round-usdz-colours.zip",
      "name": "42\" Round AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 d5f41c7fba1796dfff468f77ca29802b.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 484ace66a8c15cd6c2b35f8c083f505f. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/42-inch-round/planter-42in-round-usdz-colours.zip",
-     "size": 18671513
+     "size": 22023250
     },
     {
      "file": "planter-48in-round-end-uv.glb",
@@ -1687,9 +1688,9 @@
     {
      "file": "planter-48in-round-end-usdz-colours.zip",
      "name": "48\" Round End AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 5d80e14bfac6887c32edbde9adbbfd80.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 6e92ae574a46b1407007364b89e7d05f. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/round-end-48inch/planter-48in-round-end-usdz-colours.zip",
-     "size": 20650545
+     "size": 23970407
     },
     {
      "file": "planter-48in-divider-uv.glb",
@@ -1803,9 +1804,9 @@
     {
      "file": "planter-48in-divider-usdz-colours.zip",
      "name": "48\" Divider AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 ccfe967ed94da95d1d12431ec5274282.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 ea9fd69a93ed390d28c9954bf51445f2. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/divider-48inch/planter-48in-divider-usdz-colours.zip",
-     "size": 12208470
+     "size": 15581899
     },
     {
      "file": "planter-hanging-basket-24in-uv.glb",
@@ -1919,9 +1920,16 @@
     {
      "file": "planter-hanging-basket-24in-usdz-colours.zip",
      "name": "24\" Hanging Basket AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 48d6eb2e921d5f35b8a994b0599ff0fb.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 f2c43fee52b3779f12ea32a9f60e72f0. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/planter-hanging-basket-24in-usdz-colours.zip",
-     "size": 12861366
+     "size": 16257747
+    },
+    {
+     "file": "planter-hanging-basket-20in-usdz-colours.zip",
+     "name": "20\" Hanging Basket AR models — 17 colours (ZIP)",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 6, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root).",
+     "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-20inch/planter-hanging-basket-20in-usdz-colours.zip",
+     "size": 23369618
     },
     {
      "file": "planter-33in-conical-uv.glb",
@@ -2035,9 +2043,9 @@
     {
      "file": "planter-33in-conical-usdz-colours.zip",
      "name": "33\" Conical AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 b31193bd3e23de81d49fca8d1d87ce83.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 7a0448d0a8d97f10d971b0e363f5dd70. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/conical-33inch/planter-33in-conical-usdz-colours.zip",
-     "size": 49752050
+     "size": 52968183
     },
     {
      "file": "planter-34in-square-uv.glb",
@@ -2151,9 +2159,9 @@
     {
      "file": "planter-34in-square-usdz-colours.zip",
      "name": "34\" Square AR models — 17 colours (ZIP)",
-     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 06b57464ada23c3907b301313658ccbb.",
+     "note": "All 17 colour USDZ files for iPhone AR, built Dec 5, 2026 with their texture images stored uncompressed — live on GitHub Pages (swrl-ar repo root). MD5 7a67b7a6c1416c1913ccb4d559253a4a. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/34-inch-square/planter-34in-square-usdz-colours.zip",
-     "size": 25814058
+     "size": 29639015
     },
     {
      "file": "planter-30in-round-uv.glb",
@@ -2274,9 +2282,9 @@
     {
      "file": "planter-36in-round-usdz-colours.zip",
      "name": "36\" Round AR models — all 17 colours (USDZ ZIP)",
-     "note": "All 17 colours for iPhone AR, hosted on GitHub Pages (swrl-drop.github.io/swrl-ar/planter-36in-round-). MD5 d133298c6ef76eac7135b5c8ac028a72.",
+     "note": "All 17 colours for iPhone AR, hosted on GitHub Pages (swrl-drop.github.io/swrl-ar/planter-36in-round-). MD5 0aef507e4ddce6f098de940af8ccadbf. Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
      "path": "your_files/swrl-website-ideas/colour-switcher/36-inch-round/planter-36in-round-usdz-colours.zip",
-     "size": 16923169
+     "size": 20091899
     },
     {
      "file": "trash-can-mill3000.glb",
@@ -2328,5 +2336,5 @@
  ],
  "note": "Index of every HTML file, page and script built for swrl.com. When a new website file is created, add an entry here and rebuild the hub space. Paths are relative to ~/workspace. Sizes in bytes.",
  "title": "SWRL Website Hub",
- "updated": "2026-12-05"
+ "updated": "2026-12-06"
 }

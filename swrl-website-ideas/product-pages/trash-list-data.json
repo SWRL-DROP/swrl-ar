@@ -106,5 +106,17 @@
     "prodno": "2700\u2014Mill 2000 or 3700\u2014Mill 3000 & Mill 4000",
     "sort": 9,
     "is_skirting": false
+  },
+  {
+    "title": "T-Handle",
+    "url": "https://www.swrl.com/in-ground-trash-and-recycling-container-products/t-handle",
+    "img": "https://static.wixstatic.com/media/d478b2_1e0dd27ca3e34a6b849bf2d0c73f89e8~mv2.jpg/v1/fit/w_600,h_450,al_c,q_80,enc_avif,quality_auto/t-handle-stainless-steel-product.jpg",
+    "img_sm": "https://static.wixstatic.com/media/d478b2_1e0dd27ca3e34a6b849bf2d0c73f89e8~mv2.jpg/v1/fit/w_320,h_240,al_c,q_80,enc_avif,quality_auto/t-handle-stainless-steel-product.jpg",
+    "capacity": "",
+    "dimensions": "",
+    "buried": "",
+    "prodno": "",
+    "sort": 10,
+    "is_skirting": false
   }
 ]

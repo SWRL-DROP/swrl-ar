@@ -90,9 +90,9 @@
     {
      "file": "product-page-dynamic.html",
      "name": "Planter dynamic shell",
-     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only — its USDZ set is not on GitHub Pages yet); 36\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026; Matte finish + new sandstone #a48a70 / dark green #2e4744 pushed live Dec 6, 2026 (169 USDZ); 6 GLB URLs updated; \"(on phone)\" note added to the AR card",
+     "note": "Live page — renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only — its USDZ set is not on GitHub Pages yet); 36\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026; Matte finish + new sandstone #a48a70 / dark green #2e4744 pushed live Dec 6, 2026 (169 USDZ); 6 GLB URLs updated; \"(on phone)\" note added to the AR card; 20\" Hanging Basket wired Dec 6, 2026 (14th model)",
      "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-     "size": 243036
+     "size": 243631
     },
     {
      "file": "product-page-dynamic-velo.js",

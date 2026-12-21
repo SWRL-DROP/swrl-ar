@@ -75,6 +75,21 @@ them with the live calculator page URLs once the calculators are published.
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 __CSS__
+/* Engineered Features + Why It Works: two cards side by side (dynamic
+   shell only, so the static pages keep the shared CSS untouched). */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
+.feat-grid.feat-single{grid-template-columns:1fr}
+.feat-grid section.card{margin-top:0;padding:26px 28px;border-radius:16px;box-shadow:0 6px 20px rgba(19,32,23,.06),0 1px 4px rgba(19,32,23,.05)}
+.feat-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.feat-head h2{margin:0;font-size:21px}
+.feat-icon{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:#e8f3ea;color:var(--green);display:flex;align-items:center;justify-content:center}
+.feat-icon svg{width:20px;height:20px}
+ul.feat-list{margin:0;padding:0;list-style:none}
+ul.feat-list li{position:relative;padding-left:20px;margin:0 0 14px;line-height:1.55;color:var(--ink-2);font-size:15.5px}
+ul.feat-list li:last-child{margin-bottom:0}
+ul.feat-list li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+ul.feat-list strong{color:var(--ink);font-weight:800}
+@media(max-width:719px){.feat-grid{grid-template-columns:1fr}.feat-grid section.card{padding:22px}}
 </style>
 </head>
 <body>
@@ -126,15 +141,17 @@ __CSS__
       <p class="spec-note" id="weightsNote">*Weights may vary depending on soil/plants used</p>
     </section>
 
-    <section class="card" aria-label="Features">
-      <h2>Features</h2>
-      <ul class="tight" id="featuresList"></ul>
+    <div class="feat-grid" id="featGrid">
+    <section class="card" id="featuresCard" aria-label="Engineered Features">
+      <div class="feat-head"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="9" r="2.4" fill="#e8f3ea"/><circle cx="12" cy="15" r="2.4" fill="#e8f3ea"/><circle cx="18" cy="7" r="2.4" fill="#e8f3ea"/></svg></span><h2>Engineered Features</h2></div>
+      <ul class="feat-list" id="featuresList"></ul>
     </section>
 
-    <section class="card" aria-label="Key benefits">
-      <h2>Why it works</h2>
-      <ul class="tight" id="benefitsList"></ul>
+    <section class="card" id="benefitsCard" aria-label="Why It Works">
+      <div class="feat-head"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2c3.4 4.1 5.8 7.4 5.8 10.2a5.8 5.8 0 1 1-11.6 0C6.2 10.6 8.6 7.3 12 3.2Z"/></svg></span><h2>Why It Works</h2></div>
+      <ul class="feat-list" id="benefitsList"></ul>
     </section>
+    </div>
 
     <section class="card" aria-label="Applications">
       <h2>Where it works</h2>
@@ -193,13 +210,8 @@ var COLORS = __COLORS_JSON__;
 var BASE_COLORS = __BASE_JSON__;
 function baseSlug(title){ return BASE_COLORS[title] || "millstone"; }
 var currentBaseSlug = "millstone";
-var BENEFITS = [
-  "Large water reservoir that eliminates daily watering",
-  "Up to 80% reduction in water usage",
-  "Filter columns feed water up through the soil by capillary action, encouraging deep root growth",
-  "Dry surface area means less weed growth and a cleaner presentation",
-  "Built-in lifting slots for easy relocation"
-];
+/* Why It Works bullets are built per product by benefitsFor() below, so the
+   reservoir capacity and filter-column count match the planter on screen. */
 var PITCH_54 = "A large self-watering rectangular planter for streetscapes, bike lanes, and entrances — no daily watering.";
 var APPLICATIONS = {
   ground: ["Protected bike lanes", "Streetscape beautification", "Outdoor patios / parklets", "School and community gardens"],
@@ -359,17 +371,57 @@ function parseSpecs(row, bullets){
   add("Product #", row.productNo || null);
   return rows;
 }
+/* Engineered Features: [CMS keyword, bold lead-in, explanation]. A feature
+   only shows when the product's CMS bullets actually mention it, so hanging
+   baskets and the sconce (no filler tube, no forklift slots) show just the
+   overflow drain and cleanout access they really have. */
 var FEATURE_PATTERNS = [
-  ["filler tube", "Filler tube with tethered cap"],
-  ["overflow drain", "Overflow drain — the planter is never over-saturated by rainfall or over-watering"],
-  ["cleanout", "Cleanout access"],
-  ["forklift", "Forklift / strap slots for moving and placement"]
+  ["filler tube", "Filler tube with tethered cap", "convenient top-fill access while preventing lost or vandalized caps."],
+  ["overflow drain", "Overflow drain", "the planter is never over-saturated by heavy rainfall or over-watering."],
+  ["cleanout", "Cleanout access", "simple reservoir maintenance between planting seasons."],
+  ["forklift", "Forklift & strap slots", "built-in lifting slots for fast, safe placement and relocation."]
 ];
 function parseFeatures(bullets, group){
   var feats=[]; var blob=bullets.join("\n").toLowerCase();
-  FEATURE_PATTERNS.forEach(function(p){ if(blob.indexOf(p[0])!==-1) feats.push(p[1]); });
-  if(group==="ground" && feats.indexOf("Built-in lifting slots")===-1) feats.push("Built-in lifting slots");
+  FEATURE_PATTERNS.forEach(function(p){ if(blob.indexOf(p[0])!==-1) feats.push([p[1], p[2]]); });
+  /* Ground planters all have lifting slots, even when the CMS bullets do
+     not call out the forklift/strap wording specifically. */
+  if(group==="ground" && blob.indexOf("forklift")===-1){
+    feats.push(["Built-in lifting slots", "for fast, safe placement and relocation."]);
+  }
   return feats;
+}
+/* Why It Works: [bold lead-in, explanation] pairs. Reservoir capacity and
+   filter-column count come from the product's own specs/bullets (the same
+   values parseSpecs puts in the spec table); generic wording when a
+   product has no value. The old "Built-in lifting slots" benefit is gone —
+   it duplicated the Engineered Features forklift bullet. */
+function benefitsFor(specs, bullets){
+  var res=null, cols=null, cones=null;
+  (specs||[]).forEach(function(r){
+    var m;
+    if(r[0]==="Reservoir"){ m=String(r[1]).match(/^([\d.]+)\s*L\b/); if(m) res=m[1]; }
+    if(r[0]==="Filter columns"){ cols=String(r[1]); }
+  });
+  if(!cols){
+    var m=(bullets||[]).join("\n").match(/(\d+)\s*filter cones?/i);
+    if(m) cones=m[1];
+  }
+  var capillary = cols
+    ? "Capillary action via "+cols+" filter column"+(cols==="1"?"":"s")
+    : cones
+      ? "Capillary action via "+cones+" filter cone"+(cones==="1"?"":"s")
+      : "Capillary action via filter columns";
+  return [
+    [res ? "Large "+res+" L water reservoir" : "Large water reservoir",
+     "eliminates daily watering schedules and cuts labour costs."],
+    ["Up to 80% reduction in water usage",
+     "compared to conventional top-watered planters."],
+    [capillary,
+     "feeds water upward through the soil, encouraging deep, resilient root growth."],
+    ["Dry soil surface area",
+     "reduces weed germination and keeps streetscapes cleaner."]
+  ];
 }
 function pick(obj){
   for(var i=1;i<arguments.length;i++){
@@ -512,13 +564,15 @@ function productFromItem(item){
     vals.forEach(function(v){ var d=wixDocUrl(v); if(d && !seenDocs[d.url]){ seenDocs[d.url]=true; docs.push(d); } });
   });
   var productNo = String(pick(item, "product", "productNumber", "productNo", "product #", "productNum")||"").replace(/^Product #\s*/, "");
+  var specs = parseSpecs({length:item.length||"", waterStorage:item.waterStorage||"", soilCapacity:item.soilCapacity||"", productNo:productNo}, bullets);
   return {
     title:title, group:group,
     sort: parseInt(item.sortOrder, 10) || 999,
     productNo: productNo,
     primary:primary, gallery:gallery, colors:colorPhotos, pitch:pitch,
-    specs: parseSpecs({length:item.length||"", waterStorage:item.waterStorage||"", soilCapacity:item.soilCapacity||"", productNo:productNo}, bullets),
+    specs: specs,
     features: parseFeatures(bullets, group),
+    benefits: benefitsFor(specs, bullets),
     applications: APPLICATIONS[group],
     docs: docs,
     weightsNote: (item.description||"").indexOf("*Weights may vary depending on soil/plants used")!==-1
@@ -674,13 +728,28 @@ function renderProduct(p){
   currentColors = null;
   showSlide(0);
   buildColorSection(p);
-  var b=""; BENEFITS.forEach(function(x){ b+="<li>"+esc(x)+"</li>"; });
-  $("benefitsList").innerHTML=b;
+  /* Two-card row: bold lead-in, then the explanation. Engineered Features
+     separates them with an em dash; Why It Works runs on, as in Dean's
+     reference layout. An empty card is hidden and the other goes full
+     width instead of leaving a blank box. */
+  function featItems(items, dash){
+    var out="";
+    (items||[]).forEach(function(x){
+      out += "<li><strong>"+esc(x[0])+"</strong>"+(dash?" — ":" ")+esc(x[1])+"</li>";
+    });
+    return out;
+  }
+  $("featuresList").innerHTML = featItems(p.features, true);
+  $("benefitsList").innerHTML = featItems(p.benefits, false);
+  var hasFeatures = !!(p.features && p.features.length);
+  var hasBenefits = !!(p.benefits && p.benefits.length);
+  $("featuresCard").style.display = hasFeatures ? "" : "none";
+  $("benefitsCard").style.display = hasBenefits ? "" : "none";
+  $("featGrid").style.display = (hasFeatures || hasBenefits) ? "" : "none";
+  $("featGrid").className = "feat-grid" + ((hasFeatures && hasBenefits) ? "" : " feat-single");
   var s=""; p.specs.forEach(function(r){ s+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"; });
   $("specBody").innerHTML=s;
   $("weightsNote").style.display = p.weightsNote ? "" : "none";
-  var f=""; p.features.forEach(function(x){ f+="<li>"+esc(x)+"</li>"; });
-  $("featuresList").innerHTML=f;
   var a=""; p.applications.forEach(function(x){ a+='<span class="chip">'+esc(x)+"</span>"; });
   $("appsChips").innerHTML=a;
   $("calcSection").style.display = p.group==="ground" ? "" : "none";
@@ -765,7 +834,7 @@ if(typeof ResizeObserver !== "undefined" && document.body){
 window.addEventListener("resize", sendHeight);
 window.addEventListener("load", sendHeight);
 sendHeight();
-if(typeof window!=="undefined"){ window.__test = { productFromItem:productFromItem, parseSpecs:parseSpecs, parseBullets:parseBullets, relatedFor:relatedFor, wixImageUrl:wixImageUrl, downloadCards:downloadCards, docDisplay:docDisplay, openColorChart:openColorChart, sendHeight:sendHeight, showSlide:showSlide, colorSlugFromUrl:colorSlugFromUrl, selectColor:selectColor, buildColorSection:buildColorSection }; }
+if(typeof window!=="undefined"){ window.__test = { productFromItem:productFromItem, parseSpecs:parseSpecs, parseBullets:parseBullets, parseFeatures:parseFeatures, benefitsFor:benefitsFor, relatedFor:relatedFor, wixImageUrl:wixImageUrl, downloadCards:downloadCards, docDisplay:docDisplay, openColorChart:openColorChart, sendHeight:sendHeight, showSlide:showSlide, colorSlugFromUrl:colorSlugFromUrl, selectColor:selectColor, buildColorSection:buildColorSection }; }
 })();
 </script>
 </body>
@@ -1059,7 +1128,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '48" Round End': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_bbf7399a04d2422a8b42eadd46194f57.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_ebe0de07920641e1b931f7d442f829f7.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-round-end-',
     cameraTarget: '0m 11.5m 0m',
     cameraOrbit: '38deg 68deg 150m',
@@ -1067,7 +1136,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '34" Square': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_8c17abb7b162421f99b8f94e1cb1bd3b.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_95c20f71eed74346b44763d4f4898be1.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-34in-square-',
     cameraTarget: '0m 13m 0m',
     cameraOrbit: '38deg 68deg 105m',
@@ -1083,10 +1152,12 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '24" Hanging Basket': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_ae1cb23f46834c619b2136a7cac14fee.glb',
+    /* Dec 21, 2026: new STL with chains (51.5" total height) replaces the
+       basket-only model; camera reframed for the full hanging height. */
+    glb: 'https://static.wixstatic.com/3d/d478b2_4612c91d4460456b8502c07885444d24.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-24in-',
-    cameraTarget: '0m 6.6m 0m',
-    cameraOrbit: '38deg 68deg 70m',
+    cameraTarget: '0m 25.75m 0m',
+    cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'sandstone',
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
@@ -1115,7 +1186,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '20" Hanging Basket': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_2aeef259e96546c8bd8f82a75b4eed00.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_75ae2f5290f04922982c3d59d2f38dd0.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-20in-',
     cameraTarget: '0m 4.75m 0m',
     cameraOrbit: '38deg 68deg 60m',
@@ -1124,7 +1195,7 @@ var AR_MODELS = {
   }
 };
 var AR_STONE = {greystone:1, sandstone:1, millstone:1, greenstone:1, bluestone:1};
-var arModel = null, arViewer = null, arOriginalBase = null, arPendingPick = null;
+var arModel = null, arViewer = null, arOriginalBase = null, arOriginalTextures = null, arPendingPick = null;
 var arStoneTexture = null, arStoneTexturePromise = null, arFineSandTexture = null, arFineSandTexturePromise = null, arViewerScriptLoading = false, arListenersOn = false;
 function arHexFor(slug){
   if(arModel && arModel.hexes && arModel.hexes[slug]) return arModel.hexes[slug];
@@ -1219,24 +1290,49 @@ function ensureFineSandTexture(){
   }
   return arFineSandTexturePromise;
 }
+/* Only the planter body gets colour-painted. Multi-material GLBs (the
+   24" Hanging Basket's dark chain_metal, Dec 21, 2026) keep their other
+   materials untouched; single-material models paint as before. */
+function arPaintableMats(mats){
+  var body = mats.filter(function(m){ return m.name === 'planter_body'; });
+  return body.length ? body : mats;
+}
 function arPaintModel(slug){
-  var mats = (arViewer.model && arViewer.model.materials) || [];
+  var mats = arPaintableMats((arViewer.model && arViewer.model.materials) || []);
   if(!mats.length) return;
   /* The model's baked colour is its default colour (black on the 20" Square,
      Millstone on the 54" / Sconce / Bowl / 42" Round): restore the captured
      base factor instead of painting over it - but apply the texture that
      matches the default colour's finish: stone speckle for the 5 stone
      finishes, fine sand for the standards. (Dec 5, 2026: the old code
-     always used fine sand here, so Millstone defaults showed no speckle.) */
+     always used fine sand here, so Millstone defaults showed no speckle.)
+     (Dec 6, 2026: the 6 newly uploaded GLBs carry the default colour BAKED
+     into a texture with a white factor - swapping in the near-white
+     procedural texture would wash them out to white. For those, restore
+     the captured baked texture per material instead; only materials that
+     never had a baked texture (the 8 flat GLBs) get the procedural one.
+     Restoring the captured texture also survives a round-trip: picking
+     another colour replaces it with the procedural texture, and picking
+     the default back restores the baked one.) */
   if(slug === arModel.defaultColor){
     mats.forEach(function(m){ if(arOriginalBase) m.pbrMetallicRoughness.setBaseColorFactor(arOriginalBase); });
+    var bare = [];
+    mats.forEach(function(m, i){
+      var orig = (arOriginalTextures && arOriginalTextures[i]) || null;
+      if(orig){
+        try{ m.pbrMetallicRoughness.baseColorTexture.setTexture(orig); }catch(e){}
+      } else {
+        bare.push(m);
+      }
+    });
+    if(!bare.length) return;
     if(AR_STONE[slug]){
       ensureStoneTexture().then(function(tex){
-        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+        if(tex) bare.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
       });
     } else {
       ensureFineSandTexture().then(function(tex){
-        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+        if(tex) bare.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
       });
     }
     return;
@@ -1319,7 +1415,9 @@ function buildARSection(p){
      top rim and the base). Zoomable 25m-90m. */
   if(model.cameraOrbit) mv.setAttribute('camera-orbit', model.cameraOrbit);
   mv.setAttribute('min-camera-orbit', 'auto auto 25m');
-  mv.setAttribute('max-camera-orbit', 'auto auto 90m');
+  /* 200m max so tall/large models' initial orbits (up to 170m) are not
+     clamped; the chained 24" basket frames at 150m (Dec 21, 2026). */
+  mv.setAttribute('max-camera-orbit', 'auto auto 200m');
   mv.setAttribute('alt', '3D model of the Sybertech ' + p.title + ' planter');
   /* Swatches in the shell's chart order, split into the same two groups as
      the page's colour panel: Standard color, then Stone finish. */
@@ -1351,8 +1449,18 @@ function buildARSection(p){
     var expBtn = $('arExpandBtn');
     if(expBtn) expBtn.addEventListener('click', toggleExpand);
     mv.addEventListener('load', function(){
-      var mats = (mv.model && mv.model.materials) || [];
+      var mats = arPaintableMats((mv.model && mv.model.materials) || []);
       if(mats.length && mats[0].pbrMetallicRoughness) arOriginalBase = mats[0].pbrMetallicRoughness.baseColorFactor.slice();
+      /* Capture each material's baked base-colour texture (null when the
+         GLB has none): the default-colour branch restores it, so
+         baked-texture GLBs (the 6 new uploads) survive a colour
+         round-trip instead of washing out to white. */
+      arOriginalTextures = mats.map(function(m){
+        try{
+          var bt = m.pbrMetallicRoughness && m.pbrMetallicRoughness.baseColorTexture;
+          return (bt && bt.texture) || null;
+        }catch(e){ return null; }
+      });
       if(arPendingPick){ var pk = arPendingPick; arPendingPick = null; if(barrierMode) barrierPaint(pk); else arPaintModel(pk); }
     });
     mv.addEventListener('pointerdown', function(){ if(mv.hasAttribute('auto-rotate')) mv.removeAttribute('auto-rotate'); });
@@ -1413,11 +1521,17 @@ BARRIER_JS = r"""/* ---- Divider barrier mode (Dec 6, 2026, Dean) ----
    per barrier (planter seated on the barrier), switched by a dropdown in
    the AR card; the planter colour is a runtime tint of the GLB material
    named 'planter_body' (the barrier's 'concrete' material is never
-   touched). AR is wired to the Millstone base USDZ per barrier from
+   touched) - stone finishes also get the procedural speckle texture, the
+   same finish the other planters show (Dec 6, 2026, Dean). AR is wired to the Millstone base USDZ per barrier from
    swrl-ar-barriers - per-colour barrier USDZ do not exist yet, so iOS AR
    always shows Millstone for now. A barrier is always shown (default
-   Median 810); there is no standalone non-barrier AR card for the
-   Divider. Other products never enter barrier mode. */
+   Roadside 686 (CTB-3)); there is no standalone non-barrier AR card for the
+   Divider. Other products never enter barrier mode.
+   The view always starts with the planter facing the field of view
+   (Dec 6, 2026, Dean): azimuth 250deg is the planter's front (long side,
+   panel details), verified by Blender renders of the Roadside 686 GLB -
+   the old 55deg start showed the barrier's face with the planter behind
+   it. A barrier change returns the view to that front-facing start. */
 var BARRIERS = [
   {slug:'median-810', name:'Median 810', code:'CMB'},
   {slug:'pier-810', name:'Pier 810', code:'CPB'},
@@ -1428,7 +1542,12 @@ var BARRIERS = [
 ];
 var BARRIER_GLB_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/barrier-test-';
 var BARRIER_USDZ_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/divider-';
-var barrierMode = false, barrierColor = 'millstone', barrierCurrent = 'median-810', barrierListenersOn = false;
+var barrierMode = false, barrierColor = 'millstone', barrierCurrent = 'roadside-686', barrierListenersOn = false;
+/* Front-facing start orbit for the Divider barrier viewer: azimuth 250deg
+   faces the planter's front (long side, panel details), polar 60deg,
+   auto distance (FOV 32deg). Set on load and reset on every barrier
+   change, so the view always opens on the planter's front. */
+var BARRIER_START_ORBIT = '250deg 60deg auto';
 function barrierName(b){ return b.name + (b.code ? ' (' + b.code + ')' : ''); }
 function barrierPaint(slug){
   barrierColor = slug;
@@ -1439,7 +1558,23 @@ function barrierPaint(slug){
   var mats = arViewer.model.materials || [];
   for(var i=0;i<mats.length;i++){
     if(mats[i].name === 'planter_body'){
+      /* Stone finishes show the real stone finish (Dec 6, 2026, Dean):
+         the barrier GLB's planter_body is factor-only, so a flat factor
+         alone reads as a plain tint. Apply the same procedural speckle
+         texture arPaintModel() uses for stone slugs on the other
+         planters (same AR_STONE set). Standard colours keep the flat
+         tint: clear any stone texture a previous stone pick left behind,
+         so the speckle cannot leak into a standard colour. */
       mats[i].pbrMetallicRoughness.setBaseColorFactor(hexToLinear(arHexFor(slug)));
+      if(AR_STONE[slug]){
+        (function(m){
+          ensureStoneTexture().then(function(tex){
+            if(tex) m.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
+          });
+        })(mats[i]);
+      } else {
+        try{ mats[i].pbrMetallicRoughness.baseColorTexture.setTexture(null); }catch(e){}
+      }
     }
   }
 }
@@ -1452,6 +1587,9 @@ function selectBarrier(slug){
   arViewer.setAttribute('src', BARRIER_GLB_BASE + slug + '.glb');
   arViewer.setAttribute('ios-src', BARRIER_USDZ_BASE + slug + '-millstone.usdz');
   arViewer.setAttribute('alt', '48" Divider planter seated on a ' + barrierName(b) + ' barrier');
+  /* The view always returns to the front-facing start on a barrier
+     change (Dec 6, 2026, Dean) - never stays at the user's rotated angle. */
+  arViewer.setAttribute('camera-orbit', BARRIER_START_ORBIT);
   /* Colour is re-applied on the viewer's load event (see below), so the
      picked colour survives a barrier change. */
 }
@@ -1461,7 +1599,7 @@ function setupBarrierMode(){
   var intro = $('barrierIntro'); if(intro) intro.style.display = '';
   var srow = $('barrierSelectRow'); if(srow) srow.style.display = '';
   var note = $('barrierNote'); if(note) note.style.display = '';
-  var t = $('arTitle'); if(t) t.textContent = 'See it on a barrier';
+  var t = $('arTitle'); if(t) t.textContent = 'See it on a barrier & View In your space';
   var sel = $('barrierSelect');
   if(sel && !sel.options.length){
     for(var i=0;i<BARRIERS.length;i++){
@@ -1472,11 +1610,14 @@ function setupBarrierMode(){
     sel.addEventListener('change', function(){ selectBarrier(sel.value); });
   }
   if(sel) sel.value = barrierCurrent;
-  /* Barrier camera: the test page's framing (no camera-target, FOV 32deg,
-     orbit in inches) - the barrier + planter is a much bigger model than
-     the planter alone, so the Divider's metre framing does not fit. */
+  /* Barrier camera (Dec 6, 2026, Dean): the view always starts with the
+     planter facing the field of view - azimuth 250deg is the planter's
+     front (long side, panel details), verified by Blender renders of the
+     Roadside 686 GLB; no camera-target, FOV 32deg, orbit in inches - the
+     barrier + planter is a much bigger model than the planter alone, so
+     the Divider's metre framing does not fit. */
   mv.removeAttribute('camera-target');
-  mv.setAttribute('camera-orbit', '55deg 60deg auto');
+  mv.setAttribute('camera-orbit', BARRIER_START_ORBIT);
   mv.setAttribute('field-of-view', '32deg');
   mv.setAttribute('min-camera-orbit', 'auto auto 60in');
   mv.setAttribute('max-camera-orbit', 'auto auto 600in');

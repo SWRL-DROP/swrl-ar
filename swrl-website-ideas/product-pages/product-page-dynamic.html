@@ -151,6 +151,21 @@ ul.tight li::marker{color:var(--green-bright)}
 .sw-name{font-size:11px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.25;min-width:0;max-width:100%}
 @media(max-width:720px){.gal-side{flex-direction:column}.gal-side .color-section{flex:1 1 auto}}
 :focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+/* Engineered Features + Why It Works: two cards side by side (dynamic
+   shell only, so the static pages keep the shared CSS untouched). */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
+.feat-grid.feat-single{grid-template-columns:1fr}
+.feat-grid section.card{margin-top:0;padding:26px 28px;border-radius:16px;box-shadow:0 6px 20px rgba(19,32,23,.06),0 1px 4px rgba(19,32,23,.05)}
+.feat-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.feat-head h2{margin:0;font-size:21px}
+.feat-icon{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:#e8f3ea;color:var(--green);display:flex;align-items:center;justify-content:center}
+.feat-icon svg{width:20px;height:20px}
+ul.feat-list{margin:0;padding:0;list-style:none}
+ul.feat-list li{position:relative;padding-left:20px;margin:0 0 14px;line-height:1.55;color:var(--ink-2);font-size:15.5px}
+ul.feat-list li:last-child{margin-bottom:0}
+ul.feat-list li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+ul.feat-list strong{color:var(--ink);font-weight:800}
+@media(max-width:719px){.feat-grid{grid-template-columns:1fr}.feat-grid section.card{padding:22px}}
 </style>
 <style>
 /* 3D + AR section (compact) - shows only for products with a 3D model
@@ -283,15 +298,17 @@ ul.tight li::marker{color:var(--green-bright)}
       <p class="spec-note" id="weightsNote">*Weights may vary depending on soil/plants used</p>
     </section>
 
-    <section class="card" aria-label="Features">
-      <h2>Features</h2>
-      <ul class="tight" id="featuresList"></ul>
+    <div class="feat-grid" id="featGrid">
+    <section class="card" id="featuresCard" aria-label="Engineered Features">
+      <div class="feat-head"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="9" r="2.4" fill="#e8f3ea"/><circle cx="12" cy="15" r="2.4" fill="#e8f3ea"/><circle cx="18" cy="7" r="2.4" fill="#e8f3ea"/></svg></span><h2>Engineered Features</h2></div>
+      <ul class="feat-list" id="featuresList"></ul>
     </section>
 
-    <section class="card" aria-label="Key benefits">
-      <h2>Why it works</h2>
-      <ul class="tight" id="benefitsList"></ul>
+    <section class="card" id="benefitsCard" aria-label="Why It Works">
+      <div class="feat-head"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2c3.4 4.1 5.8 7.4 5.8 10.2a5.8 5.8 0 1 1-11.6 0C6.2 10.6 8.6 7.3 12 3.2Z"/></svg></span><h2>Why It Works</h2></div>
+      <ul class="feat-list" id="benefitsList"></ul>
     </section>
+    </div>
 
     <section class="card" aria-label="Applications">
       <h2>Where it works</h2>
@@ -342,7 +359,7 @@ var DOCS_CATALOGUE = {"54\" Rectangular": [["Planter Installation Instructions 2
    needs no tint (the original photo IS the base color) and maps to the
    primary image. */
 var COLOR_CATALOGUE = {"54\" Rectangular": {"teal": "https://static.wixstatic.com/media/d478b2_492b293e0bb7485eb5940dc1cb402670~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_d92266a44f8f4071aa980a259c548225~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "orange": "https://static.wixstatic.com/media/d478b2_3010d5f09442445c811a5d56e4eb5c4b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_7d41e19a9c4a4010a85fe4603eb47d7d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "red": "https://static.wixstatic.com/media/d478b2_e688dcc0e9684e1cbe9ff51cfe860b79~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_2f23637b6c27476a8b3169e0d7bd7dbc~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_f662b0c6f2d2445c996d6e1132809f04~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_07376d236ecf41d8a322e16de8c6b9bb~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "grey": "https://static.wixstatic.com/media/d478b2_6c89dfbea3e84b3caf795e12d863c060~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_b5cb2ebf94594fd7ba5922b85a505e95~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_dc4845a4ebca48f39926d550bebdc768~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_f703332f301c4d9092ddbd4e572cdfa5~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "black": "https://static.wixstatic.com/media/d478b2_7dcc24f3bc974f648f70abdfb836e477~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_babd56609b58488bb717f629b562a2a9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_a3b46df473ae429ca69e65fc4b66fc5c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_01a2ff58da28444cbb28f29513f0c59d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Planter-dark-brown.JPG"}, "48\" Flat End": {}, "48\" Round End": {"teal": "https://static.wixstatic.com/media/d478b2_fb04af9cee3d4dddafe16fb4c9b519cf~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_87e3c61d8caf4652a051d661e3644e86~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_ceb3dc4a78f94527a9f305a74adcd7f4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "red": "https://static.wixstatic.com/media/d478b2_db43ee6ecc39401cb41777de353d5364~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "orange": "https://static.wixstatic.com/media/d478b2_f76262422af94a83812a99f1e28fa5f2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_6975fd3c10e84ebf8d0b896ab9380b60~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_7c4572101302484085c631e8a056b5d1~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_a12bf6e75aa4499f838eb7a522f8456c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_d8c6b88cb0c344fbad5c6c315bf786c2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_f10d89722b33454bb1d125576213efd9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_9b2953d0bbd8468c96c569fd36c70e21~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "black": "https://static.wixstatic.com/media/d478b2_4c29a2d6870c47d49bf4dc69366b56fb~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_9ecee07aa9434a818b025577285c52e4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_ce77f903a6ff423fb34cbf82cb4d648b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_1c1db5624a9d4c589354154bbcd6fc38~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg"}, "30\" Round": {"teal": "https://static.wixstatic.com/media/d478b2_5dddfcfb14194700b27ac694710f9264~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_37df56e60a454d02b71019aab5d5cfc0~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_17a8c5caf96844238b9279a8ced3c2a2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "red": "https://static.wixstatic.com/media/d478b2_0296352236c440ad847840c5625f0562~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_58d8bd8d93cc4b74bcb5380e6a075d6c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_d760c8bfa12a4ab98e9f021275304543~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_092ad84d5b0b4a36b45a71ff368a7f77~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_45b6924e16254284bd803d949b9eb31d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_1b320633f9874166b83f8ad594a04690~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_137ee2b5fb4847e3bfc446805bf524e2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_e2d5d114e64d49508ed9c35ac091ee0d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_3b2438cc9be045fc8ab803a2fb2fa68f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "black": "https://static.wixstatic.com/media/d478b2_76ec0c29f1584dbdb8a9b06bf0289c94~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_1b53570ba74f4493ad5be226abb4022a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_7125efc180e74c6092eb43a6896d5566~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_6c3af43622d84ceebec04d35a56a39fa~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg"}, "36\" Round": {"teal": "https://static.wixstatic.com/media/d478b2_5dddfcfb14194700b27ac694710f9264~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_37df56e60a454d02b71019aab5d5cfc0~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_17a8c5caf96844238b9279a8ced3c2a2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "red": "https://static.wixstatic.com/media/d478b2_0296352236c440ad847840c5625f0562~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_58d8bd8d93cc4b74bcb5380e6a075d6c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_d760c8bfa12a4ab98e9f021275304543~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_092ad84d5b0b4a36b45a71ff368a7f77~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_45b6924e16254284bd803d949b9eb31d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_1b320633f9874166b83f8ad594a04690~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_137ee2b5fb4847e3bfc446805bf524e2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_e2d5d114e64d49508ed9c35ac091ee0d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_3b2438cc9be045fc8ab803a2fb2fa68f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "black": "https://static.wixstatic.com/media/d478b2_76ec0c29f1584dbdb8a9b06bf0289c94~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_1b53570ba74f4493ad5be226abb4022a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_7125efc180e74c6092eb43a6896d5566~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_6c3af43622d84ceebec04d35a56a39fa~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg"}, "42\" Round": {"teal": "https://static.wixstatic.com/media/d478b2_5dddfcfb14194700b27ac694710f9264~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_37df56e60a454d02b71019aab5d5cfc0~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_17a8c5caf96844238b9279a8ced3c2a2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "red": "https://static.wixstatic.com/media/d478b2_0296352236c440ad847840c5625f0562~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_58d8bd8d93cc4b74bcb5380e6a075d6c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_d760c8bfa12a4ab98e9f021275304543~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_092ad84d5b0b4a36b45a71ff368a7f77~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_45b6924e16254284bd803d949b9eb31d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "grey": "https://static.wixstatic.com/media/d478b2_137ee2b5fb4847e3bfc446805bf524e2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_1b320633f9874166b83f8ad594a04690~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_e2d5d114e64d49508ed9c35ac091ee0d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_3b2438cc9be045fc8ab803a2fb2fa68f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "black": "https://static.wixstatic.com/media/d478b2_76ec0c29f1584dbdb8a9b06bf0289c94~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_1b53570ba74f4493ad5be226abb4022a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_6c3af43622d84ceebec04d35a56a39fa~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_7125efc180e74c6092eb43a6896d5566~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg"}, "34\" Square": {"teal": "https://static.wixstatic.com/media/d478b2_9e79dda81417406c879ba7fb082bf8ed~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_42b1a591616e43b69934ed1e2db9f351~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "red": "https://static.wixstatic.com/media/d478b2_86d29b94ee534b47b37fad679ecf2b0f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_f496f870aa8f47ecadef532dad403cd4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_f3ad68873ec249c1a3315adf24e1cb61~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_05703ab1cdc746df9fcea8094b967329~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_c828608c6b4b40f98f0397a78f5a9bf6~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_1520ee7a20ab4a8cb124e163a1c3d8af~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_7c81fa8e0c534c07ac4237d6ae182e8d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_40b00585e58040a98b58595c94342f38~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_fd787eb2e8de4a2d99f017a4dc2ce758~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_0872e7a4f1eb4e1a81ecec6de44043b9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_6d42d456ff964cb58966cba6af03bc53~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "black": "https://static.wixstatic.com/media/d478b2_68adc1f81e874c38b90f897761103972~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.JPG", "millstone": "https://static.wixstatic.com/media/d478b2_7317c1cbd6094231b77cf5442b44ed3d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-millstone.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_3185af06adaa4e49b1e61f3984ae19b3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/Planter-Dark-Brown.JPG"}, "33\" Conical": {"teal": "https://static.wixstatic.com/media/d478b2_addc5441754c4b86a6a1060258bc4b97~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_269a976a8bab42a5a66810238e9e01ed~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_d65c26f9e9d1402b82bf2bf4d81de172~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "red": "https://static.wixstatic.com/media/d478b2_7a53b7df4db5466083231aee41310880~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_97bef6034bab4bec9f82ee77f7efd831~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_f55e60dc4efd4559ae215be96dabea3d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_80867cb54bf145099ebd405102869959~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_18e7d5575ba5458481826e25f01cb7fa~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_ac09f347662749f7a559f35379730551~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_9a9e64a19d4d466b8427bac3b97e6350~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_78192f3c0f294d7ea87f9b894df59a4c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_29a76975edd644779479f92317e73414~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_888a3ad40699484988d5d7d324bee927~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "black": "https://static.wixstatic.com/media/d478b2_fabdd54a4e75446098f5d8f1610728d6~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_26433ea9f0e14918abf1f666a1bc8d54~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_edb79320fc204bd685b94a28c5463a8b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg"}, "36\" Bowl Planter": {}, "48\" Divider": {"teal": "https://static.wixstatic.com/media/d478b2_d890f55005444db2837c27f6c5ffd13b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_4465b961135b4fd2a2f53aadfa10d94b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "tan": "https://static.wixstatic.com/media/d478b2_4747f0be66cc442e87e48edd2ce1a4c6~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "red": "https://static.wixstatic.com/media/d478b2_bff00fdbce764a1f893355057d38eead~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_bb044e2089cd49a6903abd616228478f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_8ae751cd0fe64ad29f599b39ee542893~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_ca059e6476c24fde852524ee7a3cea0f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_ffb1c08dcc2e43818e07f4c6ea65801f~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_8727f61b4e98444cb560beec2e88b1f9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_9b4670eb523848d9a53de626f195c3d2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_d7008c1e458049ab826f5136f65dabb3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_d81b0b20db26461d9bd857450ec3ce54~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_cdcdf32d2deb4b689b332bb8f27d3485~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_711660189a37422a86e92c67a23c52a3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_22fbbd41164a402bbd762e37dc52989a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "black": "https://static.wixstatic.com/media/d478b2_2f275de58ec64c93867823f3afad421a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg"}, "20\" Square": {}, "Sconce": {"teal": "https://static.wixstatic.com/media/d478b2_7d99c04e578c41da8588bf8a6e0c0ad1~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "sandstone": "https://static.wixstatic.com/media/d478b2_68042fd103274d51857bdea32ad3544e~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-sandstone.jpg", "tan": "https://static.wixstatic.com/media/d478b2_2ed9d1bb3233407389497d1d69ca936b~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "red": "https://static.wixstatic.com/media/d478b2_0d30b57de72a4a7ca70ed121b678c56c~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_b9fa43b825244e9a8dac66717896d471~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_f0cce1cde7964b188c5d7e79cfafddf7~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_86cffb8236304b6b892b0c7dc3754af2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_66f7b374b34d40d6804377b72cae2fda~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_95aba64b937c41fe8e69724417f4ccc0~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_a3635de67f104694a7af66810ed21a44~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_73cbc5868fe04127b9538b597e1c7c00~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_7a03fbbe8b5545d4867b2004b63ce813~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "black": "https://static.wixstatic.com/media/d478b2_8236c440d06b4ef9ae910727f16b8417~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_85e66111d7174acb905f83fac647ee6d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_a01c3e9efc9d4a7db2b6ed6d943548e9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_177f34a97d49448590794bbbd59979ec~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg"}, "20\" Hanging Basket": {"teal": "https://static.wixstatic.com/media/d478b2_8b07ee607ac5471f8d6fc67c2988b267~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_0026f8b2202a453a8f4c69be0790417d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "red": "https://static.wixstatic.com/media/d478b2_6ddbafd2750940d7b92d47323ca4dab3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_9564b0f697e6473faff48ee004971565~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_c2008323d9124c47bc9888f1bbd0b7cd~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_3336001e764943ad94b51d930e4dab79~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_9ec1a840b33f4de089f96db4f04dd007~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_646b17f055fa47c894bcf8714c04dc70~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_6e7e1403ff6d443dbf59c397627b3fa9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_696276ef3eeb433585f0ff2b2017baf2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_7d5fcacdcb3748ea96d7df2c859c1969~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_e5263dbce1c84f3a92cdab44f3526e88~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_ee7fc8f5970048c090cf3c5e205cff1a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "black": "https://static.wixstatic.com/media/d478b2_47ce59cffa2e4ea58a946694883bb7f4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_be89090c85bb428ca0484b3ca599daac~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg"}, "24\" Hanging Basket": {"teal": "https://static.wixstatic.com/media/d478b2_8b07ee607ac5471f8d6fc67c2988b267~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-teal.jpg", "tan": "https://static.wixstatic.com/media/d478b2_0026f8b2202a453a8f4c69be0790417d~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-tan.jpg", "red": "https://static.wixstatic.com/media/d478b2_6ddbafd2750940d7b92d47323ca4dab3~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-red.jpg", "recycle-blue": "https://static.wixstatic.com/media/d478b2_9564b0f697e6473faff48ee004971565~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-recycle-blue.jpg", "orange": "https://static.wixstatic.com/media/d478b2_c2008323d9124c47bc9888f1bbd0b7cd~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-orange.jpg", "magenta": "https://static.wixstatic.com/media/d478b2_3336001e764943ad94b51d930e4dab79~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-magenta.jpg", "lime-green": "https://static.wixstatic.com/media/d478b2_9ec1a840b33f4de089f96db4f04dd007~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-lime-green.jpg", "greystone": "https://static.wixstatic.com/media/d478b2_646b17f055fa47c894bcf8714c04dc70~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greystone.jpg", "grey": "https://static.wixstatic.com/media/d478b2_6e7e1403ff6d443dbf59c397627b3fa9~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-grey.jpg", "greenstone": "https://static.wixstatic.com/media/d478b2_696276ef3eeb433585f0ff2b2017baf2~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-greenstone.jpg", "dark-green": "https://static.wixstatic.com/media/d478b2_7d5fcacdcb3748ea96d7df2c859c1969~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-green.jpg", "bluestone": "https://static.wixstatic.com/media/d478b2_e5263dbce1c84f3a92cdab44f3526e88~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-bluestone.jpg", "dark-brown": "https://static.wixstatic.com/media/d478b2_ee7fc8f5970048c090cf3c5e205cff1a~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-brown.jpg", "black": "https://static.wixstatic.com/media/d478b2_47ce59cffa2e4ea58a946694883bb7f4~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-black.jpg", "dark-blue": "https://static.wixstatic.com/media/d478b2_be89090c85bb428ca0484b3ca599daac~mv2.jpg/v1/fit/w_1200,h_900,al_c,q_80,enc_avif,quality_auto/planter-dark-blue.jpg"}};
-var COLORS = [["Black", "black", "#21252e"], ["Grey", "grey", "#929dbd"], ["Dark Green", "dark-green", "#1c3532"], ["Lime Green", "lime-green", "#01a14b"], ["Dark Blue", "dark-blue", "#0a2c5c"], ["Recycle Blue", "recycle-blue", "#1487d8"], ["Teal", "teal", "#25bfbd"], ["Red", "red", "#910a1e"], ["Orange", "orange", "#e42c0f"], ["Dark Brown", "dark-brown", "#2a2420"], ["Tan", "tan", "#ac6645"], ["Magenta", "magenta", "#b136a0"], ["Greystone", "greystone", "#b7b6b1"], ["Sandstone", "sandstone", "#c4b68b"], ["Millstone", "millstone", "#94938b"], ["Greenstone", "greenstone", "#3d8274"], ["Bluestone", "bluestone", "#3067a7"]];
+var COLORS = [["Black", "black", "#21252e"], ["Grey", "grey", "#929dbd"], ["Dark Green", "dark-green", "#2e4744"], ["Lime Green", "lime-green", "#01a14b"], ["Dark Blue", "dark-blue", "#0a2c5c"], ["Recycle Blue", "recycle-blue", "#1487d8"], ["Teal", "teal", "#25bfbd"], ["Red", "red", "#910a1e"], ["Orange", "orange", "#b92f15"], ["Dark Brown", "dark-brown", "#563e37"], ["Tan", "tan", "#ac6645"], ["Magenta", "magenta", "#b136a0"], ["Greystone", "greystone", "#9c9b96"], ["Sandstone", "sandstone", "#a48a70"], ["Millstone", "millstone", "#736b6d"], ["Greenstone", "greenstone", "#3d8274"], ["Bluestone", "bluestone", "#3067a7"]];
 /* Base color per product: the color of the product's primary photo, which
    needs no tint and is the default selection. 54" Rectangular is Millstone;
    34" Square is Sandstone (Dean, Nov 15). Anything not listed defaults to
@@ -350,13 +367,8 @@ var COLORS = [["Black", "black", "#21252e"], ["Grey", "grey", "#929dbd"], ["Dark
 var BASE_COLORS = {"34\" Square": "sandstone"};
 function baseSlug(title){ return BASE_COLORS[title] || "millstone"; }
 var currentBaseSlug = "millstone";
-var BENEFITS = [
-  "Large water reservoir that eliminates daily watering",
-  "Up to 80% reduction in water usage",
-  "Filter columns feed water up through the soil by capillary action, encouraging deep root growth",
-  "Dry surface area means less weed growth and a cleaner presentation",
-  "Built-in lifting slots for easy relocation"
-];
+/* Why It Works bullets are built per product by benefitsFor() below, so the
+   reservoir capacity and filter-column count match the planter on screen. */
 var PITCH_54 = "A large self-watering rectangular planter for streetscapes, bike lanes, and entrances — no daily watering.";
 var APPLICATIONS = {
   ground: ["Protected bike lanes", "Streetscape beautification", "Outdoor patios / parklets", "School and community gardens"],
@@ -516,17 +528,57 @@ function parseSpecs(row, bullets){
   add("Product #", row.productNo || null);
   return rows;
 }
+/* Engineered Features: [CMS keyword, bold lead-in, explanation]. A feature
+   only shows when the product's CMS bullets actually mention it, so hanging
+   baskets and the sconce (no filler tube, no forklift slots) show just the
+   overflow drain and cleanout access they really have. */
 var FEATURE_PATTERNS = [
-  ["filler tube", "Filler tube with tethered cap"],
-  ["overflow drain", "Overflow drain — the planter is never over-saturated by rainfall or over-watering"],
-  ["cleanout", "Cleanout access"],
-  ["forklift", "Forklift / strap slots for moving and placement"]
+  ["filler tube", "Filler tube with tethered cap", "convenient top-fill access while preventing lost or vandalized caps."],
+  ["overflow drain", "Overflow drain", "the planter is never over-saturated by heavy rainfall or over-watering."],
+  ["cleanout", "Cleanout access", "simple reservoir maintenance between planting seasons."],
+  ["forklift", "Forklift & strap slots", "built-in lifting slots for fast, safe placement and relocation."]
 ];
 function parseFeatures(bullets, group){
   var feats=[]; var blob=bullets.join("\n").toLowerCase();
-  FEATURE_PATTERNS.forEach(function(p){ if(blob.indexOf(p[0])!==-1) feats.push(p[1]); });
-  if(group==="ground" && feats.indexOf("Built-in lifting slots")===-1) feats.push("Built-in lifting slots");
+  FEATURE_PATTERNS.forEach(function(p){ if(blob.indexOf(p[0])!==-1) feats.push([p[1], p[2]]); });
+  /* Ground planters all have lifting slots, even when the CMS bullets do
+     not call out the forklift/strap wording specifically. */
+  if(group==="ground" && blob.indexOf("forklift")===-1){
+    feats.push(["Built-in lifting slots", "for fast, safe placement and relocation."]);
+  }
   return feats;
+}
+/* Why It Works: [bold lead-in, explanation] pairs. Reservoir capacity and
+   filter-column count come from the product's own specs/bullets (the same
+   values parseSpecs puts in the spec table); generic wording when a
+   product has no value. The old "Built-in lifting slots" benefit is gone —
+   it duplicated the Engineered Features forklift bullet. */
+function benefitsFor(specs, bullets){
+  var res=null, cols=null, cones=null;
+  (specs||[]).forEach(function(r){
+    var m;
+    if(r[0]==="Reservoir"){ m=String(r[1]).match(/^([\d.]+)\s*L\b/); if(m) res=m[1]; }
+    if(r[0]==="Filter columns"){ cols=String(r[1]); }
+  });
+  if(!cols){
+    var m=(bullets||[]).join("\n").match(/(\d+)\s*filter cones?/i);
+    if(m) cones=m[1];
+  }
+  var capillary = cols
+    ? "Capillary action via "+cols+" filter column"+(cols==="1"?"":"s")
+    : cones
+      ? "Capillary action via "+cones+" filter cone"+(cones==="1"?"":"s")
+      : "Capillary action via filter columns";
+  return [
+    [res ? "Large "+res+" L water reservoir" : "Large water reservoir",
+     "eliminates daily watering schedules and cuts labour costs."],
+    ["Up to 80% reduction in water usage",
+     "compared to conventional top-watered planters."],
+    [capillary,
+     "feeds water upward through the soil, encouraging deep, resilient root growth."],
+    ["Dry soil surface area",
+     "reduces weed germination and keeps streetscapes cleaner."]
+  ];
 }
 function pick(obj){
   for(var i=1;i<arguments.length;i++){
@@ -669,13 +721,15 @@ function productFromItem(item){
     vals.forEach(function(v){ var d=wixDocUrl(v); if(d && !seenDocs[d.url]){ seenDocs[d.url]=true; docs.push(d); } });
   });
   var productNo = String(pick(item, "product", "productNumber", "productNo", "product #", "productNum")||"").replace(/^Product #\s*/, "");
+  var specs = parseSpecs({length:item.length||"", waterStorage:item.waterStorage||"", soilCapacity:item.soilCapacity||"", productNo:productNo}, bullets);
   return {
     title:title, group:group,
     sort: parseInt(item.sortOrder, 10) || 999,
     productNo: productNo,
     primary:primary, gallery:gallery, colors:colorPhotos, pitch:pitch,
-    specs: parseSpecs({length:item.length||"", waterStorage:item.waterStorage||"", soilCapacity:item.soilCapacity||"", productNo:productNo}, bullets),
+    specs: specs,
     features: parseFeatures(bullets, group),
+    benefits: benefitsFor(specs, bullets),
     applications: APPLICATIONS[group],
     docs: docs,
     weightsNote: (item.description||"").indexOf("*Weights may vary depending on soil/plants used")!==-1
@@ -853,7 +907,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '48" Round End': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_bbf7399a04d2422a8b42eadd46194f57.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_ebe0de07920641e1b931f7d442f829f7.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-48in-round-end-',
     cameraTarget: '0m 11.5m 0m',
     cameraOrbit: '38deg 68deg 150m',
@@ -861,7 +915,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '34" Square': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_8c17abb7b162421f99b8f94e1cb1bd3b.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_95c20f71eed74346b44763d4f4898be1.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-34in-square-',
     cameraTarget: '0m 13m 0m',
     cameraOrbit: '38deg 68deg 105m',
@@ -877,10 +931,12 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '24" Hanging Basket': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_ae1cb23f46834c619b2136a7cac14fee.glb',
+    /* Dec 21, 2026: new STL with chains (51.5" total height) replaces the
+       basket-only model; camera reframed for the full hanging height. */
+    glb: 'https://static.wixstatic.com/3d/d478b2_4612c91d4460456b8502c07885444d24.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-24in-',
-    cameraTarget: '0m 6.6m 0m',
-    cameraOrbit: '38deg 68deg 70m',
+    cameraTarget: '0m 25.75m 0m',
+    cameraOrbit: '38deg 68deg 150m',
     defaultColor: 'sandstone',
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
@@ -909,7 +965,7 @@ var AR_MODELS = {
     hexes: {black:'#21252e', grey:'#929dbd', 'dark-green':'#2e4744', 'lime-green':'#01a14b', 'dark-blue':'#0a2c5c', 'recycle-blue':'#1487d8', teal:'#25bfbd', red:'#910a1e', orange:'#b92f15', 'dark-brown':'#563e37', tan:'#ac6645', magenta:'#b136a0', greystone:'#9c9b96', sandstone:'#a48a70', millstone:'#736b6d', greenstone:'#3d8274', bluestone:'#3067a7'}
   },
   '20" Hanging Basket': {
-    glb: 'https://static.wixstatic.com/3d/d478b2_2aeef259e96546c8bd8f82a75b4eed00.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_75ae2f5290f04922982c3d59d2f38dd0.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-20in-',
     cameraTarget: '0m 4.75m 0m',
     cameraOrbit: '38deg 68deg 60m',
@@ -918,7 +974,7 @@ var AR_MODELS = {
   }
 };
 var AR_STONE = {greystone:1, sandstone:1, millstone:1, greenstone:1, bluestone:1};
-var arModel = null, arViewer = null, arOriginalBase = null, arPendingPick = null;
+var arModel = null, arViewer = null, arOriginalBase = null, arOriginalTextures = null, arPendingPick = null;
 var arStoneTexture = null, arStoneTexturePromise = null, arFineSandTexture = null, arFineSandTexturePromise = null, arViewerScriptLoading = false, arListenersOn = false;
 function arHexFor(slug){
   if(arModel && arModel.hexes && arModel.hexes[slug]) return arModel.hexes[slug];
@@ -1013,24 +1069,49 @@ function ensureFineSandTexture(){
   }
   return arFineSandTexturePromise;
 }
+/* Only the planter body gets colour-painted. Multi-material GLBs (the
+   24" Hanging Basket's dark chain_metal, Dec 21, 2026) keep their other
+   materials untouched; single-material models paint as before. */
+function arPaintableMats(mats){
+  var body = mats.filter(function(m){ return m.name === 'planter_body'; });
+  return body.length ? body : mats;
+}
 function arPaintModel(slug){
-  var mats = (arViewer.model && arViewer.model.materials) || [];
+  var mats = arPaintableMats((arViewer.model && arViewer.model.materials) || []);
   if(!mats.length) return;
   /* The model's baked colour is its default colour (black on the 20" Square,
      Millstone on the 54" / Sconce / Bowl / 42" Round): restore the captured
      base factor instead of painting over it - but apply the texture that
      matches the default colour's finish: stone speckle for the 5 stone
      finishes, fine sand for the standards. (Dec 5, 2026: the old code
-     always used fine sand here, so Millstone defaults showed no speckle.) */
+     always used fine sand here, so Millstone defaults showed no speckle.)
+     (Dec 6, 2026: the 6 newly uploaded GLBs carry the default colour BAKED
+     into a texture with a white factor - swapping in the near-white
+     procedural texture would wash them out to white. For those, restore
+     the captured baked texture per material instead; only materials that
+     never had a baked texture (the 8 flat GLBs) get the procedural one.
+     Restoring the captured texture also survives a round-trip: picking
+     another colour replaces it with the procedural texture, and picking
+     the default back restores the baked one.) */
   if(slug === arModel.defaultColor){
     mats.forEach(function(m){ if(arOriginalBase) m.pbrMetallicRoughness.setBaseColorFactor(arOriginalBase); });
+    var bare = [];
+    mats.forEach(function(m, i){
+      var orig = (arOriginalTextures && arOriginalTextures[i]) || null;
+      if(orig){
+        try{ m.pbrMetallicRoughness.baseColorTexture.setTexture(orig); }catch(e){}
+      } else {
+        bare.push(m);
+      }
+    });
+    if(!bare.length) return;
     if(AR_STONE[slug]){
       ensureStoneTexture().then(function(tex){
-        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+        if(tex) bare.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
       });
     } else {
       ensureFineSandTexture().then(function(tex){
-        if(tex) mats.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
+        if(tex) bare.forEach(function(m){ m.pbrMetallicRoughness.baseColorTexture.setTexture(tex); });
       });
     }
     return;
@@ -1113,7 +1194,9 @@ function buildARSection(p){
      top rim and the base). Zoomable 25m-90m. */
   if(model.cameraOrbit) mv.setAttribute('camera-orbit', model.cameraOrbit);
   mv.setAttribute('min-camera-orbit', 'auto auto 25m');
-  mv.setAttribute('max-camera-orbit', 'auto auto 90m');
+  /* 200m max so tall/large models' initial orbits (up to 170m) are not
+     clamped; the chained 24" basket frames at 150m (Dec 21, 2026). */
+  mv.setAttribute('max-camera-orbit', 'auto auto 200m');
   mv.setAttribute('alt', '3D model of the Sybertech ' + p.title + ' planter');
   /* Swatches in the shell's chart order, split into the same two groups as
      the page's colour panel: Standard color, then Stone finish. */
@@ -1145,8 +1228,18 @@ function buildARSection(p){
     var expBtn = $('arExpandBtn');
     if(expBtn) expBtn.addEventListener('click', toggleExpand);
     mv.addEventListener('load', function(){
-      var mats = (mv.model && mv.model.materials) || [];
+      var mats = arPaintableMats((mv.model && mv.model.materials) || []);
       if(mats.length && mats[0].pbrMetallicRoughness) arOriginalBase = mats[0].pbrMetallicRoughness.baseColorFactor.slice();
+      /* Capture each material's baked base-colour texture (null when the
+         GLB has none): the default-colour branch restores it, so
+         baked-texture GLBs (the 6 new uploads) survive a colour
+         round-trip instead of washing out to white. */
+      arOriginalTextures = mats.map(function(m){
+        try{
+          var bt = m.pbrMetallicRoughness && m.pbrMetallicRoughness.baseColorTexture;
+          return (bt && bt.texture) || null;
+        }catch(e){ return null; }
+      });
       if(arPendingPick){ var pk = arPendingPick; arPendingPick = null; if(barrierMode) barrierPaint(pk); else arPaintModel(pk); }
     });
     mv.addEventListener('pointerdown', function(){ if(mv.hasAttribute('auto-rotate')) mv.removeAttribute('auto-rotate'); });
@@ -1205,11 +1298,17 @@ function arEsc(e){ if(e.key === 'Escape') closeAR(); }
    per barrier (planter seated on the barrier), switched by a dropdown in
    the AR card; the planter colour is a runtime tint of the GLB material
    named 'planter_body' (the barrier's 'concrete' material is never
-   touched). AR is wired to the Millstone base USDZ per barrier from
+   touched) - stone finishes also get the procedural speckle texture, the
+   same finish the other planters show (Dec 6, 2026, Dean). AR is wired to the Millstone base USDZ per barrier from
    swrl-ar-barriers - per-colour barrier USDZ do not exist yet, so iOS AR
    always shows Millstone for now. A barrier is always shown (default
-   Median 810); there is no standalone non-barrier AR card for the
-   Divider. Other products never enter barrier mode. */
+   Roadside 686 (CTB-3)); there is no standalone non-barrier AR card for the
+   Divider. Other products never enter barrier mode.
+   The view always starts with the planter facing the field of view
+   (Dec 6, 2026, Dean): azimuth 250deg is the planter's front (long side,
+   panel details), verified by Blender renders of the Roadside 686 GLB -
+   the old 55deg start showed the barrier's face with the planter behind
+   it. A barrier change returns the view to that front-facing start. */
 var BARRIERS = [
   {slug:'median-810', name:'Median 810', code:'CMB'},
   {slug:'pier-810', name:'Pier 810', code:'CPB'},
@@ -1220,7 +1319,12 @@ var BARRIERS = [
 ];
 var BARRIER_GLB_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/barrier-test-';
 var BARRIER_USDZ_BASE = 'https://swrl-drop.github.io/swrl-ar-barriers/divider-';
-var barrierMode = false, barrierColor = 'millstone', barrierCurrent = 'median-810', barrierListenersOn = false;
+var barrierMode = false, barrierColor = 'millstone', barrierCurrent = 'roadside-686', barrierListenersOn = false;
+/* Front-facing start orbit for the Divider barrier viewer: azimuth 250deg
+   faces the planter's front (long side, panel details), polar 60deg,
+   auto distance (FOV 32deg). Set on load and reset on every barrier
+   change, so the view always opens on the planter's front. */
+var BARRIER_START_ORBIT = '250deg 60deg auto';
 function barrierName(b){ return b.name + (b.code ? ' (' + b.code + ')' : ''); }
 function barrierPaint(slug){
   barrierColor = slug;
@@ -1231,7 +1335,23 @@ function barrierPaint(slug){
   var mats = arViewer.model.materials || [];
   for(var i=0;i<mats.length;i++){
     if(mats[i].name === 'planter_body'){
+      /* Stone finishes show the real stone finish (Dec 6, 2026, Dean):
+         the barrier GLB's planter_body is factor-only, so a flat factor
+         alone reads as a plain tint. Apply the same procedural speckle
+         texture arPaintModel() uses for stone slugs on the other
+         planters (same AR_STONE set). Standard colours keep the flat
+         tint: clear any stone texture a previous stone pick left behind,
+         so the speckle cannot leak into a standard colour. */
       mats[i].pbrMetallicRoughness.setBaseColorFactor(hexToLinear(arHexFor(slug)));
+      if(AR_STONE[slug]){
+        (function(m){
+          ensureStoneTexture().then(function(tex){
+            if(tex) m.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
+          });
+        })(mats[i]);
+      } else {
+        try{ mats[i].pbrMetallicRoughness.baseColorTexture.setTexture(null); }catch(e){}
+      }
     }
   }
 }
@@ -1244,6 +1364,9 @@ function selectBarrier(slug){
   arViewer.setAttribute('src', BARRIER_GLB_BASE + slug + '.glb');
   arViewer.setAttribute('ios-src', BARRIER_USDZ_BASE + slug + '-millstone.usdz');
   arViewer.setAttribute('alt', '48" Divider planter seated on a ' + barrierName(b) + ' barrier');
+  /* The view always returns to the front-facing start on a barrier
+     change (Dec 6, 2026, Dean) - never stays at the user's rotated angle. */
+  arViewer.setAttribute('camera-orbit', BARRIER_START_ORBIT);
   /* Colour is re-applied on the viewer's load event (see below), so the
      picked colour survives a barrier change. */
 }
@@ -1253,7 +1376,7 @@ function setupBarrierMode(){
   var intro = $('barrierIntro'); if(intro) intro.style.display = '';
   var srow = $('barrierSelectRow'); if(srow) srow.style.display = '';
   var note = $('barrierNote'); if(note) note.style.display = '';
-  var t = $('arTitle'); if(t) t.textContent = 'See it on a barrier';
+  var t = $('arTitle'); if(t) t.textContent = 'See it on a barrier & View In your space';
   var sel = $('barrierSelect');
   if(sel && !sel.options.length){
     for(var i=0;i<BARRIERS.length;i++){
@@ -1264,11 +1387,14 @@ function setupBarrierMode(){
     sel.addEventListener('change', function(){ selectBarrier(sel.value); });
   }
   if(sel) sel.value = barrierCurrent;
-  /* Barrier camera: the test page's framing (no camera-target, FOV 32deg,
-     orbit in inches) - the barrier + planter is a much bigger model than
-     the planter alone, so the Divider's metre framing does not fit. */
+  /* Barrier camera (Dec 6, 2026, Dean): the view always starts with the
+     planter facing the field of view - azimuth 250deg is the planter's
+     front (long side, panel details), verified by Blender renders of the
+     Roadside 686 GLB; no camera-target, FOV 32deg, orbit in inches - the
+     barrier + planter is a much bigger model than the planter alone, so
+     the Divider's metre framing does not fit. */
   mv.removeAttribute('camera-target');
-  mv.setAttribute('camera-orbit', '55deg 60deg auto');
+  mv.setAttribute('camera-orbit', BARRIER_START_ORBIT);
   mv.setAttribute('field-of-view', '32deg');
   mv.setAttribute('min-camera-orbit', 'auto auto 60in');
   mv.setAttribute('max-camera-orbit', 'auto auto 600in');
@@ -1367,13 +1493,28 @@ function renderProduct(p){
   showSlide(0);
   buildColorSection(p);
   buildARSection(p);
-  var b=""; BENEFITS.forEach(function(x){ b+="<li>"+esc(x)+"</li>"; });
-  $("benefitsList").innerHTML=b;
+  /* Two-card row: bold lead-in, then the explanation. Engineered Features
+     separates them with an em dash; Why It Works runs on, as in Dean's
+     reference layout. An empty card is hidden and the other goes full
+     width instead of leaving a blank box. */
+  function featItems(items, dash){
+    var out="";
+    (items||[]).forEach(function(x){
+      out += "<li><strong>"+esc(x[0])+"</strong>"+(dash?" — ":" ")+esc(x[1])+"</li>";
+    });
+    return out;
+  }
+  $("featuresList").innerHTML = featItems(p.features, true);
+  $("benefitsList").innerHTML = featItems(p.benefits, false);
+  var hasFeatures = !!(p.features && p.features.length);
+  var hasBenefits = !!(p.benefits && p.benefits.length);
+  $("featuresCard").style.display = hasFeatures ? "" : "none";
+  $("benefitsCard").style.display = hasBenefits ? "" : "none";
+  $("featGrid").style.display = (hasFeatures || hasBenefits) ? "" : "none";
+  $("featGrid").className = "feat-grid" + ((hasFeatures && hasBenefits) ? "" : " feat-single");
   var s=""; p.specs.forEach(function(r){ s+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>"; });
   $("specBody").innerHTML=s;
   $("weightsNote").style.display = p.weightsNote ? "" : "none";
-  var f=""; p.features.forEach(function(x){ f+="<li>"+esc(x)+"</li>"; });
-  $("featuresList").innerHTML=f;
   var a=""; p.applications.forEach(function(x){ a+='<span class="chip">'+esc(x)+"</span>"; });
   $("appsChips").innerHTML=a;
   $("calcSection").style.display = p.group==="ground" ? "" : "none";
@@ -1458,7 +1599,7 @@ if(typeof ResizeObserver !== "undefined" && document.body){
 window.addEventListener("resize", sendHeight);
 window.addEventListener("load", sendHeight);
 sendHeight();
-if(typeof window!=="undefined"){ window.__test = { productFromItem:productFromItem, parseSpecs:parseSpecs, parseBullets:parseBullets, relatedFor:relatedFor, wixImageUrl:wixImageUrl, downloadCards:downloadCards, docDisplay:docDisplay, openColorChart:openColorChart, sendHeight:sendHeight, showSlide:showSlide, colorSlugFromUrl:colorSlugFromUrl, selectColor:selectColor, buildColorSection:buildColorSection }; }
+if(typeof window!=="undefined"){ window.__test = { productFromItem:productFromItem, parseSpecs:parseSpecs, parseBullets:parseBullets, parseFeatures:parseFeatures, benefitsFor:benefitsFor, relatedFor:relatedFor, wixImageUrl:wixImageUrl, downloadCards:downloadCards, docDisplay:docDisplay, openColorChart:openColorChart, sendHeight:sendHeight, showSlide:showSlide, colorSlugFromUrl:colorSlugFromUrl, selectColor:selectColor, buildColorSection:buildColorSection }; }
 })();
 </script>
 </body>

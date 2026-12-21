@@ -1154,7 +1154,7 @@ var AR_MODELS = {
   '24" Hanging Basket': {
     /* Dec 21, 2026: new STL with chains (51.5" total height) replaces the
        basket-only model; camera reframed for the full hanging height. */
-    glb: 'https://static.wixstatic.com/3d/d478b2_4612c91d4460456b8502c07885444d24.glb',
+    glb: 'https://static.wixstatic.com/3d/d478b2_5b055ae8a1804c47942db9e92c7eb5ea.glb',
     usdzBase: 'https://swrl-drop.github.io/swrl-ar/planter-hanging-basket-24in-',
     cameraTarget: '0m 25.75m 0m',
     cameraOrbit: '38deg 68deg 150m',
@@ -1291,7 +1291,7 @@ function ensureFineSandTexture(){
   return arFineSandTexturePromise;
 }
 /* Only the planter body gets colour-painted. Multi-material GLBs (the
-   24" Hanging Basket's dark chain_metal, Dec 21, 2026) keep their other
+   24" Hanging Basket's stainless chain_metal, Dec 21, 2026) keep their other
    materials untouched; single-material models paint as before. */
 function arPaintableMats(mats){
   var body = mats.filter(function(m){ return m.name === 'planter_body'; });

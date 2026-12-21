@@ -92,7 +92,7 @@
           "name": "Planter dynamic shell",
           "note": "Live page \u2014 renders the current product from the CMS dataset; 3D + AR picker for modelled products (Dec 3, 2026); 54\" Rectangular wired Dec 5, 2026; 36\" Bowl Planter wired Dec 5, 2026; 48\" Flat End wired Dec 5, 2026; 42\" Round wired Dec 5, 2026; 48\" Round End, 48\" Divider, 24\" Hanging Basket, 33\" Conical and 34\" Square wired Dec 5, 2026; 30\" Round wired Dec 5, 2026 (on-page 3D only \u2014 its USDZ set is not on GitHub Pages yet); 36\" Round wired Dec 5, 2026; AR file addresses moved from Netlify to GitHub Pages Dec 5, 2026 (Netlify credits ran out); Millstone speckle fix for stone defaults Dec 5, 2026; Matte finish + new sandstone #a48a70 / dark green #2e4744 pushed live Dec 6, 2026 (169 USDZ); 6 GLB URLs updated; \"(on phone)\" note added to the AR card; 20\" Hanging Basket wired Dec 6, 2026 (14th model); Engineered Features + Why It Works two-card row Dec 12, 2026 (per-product reservoir/filter values, paste pending)",
           "path": "your_files/swrl-website-ideas/product-pages/product-page-dynamic.html",
-          "size": 252631
+          "size": 252636
         },
         {
           "file": "product-page-dynamic-velo.js",
@@ -263,68 +263,68 @@
         },
         {
           "file": "bulb-eater-product-page-dynamic.html",
-          "size": 38413,
-          "note": "Dynamic Bulb Eater product page \u2014 one shell for BE3 + BE3L on /bulb-eater-products/...: gallery with fullscreen, Product Features from the CMS description, Downloads with all 9 PDFs, Related product, and a Request a Quote button that prefills the /request-quote message. Product data comes live from the CMS. Paste the whole file into the dynamic page's HtmlComponent."
+          "note": "Dynamic Bulb Eater product page \u2014 one shell for BE3 + BE3L on /bulb-eater-products/...: gallery with fullscreen, Product Features from the CMS description, Downloads with all 9 PDFs, Related product, and a Request a Quote button that prefills the /request-quote message. Product data comes live from the CMS. Paste the whole file into the dynamic page's HtmlComponent.",
+          "size": 38413
         },
         {
           "file": "bulb-eater-product-page-dynamic-velo.js",
-          "size": 3046,
-          "note": "Page Code for the Bulb Eater dynamic page: reads the current product from the page dataset and posts it to the HTML embed. Check the dataset, HtmlComponent and section IDs in the editor first."
+          "note": "Page Code for the Bulb Eater dynamic page: reads the current product from the page dataset and posts it to the HTML embed. Check the dataset, HtmlComponent and section IDs in the editor first.",
+          "size": 3046
         },
         {
           "file": "dog-house-product-page-dynamic.html",
-          "size": 40675,
-          "note": "Dynamic shell for /dog-house-and-bags-products/... (all 4 Dog Station products): gallery + pitch line from the CMS Short Description + Product Features from the CMS description + Downloads (Dog House & Waste Bag Flyer) + Related products + Request a Quote prefill. Same design system as the trash/Bulb Eater dynamic shells. Paste into the dynamic page's HtmlComponent."
+          "note": "Dynamic shell for /dog-house-and-bags-products/... (all 4 Dog Station products): gallery + pitch line from the CMS Short Description + Product Features from the CMS description + Downloads (Dog House & Waste Bag Flyer) + Related products + Request a Quote prefill. Same design system as the trash/Bulb Eater dynamic shells. Paste into the dynamic page's HtmlComponent.",
+          "size": 40675
         },
         {
           "file": "dog-house-product-page-dynamic-velo.js",
-          "size": 3049,
-          "note": "Page Code for the Dog House dynamic page: reads the current product from #dynamicDataset and posts it to #html1 after the embed posts \"ready\"; grows the embed and #section1 on resize messages. Check the three IDs in the editor before publishing."
+          "note": "Page Code for the Dog House dynamic page: reads the current product from #dynamicDataset and posts it to #html1 after the embed posts \"ready\"; grows the embed and #section1 on resize messages. Check the three IDs in the editor before publishing.",
+          "size": 3049
         },
         {
           "file": "get-a-grip-page.html",
-          "size": 14619,
-          "note": "Full page for /geta-grip-stair-treads in the Hazardous Waste design language: About + photo row (product shot, packaging, steps diagram), the 9 Product Features as numbered cards, Sechelt + Saanich testimonials, Tri-City News & BBC News fall statistics, the product row (View More to the dynamic product page), and Downloads with the Get a Grip Flyer. No banner/hero and no gallery, at Dean's word Dec 8, 2026. Dec 8 fix: packaging photo is object-fit:contain in a narrow vertical box (the file is a tiny 39x400 strip) and the About is flat (heading + lead, then the photo row) so there is no big gap under the lead. Paste the whole file into an HtmlComponent on /geta-grip-stair-treads."
+          "note": "Full page for /geta-grip-stair-treads in the Hazardous Waste design language: About + photo row (product shot, packaging, steps diagram), the 9 Product Features as numbered cards, Sechelt + Saanich testimonials, Tri-City News & BBC News fall statistics, the product row (View More to the dynamic product page), and Downloads with the Get a Grip Flyer. No banner/hero and no gallery, at Dean's word Dec 8, 2026. Dec 8 fix: packaging photo is object-fit:contain in a narrow vertical box (the file is a tiny 39x400 strip) and the About is flat (heading + lead, then the photo row) so there is no big gap under the lead. Paste the whole file into an HtmlComponent on /geta-grip-stair-treads.",
+          "size": 14619
         },
         {
           "file": "get-a-grip-page-velo.js",
-          "size": 1766,
-          "note": "Page Code for the /geta-grip-stair-treads page: resize-handshake only (#html1). Check the ID in the editor before publishing."
+          "note": "Page Code for the /geta-grip-stair-treads page: resize-handshake only (#html1). Check the ID in the editor before publishing.",
+          "size": 1766
         },
         {
           "file": "build_get_a_grip_page.py",
-          "size": 18949,
-          "note": "Generator for get-a-grip-page.html. Re-run to rebuild."
+          "note": "Generator for get-a-grip-page.html. Re-run to rebuild.",
+          "size": 18949
         },
         {
           "file": "get-a-grip-product-page-dynamic.html",
-          "size": 42350,
-          "note": "Dynamic shell for /get-a-grip-products/... (one file serves the Get a Grip product). Live CMS data drives title, Product #, gallery (9 photos), pitch and features; Downloads has the Get a Grip Flyer; Request a Quote prefills /request-quote. Product selector and Related hide themselves while there is only one grip product in the CMS. Paste into the dynamic page's HtmlComponent; Velo is get-a-grip-product-page-dynamic-velo.js."
+          "note": "Dynamic shell for /get-a-grip-products/... (one file serves the Get a Grip product). Live CMS data drives title, Product #, gallery (9 photos), pitch and features; Downloads has the Get a Grip Flyer; Request a Quote prefills /request-quote. Product selector and Related hide themselves while there is only one grip product in the CMS. Paste into the dynamic page's HtmlComponent; Velo is get-a-grip-product-page-dynamic-velo.js.",
+          "size": 42350
         },
         {
           "file": "get-a-grip-product-page-dynamic-velo.js",
-          "size": 3046,
-          "note": "Page Code for the /get-a-grip-products/... dynamic page: reads the current product from #dynamicDataset and posts it to #html1. Check the dataset, embed and section IDs in the editor before publishing."
+          "note": "Page Code for the /get-a-grip-products/... dynamic page: reads the current product from #dynamicDataset and posts it to #html1. Check the dataset, embed and section IDs in the editor before publishing.",
+          "size": 3046
         },
         {
           "file": "build_get_a_grip_dynamic_page.py",
-          "size": 34395,
-          "note": "Generator for get-a-grip-product-page-dynamic.html + velo. Re-run to rebuild."
+          "note": "Generator for get-a-grip-product-page-dynamic.html + velo. Re-run to rebuild.",
+          "size": 34395
         },
         {
           "file": "cranes-page.html",
-          "size": 9540,
-          "note": "Full page for /copy-of-cranes-for-servicing in the Hazardous Waste design language: Cranes For Servicing heading, small Maxilift logo beside the intro, the 6 Maxilift Advantages as numbered cards with the red crane photo beside them, the telescopic-cranes closing line, and Downloads with the Maxilift brochure. No banner/hero and no gallery, at Dean's word Dec 8, 2026. Paste the whole file into an HtmlComponent on /copy-of-cranes-for-servicing."
+          "note": "Full page for /copy-of-cranes-for-servicing in the Hazardous Waste design language: Cranes For Servicing heading, small Maxilift logo beside the intro, the 6 Maxilift Advantages as numbered cards with the red crane photo beside them, the telescopic-cranes closing line, and Downloads with the Maxilift brochure. No banner/hero and no gallery, at Dean's word Dec 8, 2026. Paste the whole file into an HtmlComponent on /copy-of-cranes-for-servicing.",
+          "size": 9540
         },
         {
           "file": "cranes-page-velo.js",
-          "size": 1635,
-          "note": "Page Code for the /copy-of-cranes-for-servicing page: resize-handshake only (#html1). Check the ID in the editor before publishing."
+          "note": "Page Code for the /copy-of-cranes-for-servicing page: resize-handshake only (#html1). Check the ID in the editor before publishing.",
+          "size": 1635
         },
         {
           "file": "build_cranes_page.py",
-          "size": 13260,
-          "note": "Generator for cranes-page.html. Re-run to rebuild."
+          "note": "Generator for cranes-page.html. Re-run to rebuild.",
+          "size": 13260
         }
       ],
       "id": "other-products",
@@ -1208,9 +1208,9 @@
         {
           "file": "planter-sconce-usdz-colours.zip",
           "name": "Sconce AR models \u2014 all 17 colours (ZIP)",
+          "note": " Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744.",
           "path": "your_files/swrl-website-ideas/colour-switcher/sconce/planter-sconce-usdz-colours.zip",
-          "size": 21990532,
-          "note": " Rebuilt Dec 6, 2026: matte finish + new sandstone #a48a70 / dark green #2e4744."
+          "size": 21990532
         },
         {
           "file": "planter-48in-flat-end-uv.glb",
@@ -1911,81 +1911,81 @@
         {
           "file": "planter-hanging-basket-24in-uv.glb",
           "name": "24\" Hanging Basket 3D model with UVs (GLB)",
-          "note": "24\" Hanging Basket WITH CHAINS (Dean's Dec 21, 2026 STL, 51.5\" total height), box-projection UVs, Sandstone baked default + dark chain_metal. Hosted on Wix (d478b2_4612c91d4460456b8502c07885444d24.glb) \u2014 the dynamic page AR card points at that URL. This copy is the backup.",
+          "note": "24\" Hanging Basket WITH STAINLESS STEEL CHAINS (Dean's Dec 21, 2026 STL, 51.5\" total height), box-projection UVs, Sandstone baked default + stainless chain_metal (#c8ccd0, metallic 0.9, roughness 0.30). Hosted on Wix (d478b2_5b055ae8a1804c47942db9e92c7eb5ea.glb) \u2014 the dynamic page AR card points at that URL. This copy is the backup.",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/planter-hanging-basket-24in-uv.glb",
-          "size": 2139456
+          "size": 2139452
         },
         {
           "file": "planter-hanging-basket-24in-black.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Black (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-black.usdz",
-          "size": 3271545
+          "size": 3271542
         },
         {
           "file": "planter-hanging-basket-24in-grey.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Grey (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-grey.usdz",
-          "size": 3516333
+          "size": 3516330
         },
         {
           "file": "planter-hanging-basket-24in-dark-green.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Dark Green (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-green.usdz",
-          "size": 3341863
+          "size": 3341860
         },
         {
           "file": "planter-hanging-basket-24in-lime-green.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Lime Green (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-lime-green.usdz",
-          "size": 3405134
+          "size": 3405131
         },
         {
           "file": "planter-hanging-basket-24in-dark-blue.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Dark Blue (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-blue.usdz",
-          "size": 3300387
+          "size": 3300384
         },
         {
           "file": "planter-hanging-basket-24in-recycle-blue.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Recycle Blue (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-recycle-blue.usdz",
-          "size": 3468835
+          "size": 3468832
         },
         {
           "file": "planter-hanging-basket-24in-teal.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Teal (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-teal.usdz",
-          "size": 3469503
+          "size": 3469500
         },
         {
           "file": "planter-hanging-basket-24in-red.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Red (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-red.usdz",
-          "size": 3334174
+          "size": 3334171
         },
         {
           "file": "planter-hanging-basket-24in-orange.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Orange (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-orange.usdz",
-          "size": 3396959
+          "size": 3396956
         },
         {
           "file": "planter-hanging-basket-24in-dark-brown.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Dark Brown (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-dark-brown.usdz",
-          "size": 3366450
+          "size": 3366447
         },
         {
           "file": "planter-hanging-basket-24in-tan.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Tan (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-tan.usdz",
-          "size": 3469217
+          "size": 3469214
         },
         {
           "file": "planter-hanging-basket-24in-magenta.usdz",
           "name": "24\" Hanging Basket AR model \u2014 Magenta (USDZ)",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/usdz/planter-hanging-basket-24in-magenta.usdz",
-          "size": 3439672
+          "size": 3439669
         },
         {
           "file": "planter-hanging-basket-24in-greystone.usdz",
@@ -2020,9 +2020,9 @@
         {
           "file": "planter-hanging-basket-24in-usdz-colours.zip",
           "name": "24\" Hanging Basket AR models \u2014 17 colours (ZIP)",
-          "note": "All 17 colour USDZ files WITH CHAINS for iPhone AR, rebuilt Dec 21, 2026 from Dean's chained STL \u2014 live on GitHub Pages (swrl-ar repo root, same filenames). MD5 bdaa36898ed9d18a6a9ad85cef0a39e0.",
+          "note": "All 17 colour USDZ files WITH STAINLESS STEEL CHAINS for iPhone AR, rebuilt Dec 21, 2026 from Dean's chained STL \u2014 live on GitHub Pages (swrl-ar repo root).",
           "path": "your_files/swrl-website-ideas/colour-switcher/hanging-basket-24inch/planter-hanging-basket-24in-usdz-colours.zip",
-          "size": 28767354
+          "size": 28767205
         },
         {
           "file": "planter-hanging-basket-20in-usdz-colours.zip",

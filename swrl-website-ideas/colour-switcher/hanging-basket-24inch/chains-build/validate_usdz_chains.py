@@ -2,7 +2,7 @@
 """Validate 17 chained 24" Hanging Basket USDZ in a folder (arg, default usdz-test).
 Checks: STORED/usdc-first, 2 meshes/2 materials, total size
 0.609x0.613x1.308m, st UVs, planter_body white diffuse + correct texture
-mean vs hex + roughness/normal per finish, chain_metal dark + metallic."""
+mean vs hex + roughness/normal per finish, chain_metal stainless (light diffuse) + metallic 0.9 + roughness 0.30."""
 import hashlib, io, os, sys, zipfile
 import numpy as np
 from PIL import Image
@@ -77,8 +77,10 @@ for slug, hexstr in COLOURS.items():
     # chain_metal
     csh = UsdShade.Shader(UsdShade.Material(mats["chain_metal"]).ComputeSurfaceSource()[0])
     cdiff = csh.GetInput("diffuseColor").Get()
-    if cdiff is None or max(cdiff) > 0.1: problems.append(f"chain diffuse not dark {cdiff}")
-    if abs(csh.GetInput("metallic").Get() - 0.85) > 0.02: problems.append("chain metallic != 0.85")
+    # stainless #c8ccd0 in linear approx (0.578, 0.61, 0.645)
+    if cdiff is None or not (0.45 < min(cdiff) and max(cdiff) < 0.75): problems.append(f"chain diffuse not stainless-light {cdiff}")
+    if abs(csh.GetInput("metallic").Get() - 0.9) > 0.02: problems.append("chain metallic != 0.9")
+    if abs(csh.GetInput("roughness").Get() - 0.30) > 0.02: problems.append(f"chain roughness {csh.GetInput('roughness').Get()} != 0.30")
     status = "OK  " if not problems else "FAIL"
     print(f"{slug:13s} {size:8d} {md5} {dims[0]:.4f}x{dims[1]:.4f}x{dims[2]:.4f} {status}")
     if problems:

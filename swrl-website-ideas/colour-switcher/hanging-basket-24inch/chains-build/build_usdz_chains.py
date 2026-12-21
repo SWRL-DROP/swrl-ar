@@ -6,7 +6,7 @@ Usage (Blender): blender -b --python build_usdz_chains.py -- \
 
 Imports chains-build GLB (planter_body + chain_metal), scales mesh data
 x0.0254 (inches -> metres), retextures ONLY planter_body with the
-colour's pre-tinted texture (white base), leaves chain_metal dark.
+colour's pre-tinted texture (white base), leaves chain_metal stainless.
 Finishes match the live set: stones roughness 0.52 no normal;
 standards fine-sand + normal roughness 0.90.
 """
@@ -57,7 +57,7 @@ if normal != "none":
     nmap.inputs["Strength"].default_value = 1.0
     mat.node_tree.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
     mat.node_tree.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
-print(f"[{slug}] planter_body texture={texture} normal={normal} roughness={roughness}; chain_metal untouched")
+print(f"[{slug}] planter_body texture={texture} normal={normal} roughness={roughness}; chain_metal stainless untouched")
 
 outdir = os.path.dirname(outpath)
 if outdir:

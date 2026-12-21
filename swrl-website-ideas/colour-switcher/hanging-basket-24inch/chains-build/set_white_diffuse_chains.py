@@ -1,5 +1,5 @@
 """Author diffuseColor=(1,1,1) on the planter_body material only
-(chain_metal keeps its dark diffuse). Repack USDZ all-STORED, usdc first.
+(chain_metal keeps its stainless diffuse). Repack USDZ all-STORED, usdc first.
 Usage: set_white_diffuse_chains.py <usdz-path>"""
 import sys, os, zipfile, tempfile, shutil
 from pxr import Usd, UsdShade, Gf

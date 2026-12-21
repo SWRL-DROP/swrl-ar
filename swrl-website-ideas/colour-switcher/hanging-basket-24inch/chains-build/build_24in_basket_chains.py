@@ -14,7 +14,8 @@ Convention matches the old model: rotate Y-up -> Z-up, bowl bottom z=0,
 axis centred x/y=0, units inches in the GLB (USDZ build scales x0.0254
 to real metres). Bowl material "planter_body" = baked Sandstone stone
 texture + fine-sand normal, roughness 0.90 (exactly as the Dec 6/7 GLB).
-Chains material "chain_metal" = dark metal, never colour-tinted.
+Chains material "chain_metal" = stainless steel (#c8ccd0, metallic 0.9,
+roughness 0.30 brushed), never colour-tinted. (Dean Dec 21: stainless, not black.)
 
 Outputs (this folder): planter-hanging-basket-24in-uv.glb,
 render-sandstone.png / render-millstone.png / render-dark-green.png,
@@ -119,9 +120,9 @@ def chain_material():
     mat = bpy.data.materials.new("chain_metal")
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (*srgb_to_linear("2a2d30"), 1.0)
-    bsdf.inputs["Metallic"].default_value = 0.85
-    bsdf.inputs["Roughness"].default_value = 0.45
+    bsdf.inputs["Base Color"].default_value = (*srgb_to_linear("c8ccd0"), 1.0)
+    bsdf.inputs["Metallic"].default_value = 0.9
+    bsdf.inputs["Roughness"].default_value = 0.30
     return mat
 
 

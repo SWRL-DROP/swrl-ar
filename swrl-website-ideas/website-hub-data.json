@@ -175,7 +175,7 @@
           "name": "Trash dynamic shell",
           "note": "Live page \u2014 renders the current product from the CMS dataset; Features + Why It Works stacked cards in planter card style Dec 12, 2026 (Option B, trash-can icon, bold lead-ins, full CMS wording, paste pending)",
           "path": "your_files/swrl-website-ideas/product-pages/trash-product-page-dynamic.html",
-          "size": 113080
+          "size": 121612
         },
         {
           "file": "trash-product-page-dynamic-velo.js",
@@ -2436,5 +2436,5 @@
   ],
   "note": "Index of every HTML file, page and script built for swrl.com. When a new website file is created, add an entry here and rebuild the hub space. Paths are relative to ~/workspace. Sizes in bytes.",
   "title": "SWRL Website Hub",
-  "updated": "2026-12-12"
+  "updated": "2026-12-24"
 }

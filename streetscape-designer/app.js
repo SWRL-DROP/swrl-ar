@@ -6,8 +6,8 @@ const defaultStyle=()=>({model:'rect54',finish:0,recipe:0,custom:null,yaw:25,ele
 const defaultDraft=()=>({style:defaultStyle(),size:12,nearSize:14,farSize:4,length:40,spacing:10});
 const clone=x=>structuredClone(x),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const num=(x,d,a,b)=>Number.isFinite(x)?clamp(x,a,b):d;
-const state={objects:[],selectedId:null,tool:'select',draft:defaultDraft(),nextId:1,pendingStart:null,showBefore:false,guides:true,source:'',credit:null,creditLink:null,photoName:'',currentPhoto:null,sample:null};
-let photo=new Image(),undoStack=[],drag=null,lastDraw=[],renderTimer=null,renderingKey=null,renderQueue=[],searchGeneration=0,panoSession=null,panoTimer=null;
+const state={objects:[],selectedId:null,tool:'select',draft:defaultDraft(),nextId:1,pendingStart:null,showBefore:false,guides:true,source:'',photoName:'',currentPhoto:null,sample:null};
+let photo=new Image(),undoStack=[],drag=null,lastDraw=[],renderTimer=null,renderingKey=null,renderQueue=[];
 const sprites=new Map(),renderErrors=new Map();
 let lastStyleStatus='';
 const modelById=id=>engine.models.find(x=>x.id===id);
@@ -67,7 +67,7 @@ function sync({list=true}={}){
  $('delete').disabled=!editing;$('duplicate').disabled=!editing||state.objects.length>=MAX_OBJECTS;$('ungroup').hidden=!editing||o.type!=='row';$('ungroup').disabled=!editing||o.type!=='row'||state.objects.length-1+objectCount(o)>MAX_OBJECTS;
  $('cancel').hidden=state.tool==='select';$('undo').disabled=!undoStack.length;$('clear').disabled=!state.objects.length;
  $('before').setAttribute('aria-pressed',String(state.showBefore));$('after').setAttribute('aria-pressed',String(!state.showBefore));$('guides').setAttribute('aria-pressed',String(state.guides));$('guides').textContent=state.guides?'Guides on':'Guides off';
- $('source').textContent=state.source;$('sourceLink').hidden=!state.creditLink;if(state.creditLink)$('sourceLink').href=state.creditLink;
+ $('source').textContent=state.source;
  let warn='';if(type==='row'){
   const m=modelById(s.model);
   if(t.spacing<Math.max(m.w,m.d)/12)warn='Spacing is less than the nominal planter dimensions; increase it to reduce overlaps.';
@@ -163,7 +163,6 @@ async function runQueue(){
  }
 }
 function creditText(){
- if(state.credit)return [state.credit,'Adapted with Sybertech planter visualization • CC BY-SA 4.0'];
  return state.sample?[state.source]:[];
 }
 function drawCredit(c,W,H){
@@ -203,7 +202,7 @@ function draw(targetCanvas=canvas,c=ctx,showGuides=state.guides,before=state.sho
   }
   if(showGuides&&state.pendingStart){c.save();guideHandle(c,state.pendingStart.x*W,state.pendingStart.y*H,'A',W);c.restore()}
  }
- if(exporting||state.credit||state.sample)drawCredit(c,W,H);
+ if(exporting||state.sample)drawCredit(c,W,H);
  if(targetCanvas===canvas){countDetails();updateStatus()}
 }
 function coords(e){
@@ -297,10 +296,10 @@ $('retryRender').onclick=()=>{renderErrors.delete(keyFor(target().style));reques
 function loadImage(url){
  return new Promise((resolve,reject)=>{const im=new Image();if(/^https:/i.test(url))im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>reject(Error('This photo cannot be loaded by your browser. Try another view or upload your own image.'));im.src=url});
 }
-async function setPhoto(url,{source,name='Site photo',credit=null,creditLink=null,sample=null}={}){
+async function setPhoto(url,{source,name='Site photo',sample=null}={}){
  const old=state.currentPhoto,im=await loadImage(url);photo=im;
  const max=1900,sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));canvas.width=Math.round(im.naturalWidth*sc);canvas.height=Math.round(im.naturalHeight*sc);
- state.currentPhoto=url;state.source=source||'Your uploaded photo · stored only in this browser';state.photoName=name;state.credit=credit;state.creditLink=creditLink;state.sample=sample;
+ state.currentPhoto=url;state.source=source||'Your uploaded photo · stored only in this browser';state.photoName=name;state.sample=sample;
  state.objects=[];state.selectedId=null;state.nextId=1;state.tool='single';state.pendingStart=null;state.showBefore=false;state.draft=defaultDraft();undoStack=[];
  if(sample==='street'){
   const a={x:.655,y:.86},b={x:.365,y:.467};state.objects=[newRow(a,b)];state.selectedId=state.objects[0].id;state.tool='select';help('Sample bike-lane row. Add a different individual planter or a second row to try a mixed layout.');
@@ -341,225 +340,7 @@ function quoteSummary(){
  return lines.join('\n');
 }
 $('quoteCopy').onclick=async()=>{const s=quoteSummary();try{await navigator.clipboard.writeText(s);$('quoteCopy').textContent='Copied details';setTimeout(()=>$('quoteCopy').textContent='Copy project details',2000)}catch{prompt('Copy your project details:',s)}};
-/* Public imagery search and local-only photo editing. Actual uploaded photos are never transmitted. */
-const geoCache=new Map(),imageryCache=new Map();
-let lastLocation=null;
-function searchMsg(s){$('searchStatus').textContent=s}
-function parseCoords(v){
- let m=String(v||'').trim().match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
- if(!m){
-  // Extract only literal coordinates, never retrieve restricted map imagery.
-  m=String(v||'').match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,|\/|$)/)||String(v||'').match(/#map=\d+\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/);
-  if(!m){try{const url=new URL(v),lat=url.searchParams.get('mlat'),lon=url.searchParams.get('mlon');if(lat!==null&&lon!==null)m=[null,lat,lon]}catch{}}
- }
- if(!m)return null;const lat=+m[1],lon=+m[2];return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null;
-}
-function jsonp(url){
- return new Promise((resolve,reject)=>{
-  const name='street_cb_'+Math.random().toString(36).slice(2),script=document.createElement('script');let timer;
-  const clean=()=>{clearTimeout(timer);delete window[name];script.remove()};
-  window[name]=d=>{clean();resolve(d)};script.onerror=()=>{clean();reject(Error('US address lookup could not connect.'))};
-  script.src=url+'&callback='+encodeURIComponent(name);script.referrerPolicy='no-referrer';document.head.append(script);timer=setTimeout(()=>{clean();reject(Error('US address lookup timed out.'))},13000)
- })
-}
-async function getJSON(url,ms=13000){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
- try{const r=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}
- finally{clearTimeout(timer)}
-}
-function distanceMeters(a,b,c,d){const radians=x=>x*Math.PI/180,la=radians(c-a),lo=radians(d-b),s=Math.sin(la/2)**2+Math.cos(radians(a))*Math.cos(radians(c))*Math.sin(lo/2)**2;return Math.round(6371000*2*Math.asin(Math.min(1,Math.sqrt(s))))}
-function validCoords(x){return Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180}
-function normalizeGeo(d){
- if(!Array.isArray(d))return [];
- return d.map(x=>{
-  if(x.geometry?.type==='Point')return {title:x.title,lat:Number(x.geometry.coordinates[1]),lon:Number(x.geometry.coordinates[0]),category:x.type?.split('.').at(-1)||'Location'};
-  return {title:[x.name,x.province].filter(Boolean).join(', '),lat:Number(x.lat),lon:Number(x.lng),category:x.category||'Location',key:x.key};
- }).filter(x=>x.title&&validCoords(x))
-}
-function uniqueLocations(items){
- const out=[];
- for(const x of items){if(out.some(v=>distanceMeters(x.lat,x.lon,v.lat,v.lon)<30&&x.title===v.title))continue;out.push(x);if(out.length>=8)break}
- return out;
-}
-async function findAddress(value,country){
- const key=country+'|'+value.toLowerCase();if(geoCache.has(key))return geoCache.get(key);
- let arr=[];
- if(country==='ca'){
-  // Current official Canadian aggregator includes address and actual named POI matches.
-  try{arr=normalizeGeo(await getJSON('https://geolocator.api.geo.ca/?q='+encodeURIComponent(value)+'&lang=en&keys=nominatim,locate,geonames'))}catch{}
-  if(!arr.length){arr=normalizeGeo(await getJSON('https://geogratis.gc.ca/services/geolocation/en/locate?q='+encodeURIComponent(value)))}
-  // The more precise Nominatim POI/address match should outrank street-centre and postal data.
-  arr.sort((a,b)=>(b.key==='nominatim')-(a.key==='nominatim'));
- }else if(country==='us'){
-  const d=await jsonp('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address='+encodeURIComponent(value)+'&benchmark=Public_AR_Current&format=jsonp');
-  arr=(d.result?.addressMatches||[]).map(x=>({title:x.matchedAddress,lat:Number(x.coordinates.y),lon:Number(x.coordinates.x),category:'Street address'})).filter(validCoords)
- }
- arr=uniqueLocations(arr);geoCache.set(key,arr);return arr;
-}
-function renderLocationMatches(matches,selectedIndex){
- const box=$('matches');box.replaceChildren();
- if(!matches.length)return;
- const label=document.createElement('span');label.className='match-label';label.textContent='Location match'+(matches.length>1?'es · choose the correct one':'');box.append(label);
- for(let i=0;i<matches.length;i++){
-  const item=matches[i],b=document.createElement('button');b.type='button';b.className='match';b.setAttribute('aria-pressed',String(i===selectedIndex));
-  const title=document.createElement('strong');title.textContent=item.title;const note=document.createElement('small');note.textContent=item.category+' · '+item.lat.toFixed(5)+', '+item.lon.toFixed(5);
-  b.append(title,note);b.onclick=()=>{renderLocationMatches(matches,i);searchStreet(item.lat,item.lon,item.title)};box.append(b);
- }
-}
-async function find(){
- const value=$('address').value.trim(),country=$('country').value;
- if(!value){searchMsg('Enter a place, full street address or latitude, longitude.');return}
- hidePano();lastLocation=null;$('matches').replaceChildren();$('thumbs').replaceChildren();$('searchFallback').hidden=true;
- const c=parseCoords(value);if(c){return searchStreet(c.lat,c.lon,c.lat.toFixed(5)+', '+c.lon.toFixed(5))}
- if(country==='coords'){searchMsg('Enter latitude, longitude, e.g. 43.6532, -79.3832. You can also paste a map pin URL that includes coordinates.');$('searchFallback').hidden=false;return}
- let token=++searchGeneration;searchMsg('Looking up the location…');$('findBtn').disabled=true;
- try{
-  const arr=await findAddress(value,country);if(token!==searchGeneration)return;
-  if(!arr.length){searchMsg((country==='us'?'No matching numbered US street address. Try the full number, street, city and state.':'No matching place found. Add the city and province.')+' You can also enter GPS coordinates or upload your own photo.');$('searchFallback').hidden=false;return}
-  renderLocationMatches(arr,0);const best=arr[0];await searchStreet(best.lat,best.lon,best.title)
- }catch(e){if(token===searchGeneration){searchMsg('Location lookup could not connect. Try coordinates or upload a photo.');$('searchFallback').hidden=false}}
- finally{$('findBtn').disabled=false}
-}
-function trustedKarta(u){try{const a=new URL(u);return a.protocol==='https:'&&a.hostname==='cdn.kartaview.org'}catch{return false}}
-function trustedPublicImage(u){
- try{const a=new URL(u);return a.protocol==='https:'&&!a.username&&!a.password&&a.hostname.includes('.')&&!/^(?:localhost|\d+\.\d+\.\d+\.\d+|\[)/i.test(a.hostname)&&!/(?:\.internal|\.local)$/i.test(a.hostname)}
- catch{return false}
-}
-async function kartaResults(lat,lon,radius){
- const data=await getJSON('https://api.kartaview.org/2.0/photo/?lat='+encodeURIComponent(lat)+'&lng='+encodeURIComponent(lon)+'&radius='+radius);
- const r=(data?.result?.data||[]).filter(x=>x.visibility==='public'&&x.projection==='PLANE'&&x.autoImgProcessingResult==='BLURRED'&&trustedKarta(x.imageProcUrl)&&trustedKarta(x.imageLthUrl||x.imageThUrl));
- const seen=new Set(),result=[];
- for(const p of r.sort((a,b)=>distanceMeters(lat,lon,+a.lat,+a.lng)-distanceMeters(lat,lon,+b.lat,+b.lng))){
-  const distance=distanceMeters(lat,lon,+p.lat,+p.lng),sig=p.sequenceId+'-'+Math.round(Number(p.heading)/35);
-  if(!Number.isFinite(distance)||distance>radius+30||seen.has(sig))continue;seen.add(sig);
-  const link='https://kartaview.org/details/'+encodeURIComponent(p.sequenceId)+'/'+encodeURIComponent(p.sequenceIndex);
-  result.push({kind:'karta',id:String(p.id),date:(p.shotDate||'Unknown date').slice(0,10),distance,thumb:p.imageLthUrl||p.imageThUrl,full:p.imageProcUrl,credit:'© Grab and KartaView Contributors | '+link+' | CC BY-SA 4.0',creditLink:link,provider:'KartaView'});
- }
- return result.slice(0,12);
-}
-async function panResults(lat,lon,radius){
- // STAC public metadata endpoint. Include only contributor-attributed, reusable
- // public images that explicitly carry the CC BY-SA 4.0 licence.
- const dy=radius/111320,dx=radius/(111320*Math.max(.02,Math.cos(lat*Math.PI/180)));
- const bbox=[Math.max(-180,lon-dx),Math.max(-90,lat-dy),Math.min(180,lon+dx),Math.min(90,lat+dy)].join(',');
- const j=await getJSON('https://api.panoramax.xyz/api/search?bbox='+bbox+'&limit=18');
- const result=[],seen=new Set();
- for(const f of j.features||[]){
-  const p=f.properties||{},asset=f.assets||{},producer=p['geovisio:producer']||f.providers?.find(v=>v.roles?.includes('producer'))?.name;
-  if(p.license!=='CC-BY-SA-4.0'||p['geovisio:status']!=='ready'||p['geovisio:visibility']!=='anyone'||!producer||!trustedPublicImage(asset.thumb?.href)||!trustedPublicImage(asset.sd?.href))continue;
-  const [lng,lt]=f.geometry?.coordinates||[],distance=distanceMeters(lat,lon,+lt,+lng);
-  if(!Number.isFinite(distance)||distance>radius+20)continue;
-  const panorama=(p['pers:interior_orientation']?.field_of_view>=355)||(p.exif?.['Xmp.GPano.ProjectionType']==='equirectangular');
-  const sig=f.collection+'-'+Math.round(distance/25);
-  if(seen.has(sig))continue;seen.add(sig);
-  const link='https://api.panoramax.xyz/api/pictures/'+encodeURIComponent(f.id);
-  result.push({kind:'panoramax',id:f.id,date:(p.datetime||'Unknown date').slice(0,10),distance,thumb:asset.thumb.href,full:asset.sd.href,hd:trustedPublicImage(asset.hd?.href)?asset.hd.href:null,panorama,provider:'Panoramax',credit:'© '+String(producer)+' / Panoramax | '+link+' | CC BY-SA 4.0',creditLink:link,heading:Number(p['view:azimuth'])||0});
- }
- return result.slice(0,10);
-}
-function hidePano(){panoSession=null;clearTimeout(panoTimer);$('panoBox').hidden=true}
-async function openResult(p,title){
- searchMsg('Loading '+p.provider+' image…');hidePano();
- try{
-  if(p.panorama){await previewPano(p,title);return}
-  await setPhoto(p.full,{source:p.provider+' · '+p.date+' · CC BY-SA 4.0',credit:p.credit,creditLink:p.creditLink,name:title});
-  searchMsg('Photo loaded. Choose an individual planter or add an independent row.');$('searchBox').open=false;
- }catch(e){searchMsg(e.message+' Try another nearby view or upload a photo.');$('searchFallback').hidden=false}
-}
-function renderResults(rows,title){
- const box=$('thumbs');box.replaceChildren();
- for(const p of rows){
-  const b=document.createElement('button');b.type='button';b.className='photo';
-  const im=new Image();im.loading='lazy';im.referrerPolicy='no-referrer';im.src=p.thumb;im.alt='Public street photo '+Math.round(p.distance)+' metres away';
-  const label=document.createElement('strong');label.textContent=p.provider+(p.panorama?' · 360°':'');
-  const span=document.createElement('span');span.textContent=p.date+' · '+p.distance+' m away';
-  b.append(im,label,span);b.onclick=()=>openResult(p,title);box.append(b);
- }
-}
-async function searchStreet(lat,lon,title){
- if(!validCoords({lat,lon})){searchMsg('Invalid latitude or longitude.');return}
- const token=++searchGeneration,radius=Math.min(500,Math.max(100,Number($('radius').value)||500));lastLocation={lat,lon,title};hidePano();$('thumbs').replaceChildren();$('searchFallback').hidden=true;
- $('findBtn').disabled=true;$('locationStatus').textContent=title+' · '+lat.toFixed(5)+', '+lon.toFixed(5);
- searchMsg('Looking for public street photos within '+radius+' metres…');
- const k=lat.toFixed(5)+','+lon.toFixed(5)+','+radius;let res;
- if(imageryCache.has(k))res=imageryCache.get(k);
- else{
-  res=await Promise.allSettled([kartaResults(lat,lon,radius),panResults(lat,lon,radius)]);
-  if(res.every(x=>x.status==='fulfilled'))imageryCache.set(k,res);
- }
- if(token!==searchGeneration)return;
- $('findBtn').disabled=false;
- const lists=res.map(r=>r.status==='fulfilled'?r.value:[]);
- // Present recent and close imagery first, with both open providers represented.
- const rows=lists.flat().sort((a,b)=>{
-  const score=x=>x.distance+Math.max(0,new Date().getFullYear()-(Number(x.date.slice(0,4))||2015))*16;
-  return score(a)-score(b);
- }).slice(0,16);
- if(!rows.length){
-  const failed=res.filter(r=>r.status==='rejected').length;
-  searchMsg(failed===2?'Both imagery providers could not connect in this browser. Try opening the downloaded HTML in Chrome or Edge, or upload your own photo.':failed===1?'One imagery service was unavailable; the other had no reusable photos nearby. Try another intersection or upload a photo.':'Location found, but neither imagery provider has suitable reusable views within '+radius+' m. Try a nearby intersection or use your own photo.');
-  $('searchFallback').hidden=false;return;
- }
- searchMsg(rows.length+' nearby photo'+(rows.length===1?'':'s')+' found. Choose one to use. Capture dates are shown; confirm the site has not changed.'+(res.some(x=>x.status==='rejected')?' One provider was unavailable; results are from the other.':''));
- renderResults(rows,title);
-}
-async function previewPano(p,title){
- const token=searchGeneration;let im;
- try{im=await loadImage(p.hd||p.full)}catch{im=await loadImage(p.full)}
- if(token!==searchGeneration)return;
- const sc=Math.min(1,4096/im.naturalWidth),raw=document.createElement('canvas');raw.width=Math.round(im.naturalWidth*sc);raw.height=Math.round(im.naturalHeight*sc);const rc=raw.getContext('2d',{willReadFrequently:true});rc.drawImage(im,0,0,raw.width,raw.height);
- const pix=rc.getImageData(0,0,raw.width,raw.height);
- panoSession={p,title,pix,yaw:0,pitch:0,fov:80};
- $('panoYaw').value=0;$('panoPitch').value=0;$('panoFov').value=80;$('panoBox').hidden=false;
- searchMsg('360° photo opened. Turn or tilt until you see the part of the street you want, then choose Use this view.');
- drawPano();
-}
-function projectPano(data,yaw=0,pitch=0,fov=80,W=800,H=450){
- // Equirectangular image to pinhole perspective, not a stretch/crop. Pure-local CPU sampling.
- const out=new ImageData(W,H),d=out.data,src=data.data,w=data.width,h=data.height;
- const a=yaw*Math.PI/180,b=pitch*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),hf=Math.tan(fov*Math.PI/360),vf=hf*H/W;
- for(let j=0;j<H;j++){
-  const Y=(1-2*(j+.5)/H)*vf,y1=Y*cb+sb,z1=cb-Y*sb;
-  for(let i=0;i<W;i++){
-   const X=(2*(i+.5)/W-1)*hf,x1=X*ca+z1*sa,z2=z1*ca-X*sa;
-   const u=(.5+Math.atan2(x1,z2)/(2*Math.PI))*w,v=(.5-Math.atan2(y1,Math.hypot(x1,z2))/Math.PI)*h;
-   let xi=Math.floor(u),yi=clamp(Math.floor(v),0,h-1),fx=u-xi,fy=clamp(v-Math.floor(v),0,1);xi=(xi%w+w)%w;
-   const nx=(xi+1)%w,ny=Math.min(h-1,yi+1),a0=(yi*w+xi)*4,a1=(yi*w+nx)*4,b0=(ny*w+xi)*4,b1=(ny*w+nx)*4,di=(j*W+i)*4;
-   for(let k=0;k<3;k++)d[di+k]=(src[a0+k]*(1-fx)+src[a1+k]*fx)*(1-fy)+(src[b0+k]*(1-fx)+src[b1+k]*fx)*fy;
-   d[di+3]=255;
-  }
- }
- return out;
-}
-function drawPano(){
- if(!panoSession)return;const p=panoSession,can=$('panoView');p.yaw=+$('panoYaw').value;p.pitch=+$('panoPitch').value;p.fov=+$('panoFov').value;
- $('panoYawVal').textContent=p.yaw+'°';$('panoPitchVal').textContent=p.pitch+'°';$('panoFovVal').textContent=p.fov+'°';
- can.getContext('2d').putImageData(projectPano(p.pix,p.yaw,p.pitch,p.fov,can.width,can.height),0,0);
-}
-for(const id of ['panoYaw','panoPitch','panoFov'])$(id).addEventListener('input',()=>{clearTimeout(panoTimer);panoTimer=setTimeout(drawPano,80)});
-$('panoLeft').onclick=()=>{$('panoYaw').value=(Number($('panoYaw').value)-45+540)%360-180;drawPano()};
-$('panoRight').onclick=()=>{$('panoYaw').value=(Number($('panoYaw').value)+45+540)%360-180;drawPano()};
-$('panoClose').onclick=()=>{hidePano();searchMsg('Choose another nearby street photo.')};
-$('panoUse').onclick=async()=>{
- if(!panoSession)return;
- const s=panoSession;try{
-  $('panoUse').disabled=true;searchMsg('Preparing the chosen view…');
-  const c=document.createElement('canvas');c.width=1440;c.height=810;c.getContext('2d').putImageData(projectPano(s.pix,+$('panoYaw').value,+$('panoPitch').value,+$('panoFov').value,c.width,c.height),0,0);
-  await setPhoto(c.toDataURL('image/jpeg',.94),{source:'Panoramax · '+s.p.date+' · chosen 360° viewpoint · CC BY-SA 4.0',credit:s.p.credit,creditLink:s.p.creditLink,name:s.title});
-  hidePano();searchMsg('Street view loaded. Add your first planter or row.');$('searchBox').open=false;
- }catch(e){searchMsg('Could not prepare this perspective: '+e.message)}finally{$('panoUse').disabled=false}
-};
-$('findBtn').onclick=find;$('address').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find()}});
-$('radius').onchange=()=>{if(lastLocation)searchStreet(lastLocation.lat,lastLocation.lon,lastLocation.title)};
-$('geoBtn').onclick=()=>{
- if(!navigator.geolocation){searchMsg('Location unavailable in this browser. Enter an address or coordinates.');return}
- searchMsg('Requesting your location…');
- navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lon=p.coords.longitude;$('address').value=lat.toFixed(5)+', '+lon.toFixed(5);searchStreet(lat,lon,'Current location')},()=>{searchMsg('Location access was unavailable or denied. Enter an address or coordinates instead.');$('searchFallback').hidden=false},{enableHighAccuracy:false,timeout:10000})
-};
-$('testLocation').onclick=()=>{$('address').value='43.6532, -79.3832';$('country').value='coords';searchStreet(43.6532,-79.3832,'Downtown Toronto sample lookup')};
-$('fallbackUpload').onclick=()=>$('upload').click();
-if(location.protocol==='file:')$('localHint').hidden=false;
-window.__streetTest={state,placements,rowPoints,draw,renderStyle:runQueue,searchStreet,parseCoords,findAddress,kartaResults,panResults,projectPano,setPhoto,engine,selectObject,startTool,place:(p)=>place(p),changeStyle,changeSetting,undo,ungroup,duplicateSelected,removeSelected,quoteSummary,translate,sprites,allPlacedReady};
+window.__streetTest={state,placements,rowPoints,draw,renderStyle:runQueue,setPhoto,engine,selectObject,startTool,place:(p)=>place(p),changeStyle,changeSetting,undo,ungroup,duplicateSelected,removeSelected,quoteSummary,translate,sprites,allPlacedReady};
 sync();const initial=window.SAMPLE_ENTRANCE?{url:window.SAMPLE_ENTRANCE,source:'Illustrative sample library entrance (AI-generated)',name:'Sample library entrance',sample:'entrance'}:{url:window.SAMPLE_STREET,source:'Illustrative sample street (AI-generated)',name:'Sample street',sample:'street'};
 if(!window.SAMPLE_ENTRANCE)$('demoEntrance').hidden=true;
 setPhoto(initial.url,initial).catch(e=>{$('loading').textContent=e.message;console.error(e)});

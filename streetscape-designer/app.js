@@ -16,6 +16,8 @@ const target=()=>active()||state.draft;
 const targetType=()=>active()?.type||(state.tool==='row'?'row':'single');
 const keyFor=s=>JSON.stringify([s.model,s.finish,s.recipe,s.custom,s.yaw,s.elevation]);
 const styleName=s=>modelById(s.model)?.name||s.model;
+const mountKind=s=>modelById(s.model)?.basket?'hanging':s.model==='sconce'?'wall':'ground';
+const anchorWords=s=>mountKind(s)==='hanging'?'hanging hook':mountKind(s)==='wall'?'top centre of the wall mounting point':'ground position';
 const finishName=s=>engine.finishes[s.finish]?.name||'Finish';
 const plantingName=s=>s.custom?'Imported custom arrangement':engine.recipes[s.recipe];
 const objectName=o=>o.type==='row'?'Row '+o.id:'Planter '+o.id;
@@ -55,7 +57,7 @@ function sync({list=true}={}){
  $('rowBtn').setAttribute('aria-pressed',String(state.tool==='row'&&!editing));
  $('editorTitle').textContent=editing?'Editing '+objectName(o):type==='row'?'New planter row':'New individual planter';
  $('editorHelp').textContent=editing?'Changes only affect this '+(o.type==='row'?'row':'planter')+'. Add another to select a different design.':'Choose your design, then place it on the photo.';
- $('model').value=s.model;const imported=$('recipe').querySelector('option[value="custom"]');imported.hidden=!s.custom;$('recipe').value=s.custom?'custom':String(s.recipe);
+ $('model').value=s.model;const m=modelById(s.model);$('modelPlacement').textContent=(m?.dims?'Size: '+m.dims+' · ':'')+(mountKind(s)==='hanging'?'Click the hanging hook location. Chains are shown; provide an appropriate support.':mountKind(s)==='wall'?'Click the top centre of the wall mounting point. Face the sconce toward the photo.':'Click the ground position. Adjust width and angle to suit the photo.');const imported=$('recipe').querySelector('option[value="custom"]');imported.hidden=!s.custom;$('recipe').value=s.custom?'custom':String(s.recipe);
  $('finishLabel').textContent='Colour: '+finishName(s);$('finishes').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('selected',i===s.finish);b.setAttribute('aria-pressed',String(i===s.finish))});
  $('yaw').value=s.yaw;$('yawVal').textContent=s.yaw+'°';$('elev').value=s.elevation;$('elevVal').textContent=s.elevation+'°';
  $('rowFields').hidden=type!=='row';$('singleFields').hidden=type!=='single';
@@ -96,8 +98,8 @@ function selectObject(id,doDraw=true){
 function startTool(tool,keepSelectedStyle=true){
  const o=active();if(o&&keepSelectedStyle)state.draft.style=clone(o.style);
  state.selectedId=null;state.tool=tool;state.pendingStart=null;state.showBefore=false;
- if(tool==='single')help('Click or tap the ground where you want the new planter.');
- else if(tool==='row')help('Click the closest planter position (A), then the farthest endpoint (B).');
+ if(tool==='single')help('Click or tap the '+anchorWords(state.draft.style)+' where you want the new planter.');
+ else if(tool==='row')help('Click the closest '+anchorWords(state.draft.style)+' (A), then the farthest endpoint (B).');
  else help('Select any placed planter or row to edit or drag it, or add a new one.');
  sync();draw();requestRenders();
 }
@@ -115,7 +117,7 @@ function place(p){
 function markFieldStart(){if(active())remember()}
 function changeStyle(patch,{record=true}={}){
  const o=active();if(record&&o)remember();
- Object.assign(target().style,patch);sync();draw();requestRenders();
+ Object.assign(target().style,patch);sync();draw();requestRenders();if(patch.model){const kind=mountKind(target().style);if(!o)help('Click the '+anchorWords(target().style)+(state.tool==='row'?' for A and then B.':' to place this planter.'));else if(kind!=='ground')help('Drag the planter to its '+anchorWords(target().style)+'.')}
 }
 function changeSetting(name,value,{record=false,quick=false}={}){
  const o=active();if(record&&o)remember();
@@ -187,11 +189,11 @@ function draw(targetCanvas=canvas,c=ctx,showGuides=state.guides,before=state.sho
    const baseX=pt.x*W,baseY=pt.y*H,potwidth=pt.size/100*W,sprite=sprites.get(keyFor(pt.style));
    if(!sprite){
     if(showGuides){c.save();c.fillStyle='#e8f2cddd';c.strokeStyle='#244d38';c.lineWidth=2;c.beginPath();c.arc(baseX,baseY,Math.max(10,potwidth*.10),0,Math.PI*2);c.fill();c.stroke();c.restore()}
-    if(targetCanvas===canvas)lastDraw.push({id:pt.id,x:baseX-potwidth*.5,y:baseY-potwidth*.6,w:potwidth,h:potwidth*.6,baseX,baseY});
+    if(targetCanvas===canvas)lastDraw.push({id:pt.id,x:baseX-potwidth*.5,y:mountKind(pt.style)==='ground'?baseY-potwidth*.6:baseY,w:potwidth,h:potwidth*.6,baseX,baseY});
     continue;
    }
    const scale=potwidth/sprite.potPixels,w=sprite.canvas.width*scale,h=sprite.canvas.height*scale,x=baseX-sprite.anchorX*scale,y=baseY-sprite.anchorY*scale;
-   c.save();c.translate(baseX,baseY);c.scale(1,.25);const shadow=c.createRadialGradient(potwidth*.10,potwidth*.01,1,potwidth*.10,potwidth*.01,potwidth*.62);shadow.addColorStop(0,'rgba(12,23,15,.38)');shadow.addColorStop(.35,'rgba(12,23,15,.20)');shadow.addColorStop(1,'rgba(12,23,15,0)');c.fillStyle=shadow;c.fillRect(-potwidth,-potwidth,2*potwidth,2*potwidth);c.restore();
+   if(mountKind(pt.style)==='ground'){c.save();c.translate(baseX,baseY);c.scale(1,.25);const shadow=c.createRadialGradient(potwidth*.10,potwidth*.01,1,potwidth*.10,potwidth*.01,potwidth*.62);shadow.addColorStop(0,'rgba(12,23,15,.38)');shadow.addColorStop(.35,'rgba(12,23,15,.20)');shadow.addColorStop(1,'rgba(12,23,15,0)');c.fillStyle=shadow;c.fillRect(-potwidth,-potwidth,2*potwidth,2*potwidth);c.restore();}
    c.drawImage(sprite.canvas,x,y,w,h);
    if(targetCanvas===canvas)lastDraw.push({x,y,w,h,id:pt.id,baseX,baseY});
    if(showGuides&&pt.id===state.selectedId&&pt.type==='single'){c.save();c.strokeStyle='#effad3';c.shadowColor='#123025';c.shadowBlur=3;c.lineWidth=Math.max(2,W/520);c.setLineDash([8,6]);c.strokeRect(x,y,w,h);c.restore()}
@@ -344,3 +346,4 @@ window.__streetTest={state,placements,rowPoints,draw,renderStyle:runQueue,setPho
 sync();const initial=window.SAMPLE_ENTRANCE?{url:window.SAMPLE_ENTRANCE,source:'Illustrative sample library entrance (AI-generated)',name:'Sample library entrance',sample:'entrance'}:{url:window.SAMPLE_STREET,source:'Illustrative sample street (AI-generated)',name:'Sample street',sample:'street'};
 if(!window.SAMPLE_ENTRANCE)$('demoEntrance').hidden=true;
 setPhoto(initial.url,initial).catch(e=>{$('loading').textContent=e.message;console.error(e)});
+
